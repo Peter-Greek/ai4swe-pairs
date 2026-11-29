@@ -1,0 +1,97 @@
+{
+  "job_id": "0236-implement-ledger-r2-luna-medium-plans-haiku-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 19.01600000000326,
+  "grader_seconds": 2.563000000001921,
+  "queue_to_finish_seconds": 24.750934,
+  "known_tokens": 14410,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.21899999999732245,
+      "fuel_used": 1131817553,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    },
+    "atomicity-order-idempotency": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.21899999999732245,
+      "fuel_used": 1134439073,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 6,
+      "passed_cases": 6,
+      "failures": []
+    },
+    "seeded-replay-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000037835,
+      "fuel_used": 1198155401,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 32,
+      "passed_cases": 32,
+      "failures": []
+    },
+    "scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23500000000058208,
+      "fuel_used": 1196329506,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    },
+    "holdout-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000037835,
+      "fuel_used": 1319796382,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-28T11:29:34.842771+00:00"
+}

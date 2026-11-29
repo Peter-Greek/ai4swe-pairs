@@ -1,0 +1,65 @@
+{
+  "job_id": "0212-mid-lfu-r4-direct-hydrogen-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 12.155999999988126,
+  "grader_seconds": 1.7189999999973224,
+  "queue_to_finish_seconds": 12.613312,
+  "known_tokens": 11860,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1131032878,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "policy-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1132067519,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 8,
+      "passed_cases": 8,
+      "failures": []
+    },
+    "seeded-traces": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2649999999994179,
+      "fuel_used": 1175350547,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 30,
+      "passed_cases": 30,
+      "failures": []
+    }
+  },
+  "model_calls": 1,
+  "finished_at": "2026-11-29T03:14:45.003365+00:00"
+}

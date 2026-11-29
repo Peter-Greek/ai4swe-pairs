@@ -1,0 +1,2627 @@
+{
+  "version": "compact-coding-campaign-2",
+  "data_role": "prospective-measurement",
+  "protocol": "plan-code-v4",
+  "created_at": "2026-11-28T10:16:00.941205+00:00",
+  "source_hash": "b727aeb64001f2b45097f138c3598f5042eec79f35ac4f24e43e74f648c7b125",
+  "models": [
+    {
+      "id": "luna-low",
+      "provider": "codex-subscription",
+      "model": "gpt-6-luna",
+      "family": "openai-gpt-6",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "luna-medium",
+      "provider": "codex-subscription",
+      "model": "gpt-6-luna",
+      "family": "openai-gpt-6",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "medium",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "haiku-low",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "haiku-medium",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "medium",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "hydrogen-low",
+      "provider": "google-subscription",
+      "model": "gemini-4-hydrogen",
+      "family": "google-gemini-4",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "hydrogen-medium",
+      "provider": "google-subscription",
+      "model": "gemini-4-hydrogen",
+      "family": "google-gemini-4",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "medium",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "0000-implement-packages-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0001-implement-ledger-r1-haiku-medium-plans-luna-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0002-implement-portfolio-r1-hydrogen-medium-plans-luna-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0003-implement-packages-r1-haiku-medium-plans-haiku-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0004-implement-packages-r1-luna-medium-plans-hydrogen-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0005-implement-route-r1-luna-low-plans-hydrogen-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0006-implement-route-r1-solo-hydrogen-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0007-implement-portfolio-r1-haiku-medium-plans-hydrogen-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0008-implement-portfolio-r1-haiku-low-plans-hydrogen-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0009-implement-route-r1-hydrogen-low-plans-haiku-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0010-implement-route-r1-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0011-implement-packages-r1-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0012-implement-packages-r1-hydrogen-low-plans-luna-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0013-implement-packages-r1-solo-haiku-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0014-implement-ledger-r1-luna-low-plans-luna-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0015-implement-packages-r1-luna-low-plans-haiku-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0016-implement-route-r1-luna-medium-plans-haiku-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0017-implement-ledger-r1-hydrogen-low-plans-luna-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0018-implement-ledger-r1-haiku-low-plans-haiku-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0019-implement-portfolio-r1-luna-medium-plans-haiku-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0020-implement-ledger-r1-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0021-implement-route-r1-solo-luna-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0022-implement-route-r1-haiku-medium-plans-luna-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0023-implement-route-r1-hydrogen-medium-plans-haiku-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0024-implement-portfolio-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0025-implement-portfolio-r1-solo-hydrogen-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0026-implement-portfolio-r1-luna-low-plans-haiku-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0027-implement-ledger-r1-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0028-implement-packages-r1-luna-medium-plans-luna-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0029-implement-ledger-r1-luna-medium-plans-hydrogen-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0030-implement-packages-r1-hydrogen-medium-plans-luna-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0031-implement-ledger-r1-luna-low-plans-hydrogen-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0032-implement-ledger-r1-solo-haiku-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0033-implement-route-r1-haiku-low-plans-luna-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0034-implement-portfolio-r1-solo-luna-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0035-implement-portfolio-r1-haiku-low-plans-luna-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0036-implement-ledger-r1-haiku-medium-plans-luna-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0037-implement-route-r1-hydrogen-medium-plans-luna-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0038-implement-route-r1-haiku-low-plans-luna-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0039-implement-packages-r1-solo-haiku-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0040-implement-portfolio-r1-haiku-medium-plans-haiku-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0041-implement-portfolio-r1-hydrogen-low-plans-luna-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0042-implement-portfolio-r1-luna-low-plans-haiku-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0043-implement-packages-r1-luna-low-plans-hydrogen-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0044-implement-portfolio-r1-luna-medium-plans-hydrogen-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0045-implement-ledger-r1-solo-hydrogen-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0046-implement-ledger-r1-haiku-low-plans-luna-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0047-implement-packages-r1-hydrogen-low-plans-luna-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0048-implement-ledger-r1-luna-medium-plans-haiku-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0049-implement-ledger-r1-luna-low-plans-hydrogen-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0050-implement-portfolio-r1-luna-medium-plans-luna-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0051-implement-portfolio-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0052-implement-packages-r1-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0053-implement-packages-r1-luna-low-plans-luna-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0054-implement-route-r1-haiku-low-plans-hydrogen-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0055-implement-portfolio-r1-solo-haiku-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0056-implement-route-r1-luna-medium-plans-haiku-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0057-implement-route-r1-solo-hydrogen-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0058-implement-ledger-r1-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0059-implement-route-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0060-implement-ledger-r1-hydrogen-medium-plans-haiku-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0061-implement-route-r1-solo-luna-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0062-implement-route-r1-luna-low-plans-haiku-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0063-implement-ledger-r1-hydrogen-low-plans-haiku-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0064-implement-packages-r1-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0065-implement-packages-r1-luna-medium-plans-hydrogen-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0066-implement-route-r1-haiku-medium-plans-hydrogen-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0067-implement-ledger-r1-solo-luna-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0068-implement-portfolio-r1-hydrogen-medium-plans-luna-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0069-implement-packages-r1-haiku-medium-plans-luna-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0070-implement-packages-r1-haiku-low-plans-haiku-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0071-implement-portfolio-r1-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0072-implement-ledger-r1-solo-luna-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0073-implement-route-r1-luna-medium-plans-hydrogen-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0074-implement-ledger-r1-solo-hydrogen-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0075-implement-route-r1-hydrogen-medium-plans-luna-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0076-implement-ledger-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0077-implement-route-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0078-implement-ledger-r1-luna-low-plans-haiku-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0079-implement-portfolio-r1-haiku-low-plans-haiku-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0080-implement-ledger-r1-haiku-low-plans-luna-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0081-implement-portfolio-r1-luna-medium-plans-hydrogen-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0082-implement-route-r1-haiku-medium-plans-haiku-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0083-implement-portfolio-r1-luna-low-plans-hydrogen-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0084-implement-portfolio-r1-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0085-implement-ledger-r1-haiku-medium-plans-hydrogen-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0086-implement-ledger-r1-luna-medium-plans-haiku-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0087-implement-portfolio-r1-luna-low-plans-luna-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0088-implement-packages-r1-luna-medium-plans-haiku-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0089-implement-portfolio-r1-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0090-implement-packages-r1-haiku-low-plans-luna-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0091-implement-route-r1-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0092-implement-packages-r1-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0093-implement-portfolio-r1-haiku-medium-plans-luna-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0094-implement-ledger-r1-haiku-low-plans-hydrogen-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0095-implement-packages-r1-hydrogen-medium-plans-haiku-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0096-implement-packages-r1-haiku-medium-plans-luna-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0097-implement-portfolio-r1-solo-haiku-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0098-implement-route-r1-luna-medium-plans-luna-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0099-implement-packages-r1-solo-luna-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0100-implement-packages-r1-solo-hydrogen-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0101-implement-route-r1-hydrogen-low-plans-luna-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0102-implement-route-r1-solo-haiku-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0103-implement-packages-r1-hydrogen-low-plans-haiku-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0104-implement-portfolio-r1-hydrogen-low-plans-luna-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0105-implement-ledger-r1-hydrogen-medium-plans-luna-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0106-implement-packages-r1-luna-low-plans-hydrogen-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0107-implement-route-r1-luna-low-plans-haiku-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0108-implement-packages-r1-luna-low-plans-haiku-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0109-implement-packages-r1-solo-hydrogen-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0110-implement-portfolio-r1-solo-luna-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0111-implement-route-r1-hydrogen-low-plans-luna-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0112-implement-ledger-r1-haiku-medium-plans-haiku-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0113-implement-route-r1-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0114-implement-ledger-r1-hydrogen-low-plans-luna-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0115-implement-route-r1-luna-medium-plans-hydrogen-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0116-implement-portfolio-r1-hydrogen-medium-plans-haiku-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0117-implement-packages-r1-solo-luna-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0118-implement-ledger-r1-luna-medium-plans-hydrogen-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0119-implement-route-r1-haiku-medium-plans-luna-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0120-implement-ledger-r1-luna-low-plans-haiku-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0121-implement-packages-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0122-implement-ledger-r1-luna-medium-plans-luna-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0123-implement-route-r1-haiku-low-plans-haiku-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0124-implement-ledger-r1-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0125-implement-portfolio-r1-haiku-medium-plans-luna-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0126-implement-ledger-r1-solo-haiku-medium",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0127-implement-ledger-r1-hydrogen-medium-plans-luna-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0128-implement-ledger-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0129-implement-portfolio-r1-luna-medium-plans-haiku-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0130-implement-portfolio-r1-hydrogen-low-plans-haiku-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0131-implement-portfolio-r1-luna-low-plans-hydrogen-low",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0132-implement-route-r1-luna-low-plans-luna-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0133-implement-route-r1-solo-haiku-low",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0134-implement-route-r1-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0135-implement-packages-r1-haiku-low-plans-luna-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0136-implement-packages-r1-haiku-low-plans-hydrogen-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0137-implement-packages-r1-haiku-medium-plans-hydrogen-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0138-implement-portfolio-r1-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0139-implement-packages-r1-luna-medium-plans-haiku-low",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0140-implement-packages-r1-hydrogen-medium-plans-luna-medium",
+      "task": "implement-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0141-implement-portfolio-r1-haiku-low-plans-luna-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0142-implement-portfolio-r1-solo-hydrogen-medium",
+      "task": "implement-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0143-implement-route-r1-luna-low-plans-hydrogen-medium",
+      "task": "implement-route-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0144-implement-route-r2-haiku-low-plans-luna-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0145-implement-packages-r2-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0146-implement-portfolio-r2-solo-hydrogen-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0147-implement-route-r2-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0148-implement-route-r2-haiku-medium-plans-luna-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0149-implement-packages-r2-solo-haiku-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0150-implement-ledger-r2-haiku-medium-plans-luna-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0151-implement-portfolio-r2-hydrogen-medium-plans-luna-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0152-implement-route-r2-solo-luna-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0153-implement-ledger-r2-luna-medium-plans-hydrogen-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0154-implement-packages-r2-luna-low-plans-haiku-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0155-implement-packages-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0156-implement-portfolio-r2-luna-low-plans-haiku-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0157-implement-route-r2-luna-medium-plans-haiku-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0158-implement-ledger-r2-luna-low-plans-hydrogen-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0159-implement-ledger-r2-luna-low-plans-luna-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0160-implement-packages-r2-luna-medium-plans-luna-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0161-implement-ledger-r2-haiku-low-plans-haiku-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0162-implement-ledger-r2-hydrogen-low-plans-luna-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0163-implement-route-r2-hydrogen-low-plans-haiku-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0164-implement-packages-r2-luna-medium-plans-hydrogen-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0165-implement-portfolio-r2-haiku-medium-plans-hydrogen-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0166-implement-portfolio-r2-haiku-low-plans-hydrogen-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0167-implement-route-r2-luna-low-plans-hydrogen-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0168-implement-route-r2-solo-hydrogen-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0169-implement-route-r2-hydrogen-medium-plans-haiku-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0170-implement-packages-r2-haiku-medium-plans-haiku-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0171-implement-packages-r2-hydrogen-medium-plans-luna-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0172-implement-portfolio-r2-haiku-low-plans-luna-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0173-implement-portfolio-r2-luna-medium-plans-haiku-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0174-implement-portfolio-r2-solo-luna-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0175-implement-portfolio-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0176-implement-ledger-r2-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0177-implement-ledger-r2-solo-haiku-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0178-implement-packages-r2-hydrogen-low-plans-luna-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0179-implement-ledger-r2-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0180-implement-portfolio-r2-luna-low-plans-haiku-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0181-implement-route-r2-hydrogen-medium-plans-luna-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0182-implement-ledger-r2-hydrogen-low-plans-haiku-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0183-implement-portfolio-r2-solo-haiku-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0184-implement-route-r2-haiku-low-plans-hydrogen-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0185-implement-ledger-r2-solo-hydrogen-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0186-implement-ledger-r2-haiku-low-plans-luna-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0187-implement-packages-r2-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0188-implement-portfolio-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0189-implement-packages-r2-haiku-medium-plans-luna-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0190-implement-ledger-r2-solo-luna-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0191-implement-route-r2-haiku-low-plans-luna-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0192-implement-portfolio-r2-hydrogen-low-plans-luna-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0193-implement-route-r2-haiku-medium-plans-hydrogen-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0194-implement-portfolio-r2-luna-medium-plans-luna-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0195-implement-packages-r2-luna-medium-plans-hydrogen-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0196-implement-route-r2-luna-medium-plans-haiku-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0197-implement-ledger-r2-hydrogen-medium-plans-haiku-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0198-implement-packages-r2-luna-low-plans-hydrogen-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0199-implement-packages-r2-haiku-low-plans-haiku-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0200-implement-ledger-r2-luna-medium-plans-haiku-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0201-implement-portfolio-r2-luna-medium-plans-hydrogen-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0202-implement-route-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0203-implement-route-r2-solo-luna-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0204-implement-packages-r2-hydrogen-low-plans-luna-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0205-implement-portfolio-r2-haiku-medium-plans-haiku-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0206-implement-route-r2-luna-low-plans-haiku-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0207-implement-route-r2-solo-hydrogen-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0208-implement-portfolio-r2-hydrogen-medium-plans-luna-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0209-implement-packages-r2-solo-haiku-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0210-implement-ledger-r2-haiku-medium-plans-luna-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0211-implement-packages-r2-luna-low-plans-luna-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0212-implement-portfolio-r2-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0213-implement-ledger-r2-luna-low-plans-hydrogen-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0214-implement-packages-r2-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0215-implement-ledger-r2-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0216-implement-ledger-r2-hydrogen-medium-plans-luna-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0217-implement-ledger-r2-haiku-low-plans-luna-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0218-implement-packages-r2-hydrogen-low-plans-haiku-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0219-implement-route-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0220-implement-ledger-r2-haiku-medium-plans-hydrogen-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0221-implement-ledger-r2-solo-luna-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0222-implement-ledger-r2-haiku-low-plans-hydrogen-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0223-implement-packages-r2-haiku-low-plans-luna-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0224-implement-route-r2-luna-medium-plans-luna-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0225-implement-packages-r2-luna-low-plans-hydrogen-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0226-implement-portfolio-r2-luna-low-plans-hydrogen-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0227-implement-packages-r2-hydrogen-medium-plans-haiku-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0228-implement-route-r2-luna-low-plans-haiku-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0229-implement-packages-r2-solo-luna-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0230-implement-portfolio-r2-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0231-implement-packages-r2-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0232-implement-route-r2-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0233-implement-portfolio-r2-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0234-implement-route-r2-luna-medium-plans-hydrogen-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0235-implement-portfolio-r2-solo-haiku-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0236-implement-ledger-r2-luna-medium-plans-haiku-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0237-implement-portfolio-r2-haiku-medium-plans-luna-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0238-implement-packages-r2-haiku-medium-plans-luna-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0239-implement-ledger-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0240-implement-ledger-r2-luna-low-plans-haiku-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0241-implement-route-r2-haiku-medium-plans-haiku-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0242-implement-portfolio-r2-hydrogen-low-plans-luna-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0243-implement-packages-r2-solo-hydrogen-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0244-implement-ledger-r2-solo-hydrogen-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0245-implement-portfolio-r2-luna-low-plans-luna-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0246-implement-route-r2-hydrogen-low-plans-luna-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0247-implement-portfolio-r2-luna-medium-plans-hydrogen-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0248-implement-route-r2-solo-haiku-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0249-implement-route-r2-hydrogen-medium-plans-luna-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0250-implement-packages-r2-luna-medium-plans-haiku-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0251-implement-portfolio-r2-haiku-low-plans-haiku-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0252-implement-route-r2-hydrogen-low-plans-luna-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0253-implement-route-r2-luna-low-plans-hydrogen-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0254-implement-portfolio-r2-solo-luna-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0255-implement-ledger-r2-luna-low-plans-haiku-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0256-implement-portfolio-r2-luna-medium-plans-haiku-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0257-implement-packages-r2-haiku-low-plans-hydrogen-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0258-implement-packages-r2-haiku-low-plans-luna-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0259-implement-portfolio-r2-hydrogen-low-plans-haiku-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0260-implement-portfolio-r2-haiku-medium-plans-luna-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0261-implement-packages-r2-solo-hydrogen-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0262-implement-portfolio-r2-luna-low-plans-hydrogen-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0263-implement-route-r2-haiku-medium-plans-luna-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0264-implement-portfolio-r2-haiku-low-plans-luna-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0265-implement-route-r2-hydrogen-low-plans-hydrogen-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0266-implement-ledger-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0267-implement-portfolio-r2-solo-hydrogen-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0268-implement-ledger-r2-hydrogen-medium-plans-luna-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0269-implement-portfolio-r2-haiku-medium-plans-hydrogen-medium",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0270-implement-route-r2-solo-haiku-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0271-implement-packages-r2-solo-luna-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0272-implement-packages-r2-luna-low-plans-haiku-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0273-implement-route-r2-luna-medium-plans-hydrogen-low",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0274-implement-ledger-r2-hydrogen-medium-plans-hydrogen-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0275-implement-route-r2-haiku-low-plans-haiku-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0276-implement-ledger-r2-haiku-medium-plans-haiku-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0277-implement-route-r2-hydrogen-medium-plans-haiku-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0278-implement-portfolio-r2-hydrogen-medium-plans-haiku-low",
+      "task": "implement-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0279-implement-packages-r2-haiku-medium-plans-hydrogen-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0280-implement-packages-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0281-implement-packages-r2-luna-medium-plans-haiku-low",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0282-implement-packages-r2-hydrogen-medium-plans-luna-medium",
+      "task": "implement-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0283-implement-ledger-r2-hydrogen-low-plans-luna-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0284-implement-route-r2-luna-low-plans-luna-medium",
+      "task": "implement-route-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "0285-implement-ledger-r2-luna-medium-plans-hydrogen-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "0286-implement-ledger-r2-solo-haiku-medium",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "0287-implement-ledger-r2-luna-medium-plans-luna-low",
+      "task": "implement-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "solo-luna-medium",
+      "planner": "luna-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "solo-haiku-medium",
+      "planner": "haiku-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "solo-hydrogen-medium",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "luna-low-plans-luna-medium",
+      "planner": "luna-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "luna-low-plans-haiku-medium",
+      "planner": "luna-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "luna-low-plans-hydrogen-medium",
+      "planner": "luna-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "luna-medium-plans-luna-low",
+      "planner": "luna-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "luna-medium-plans-haiku-low",
+      "planner": "luna-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "luna-medium-plans-haiku-medium",
+      "planner": "luna-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "luna-medium-plans-hydrogen-low",
+      "planner": "luna-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "luna-medium-plans-hydrogen-medium",
+      "planner": "luna-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "haiku-low-plans-luna-medium",
+      "planner": "haiku-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "haiku-low-plans-haiku-medium",
+      "planner": "haiku-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "haiku-low-plans-hydrogen-medium",
+      "planner": "haiku-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "haiku-medium-plans-luna-low",
+      "planner": "haiku-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "haiku-medium-plans-luna-medium",
+      "planner": "haiku-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "haiku-medium-plans-haiku-low",
+      "planner": "haiku-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "haiku-medium-plans-hydrogen-low",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "haiku-medium-plans-hydrogen-medium",
+      "planner": "haiku-medium",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "hydrogen-low-plans-luna-medium",
+      "planner": "hydrogen-low",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "hydrogen-low-plans-haiku-medium",
+      "planner": "hydrogen-low",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "hydrogen-low-plans-hydrogen-medium",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-medium"
+    },
+    {
+      "id": "hydrogen-medium-plans-luna-low",
+      "planner": "hydrogen-medium",
+      "coder": "luna-low"
+    },
+    {
+      "id": "hydrogen-medium-plans-luna-medium",
+      "planner": "hydrogen-medium",
+      "coder": "luna-medium"
+    },
+    {
+      "id": "hydrogen-medium-plans-haiku-low",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "hydrogen-medium-plans-haiku-medium",
+      "planner": "hydrogen-medium",
+      "coder": "haiku-medium"
+    },
+    {
+      "id": "hydrogen-medium-plans-hydrogen-low",
+      "planner": "hydrogen-medium",
+      "coder": "hydrogen-low"
+    }
+  ],
+  "task_hashes": {
+    "implement-packages-r1": "afcb9ef5a56f5ffbc54f330347a371bad710406646878c18f1b4c150966cd235",
+    "implement-ledger-r1": "eab6c53c12d81c81b99d82592dfcf55b6bdbd2072dd9abbb1d07ca7a65c557fa",
+    "implement-portfolio-r1": "357ab4d07fed526e0342a2542bdd39bcf1a02a3fba5b27a10deb59b2ee994220",
+    "implement-route-r1": "cb4742e7d0425953e85196af647fb8fd4772b33b731b86dc36a32380d6837ddc",
+    "implement-route-r2": "1e29489cea41add167ed56138f1b48d19de6f04b3d8e75a3706a9e89127195c9",
+    "implement-packages-r2": "a0a3c76a0f5078a511042a861c6092acb31903d12b6b7e2fe95ddd8a4f81b265",
+    "implement-portfolio-r2": "bbb5142b2c6de80ea45a6e95d114345fce801a38eafeabab0da758afb41e3c79",
+    "implement-ledger-r2": "32a209a21e7c15caf36b5d77fdc54eb3191ca7a5ebef52714b17aa453047a9b5"
+  },
+  "runtime": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\compact-implement-measurement-20261128-v2-286878fd649c",
+  "database": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\compact-implement-measurement-20261128-v2-286878fd649c\\state.sqlite3",
+  "deadline": "2026-12-02T16:00:00+00:00",
+  "initial_start": "2026-11-28T10:16:00.941205+00:00",
+  "initial_end": "2026-11-28T18:16:00.941205+00:00",
+  "daily_window": "03:00-11:00 America/New_York",
+  "repeats": 2,
+  "max_parallel_calls": 2,
+  "max_parallel_per_provider": 1,
+  "max_workflow_tokens": 300000,
+  "max_workflow_active_seconds": 480,
+  "daily_tokens_per_provider": 6000000,
+  "campaign_tokens_per_provider": 8000000,
+  "daily_requests_per_provider": 210,
+  "campaign_requests_per_provider": 300,
+  "quota_ceiling": 80,
+  "quota_poll_seconds": 1800,
+  "billing": "subscription-only",
+  "memory": "off; fresh invocation per stage; own trial plan only",
+  "pipeline": "exactly plan then code; solo uses same model/effort for both; no repair/resampling",
+  "scope": "coding only; full six-by-six plan/code factorial including same-model effort controls; mutable-alias native-CLI experiment",
+  "unknown_policy": "never replay; retain full reservation; verified unit cleanup then 1h cooldown on first transport uncertainty, second requires attention",
+  "armed": false,
+  "tier": "implement",
+  "task_suite": "compact-implement-1",
+  "output": {
+    "plan": 8192,
+    "code": 8192
+  },
+  "plan_hash": "5c94f051bd96dde3a6585035cee329dde794f851fc8c2dd3d03f31f8c7943c62"
+}

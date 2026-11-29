@@ -1,0 +1,654 @@
+{
+  "id": "mid-calc-cal1",
+  "domain": "coding",
+  "goal": "Implement evaluate(expression) in the supplied module. Evaluate an integer arithmetic expression string\nand return an int. Tokens are ASCII decimal literals (digits 0-9 only, leading zeros allowed), the\nbinary operators + - * / % ^, prefix unary - and +, parentheses, and the space character. Any other\ncharacter is a syntax error.\n\nPrecedence from tightest to loosest: parentheses; prefix unary - and + (which may repeat, so \"--3\" is 3);\n^ (exponentiation, right-associative); * / % (left-associative); + - (left-associative). Unary binds\ntighter than ^, so \"-2^2\" is 4 and \"2^-1\" has exponent -1. Implicit multiplication such as \"2(3)\" or\n\"(1)(2)\" and adjacent literals such as \"1 2\" are syntax errors, as are empty input, unbalanced\nparentheses, empty parentheses and missing operands.\n\n/ is integer division truncating toward zero (\"-7/2\" is -3). % is the remainder with the sign of the\ndividend, so a == (a/b)*b + a%b (\"-7%2\" is -1, \"7%-2\" is 1). 0^0 is 1.\n\nErrors: validate the syntax of the whole string before evaluating anything; a syntax error raises\nValueError. Then evaluate operands left before right and raise the first error encountered: division or\nremainder by zero raises ZeroDivisionError; a negative exponent raises ValueError; any literal or\nintermediate or final result whose absolute value exceeds 10**18 raises OverflowError.\nInputs are strings of at most 200 characters with parenthesis depth at most 30. Do not use eval, exec,\ncompile or ast. Use only the Python standard library. Hidden checks include precedence, associativity,\nunary chains, division/remainder signs, every error class and error ordering.",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def evaluate(expression):\n    raise NotImplementedError('implement the contract')\n"
+  },
+  "public_tests": "[{\"id\": \"precedence\", \"args\": [\"1 + 2 * 3 ^ 2\"], \"expected\": 19}, {\"id\": \"unary-power\", \"args\": [\"-2^2 - (7 / -2)\"], \"expected\": 7}, {\"id\": \"zero-division\", \"args\": [\"4 % (2 - 2)\"], \"expected\": null, \"exception\": \"ZeroDivisionError\"}]",
+  "final_tests": {},
+  "suite": "compact-mid-1",
+  "entrypoint": "evaluate",
+  "public_cases": [
+    {
+      "id": "precedence",
+      "args": [
+        "1 + 2 * 3 ^ 2"
+      ],
+      "expected": 19
+    },
+    {
+      "id": "unary-power",
+      "args": [
+        "-2^2 - (7 / -2)"
+      ],
+      "expected": 7
+    },
+    {
+      "id": "zero-division",
+      "args": [
+        "4 % (2 - 2)"
+      ],
+      "expected": null,
+      "exception": "ZeroDivisionError"
+    }
+  ],
+  "private_cases": {
+    "rules-and-errors": [
+      {
+        "id": "edge-0",
+        "args": [
+          "2^3^2"
+        ],
+        "expected": 512
+      },
+      {
+        "id": "edge-1",
+        "args": [
+          "(2^3)^2"
+        ],
+        "expected": 64
+      },
+      {
+        "id": "edge-2",
+        "args": [
+          "--3"
+        ],
+        "expected": 3
+      },
+      {
+        "id": "edge-3",
+        "args": [
+          "-+-3"
+        ],
+        "expected": 3
+      },
+      {
+        "id": "edge-4",
+        "args": [
+          "2^-1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-5",
+        "args": [
+          "-7/2"
+        ],
+        "expected": -3
+      },
+      {
+        "id": "edge-6",
+        "args": [
+          "7/-2"
+        ],
+        "expected": -3
+      },
+      {
+        "id": "edge-7",
+        "args": [
+          "-7%2"
+        ],
+        "expected": -1
+      },
+      {
+        "id": "edge-8",
+        "args": [
+          "7%-2"
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-9",
+        "args": [
+          "-8%-3"
+        ],
+        "expected": -2
+      },
+      {
+        "id": "edge-10",
+        "args": [
+          "0^0"
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-11",
+        "args": [
+          "1000000000000000000"
+        ],
+        "expected": 1000000000000000000
+      },
+      {
+        "id": "edge-12",
+        "args": [
+          "1000000000000000001"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "edge-13",
+        "args": [
+          "999999999999999999 + 2"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "edge-14",
+        "args": [
+          "2^62"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "edge-15",
+        "args": [
+          "2^59*2"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "edge-16",
+        "args": [
+          "(-2)^63"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "edge-17",
+        "args": [
+          "-2^63"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "edge-18",
+        "args": [
+          "10^18 / 0"
+        ],
+        "expected": null,
+        "exception": "ZeroDivisionError"
+      },
+      {
+        "id": "edge-19",
+        "args": [
+          "1/0 + ("
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-20",
+        "args": [
+          "2(3)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-21",
+        "args": [
+          "(1)(2)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-22",
+        "args": [
+          "1 2"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-23",
+        "args": [
+          ""
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-24",
+        "args": [
+          "   "
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-25",
+        "args": [
+          "()"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-26",
+        "args": [
+          "(1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-27",
+        "args": [
+          "1)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-28",
+        "args": [
+          "1 +"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-29",
+        "args": [
+          "* 2"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-30",
+        "args": [
+          "3 ^ ^ 2"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-31",
+        "args": [
+          "4 / 0 * 10^30"
+        ],
+        "expected": null,
+        "exception": "ZeroDivisionError"
+      },
+      {
+        "id": "edge-32",
+        "args": [
+          "10^30 * (4/0)"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "edge-33",
+        "args": [
+          "2 ^ 1 ^ 0 ^ 7"
+        ],
+        "expected": 2
+      },
+      {
+        "id": "edge-34",
+        "args": [
+          "1_000"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-35",
+        "args": [
+          "1 + 2\t"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-36",
+        "args": [
+          "007 * 3"
+        ],
+        "expected": 21
+      },
+      {
+        "id": "edge-37",
+        "args": [
+          "-(2^2)"
+        ],
+        "expected": -4
+      },
+      {
+        "id": "edge-38",
+        "args": [
+          "-(-(-(5)))"
+        ],
+        "expected": -5
+      },
+      {
+        "id": "edge-39",
+        "args": [
+          "6 / 4 * 4"
+        ],
+        "expected": 4
+      },
+      {
+        "id": "edge-40",
+        "args": [
+          "6 * 4 / 4"
+        ],
+        "expected": 6
+      },
+      {
+        "id": "edge-41",
+        "args": [
+          "-5 % 3 + -5 / 3"
+        ],
+        "expected": -3
+      }
+    ],
+    "seeded-expressions": [
+      {
+        "id": "seeded-0",
+        "args": [
+          "(-10)"
+        ],
+        "expected": -10
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          "0 / +*--(7)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          "2"
+        ],
+        "expected": 2
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          "(-(237041 + -3))"
+        ],
+        "expected": -237038
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          "2"
+        ],
+        "expected": 2
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          "7*((10+536) ^ (68453)9) * 1)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          "(928405+1) * (880 * 3)*893046 ^ 2"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          "5 2 3 85070^1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          "-(190083/(0/7)-7/(752)+1)"
+        ],
+        "expected": null,
+        "exception": "ZeroDivisionError"
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          "0 - 3+-10-0+(-3 - -1 + 936189/10*(1*3))"
+        ],
+        "expected": 280839
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          "-(1)/-3"
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          "-(1*7)*(701305%958654 + +7)"
+        ],
+        "expected": -4909184
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          "(3 + 0)^806 + 10 - 2"
+        ],
+        "expected": null,
+        "exception": "OverflowError"
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          "(-(1%2 % 1) - 0/608828*7 ^ 3 % (3))"
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          "7^2"
+        ],
+        "expected": 49
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          "1+(3+768) * (1 / 757589)"
+        ],
+        "expected": 1
+      },
+      {
+        "id": "seeded-16",
+        "args": [
+          "(-692865) % 381"
+        ],
+        "expected": -207
+      },
+      {
+        "id": "seeded-17",
+        "args": [
+          "-((0+0) % -3 + (515+925807) ^ 2)+(--(341946 / 2)-(2-229))"
+        ],
+        "expected": -858072276484
+      },
+      {
+        "id": "seeded-18",
+        "args": [
+          "1"
+        ],
+        "expected": 1
+      },
+      {
+        "id": "seeded-19",
+        "args": [
+          "660"
+        ],
+        "expected": 660
+      },
+      {
+        "id": "seeded-20",
+        "args": [
+          "10"
+        ],
+        "expected": 10
+      },
+      {
+        "id": "seeded-21",
+        "args": [
+          "1  (- 7 + 10"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-22",
+        "args": [
+          "344650 % ((10) + 0)"
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-23",
+        "args": [
+          "724 - -1"
+        ],
+        "expected": 725
+      },
+      {
+        "id": "seeded-24",
+        "args": [
+          "((0 * 1 + (-10)) % (7 * 821715+(842126 % 764345))*((727074)+748))"
+        ],
+        "expected": -7278220
+      },
+      {
+        "id": "seeded-25",
+        "args": [
+          "(-((7 * 2)*(+*2+3)))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-26",
+        "args": [
+          "-(2 + +(-1))-(1)"
+        ],
+        "expected": -2
+      },
+      {
+        "id": "seeded-27",
+        "args": [
+          "(0 * (1) + 3 * 0)%(0-10-1 * 7)"
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-28",
+        "args": [
+          "10 - ((3) * 7*-431 - 1 * 0)"
+        ],
+        "expected": 9061
+      },
+      {
+        "id": "seeded-29",
+        "args": [
+          "926819"
+        ],
+        "expected": 926819
+      },
+      {
+        "id": "seeded-30",
+        "args": [
+          "(695166) / ((1 - (7)) * (3-2))"
+        ],
+        "expected": -115861
+      },
+      {
+        "id": "seeded-31",
+        "args": [
+          "678977 - 422052--2"
+        ],
+        "expected": 256927
+      },
+      {
+        "id": "seeded-32",
+        "args": [
+          "(7+(2^(1))) * (+3)-((1  (+ 884)%(2-10)+66 * 0)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-33",
+        "args": [
+          "-((10-1) * 1)"
+        ],
+        "expected": -9
+      },
+      {
+        "id": "seeded-34",
+        "args": [
+          "((3^-112304)^1)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-35",
+        "args": [
+          "0)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-36",
+        "args": [
+          "10"
+        ],
+        "expected": 10
+      },
+      {
+        "id": "seeded-37",
+        "args": [
+          "(3)"
+        ],
+        "expected": 3
+      },
+      {
+        "id": "seeded-38",
+        "args": [
+          "--(3)"
+        ],
+        "expected": 3
+      },
+      {
+        "id": "seeded-39",
+        "args": [
+          "+((2+99)%1/-(251 - (2)))"
+        ],
+        "expected": 0
+      }
+    ]
+  }
+}

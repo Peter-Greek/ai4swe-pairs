@@ -1,0 +1,13 @@
+{
+  "task": "AI4SWE-Compact-compact-measurement-20261124-v2",
+  "state": "Ready",
+  "next_run": "2026-11-25T03:00:00.0000000-05:00",
+  "daily_start_eastern": "03:00",
+  "end_boundary": "2026-12-02T11:00:00-05:00",
+  "wake_to_run": true,
+  "logon_type": "Interactive",
+  "run_level": "Limited",
+  "executable": "<project>\\.venv\\Scripts\\pythonw.exe",
+  "arguments": "-m ai4swe compact daemon --output \"<project>\\experiments\\compact-measurement-20261124-v2\" --calibration-output \"<project>\\experiments\\compact-calibration-20261124-v2\"",
+  "supervising_llm_calls": 0
+}

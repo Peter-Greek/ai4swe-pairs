@@ -1,0 +1,16 @@
+{
+  "job_id": "0226-implement-portfolio-r2-luna-low-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 53.70300000000134,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 89.324619,
+  "known_tokens": 29609,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T11:28:05.340952+00:00"
+}

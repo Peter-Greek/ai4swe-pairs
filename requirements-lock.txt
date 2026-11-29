@@ -1,0 +1,17 @@
+# Exact environment of the clean-clone check (Windows 10, CPython 3.12.14):
+#   pip install -r requirements-lock.txt && pip install -e . --no-deps
+# Equivalent to: pip install -e ".[sandbox,dev]"
+colorama==0.4.6 ; sys_platform == "win32"
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+psutil==7.2.2
+Pygments==2.21.0
+pytest==9.2.0
+pywin32==312 ; sys_platform == "win32"
+ruff==0.17.4
+tzdata==2026.6
+wasmtime==50.0.1
+# Only for preparing the live-campaign VM (extra "vm"):
+# pycdlib==1.14.0
+# passlib==1.7.4

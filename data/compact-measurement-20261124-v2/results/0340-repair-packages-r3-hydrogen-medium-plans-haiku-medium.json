@@ -1,0 +1,65 @@
+{
+  "job_id": "0340-repair-packages-r3-hydrogen-medium-plans-haiku-medium",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 37.86000000000058,
+  "grader_seconds": 1.75,
+  "queue_to_finish_seconds": 79.547128,
+  "known_tokens": 20197,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1130941151,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "fresh-seeded": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23500000000058208,
+      "fuel_used": 1156667995,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 16,
+      "passed_cases": 16,
+      "failures": []
+    },
+    "bounded-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1131970581,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-26T08:07:47.920978+00:00"
+}

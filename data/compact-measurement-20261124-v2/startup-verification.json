@@ -1,0 +1,101 @@
+{
+  "verified_at": "2026-11-24T21:01:40.653535+00:00",
+  "source_matches": true,
+  "source_hash": "4d4f336ecd5f5ab4ad4f4bdb0b23b5300dd2080d52e8ee505604765bfc663b73",
+  "daemon": {
+    "phase": "collecting",
+    "owner": {
+      "pid": 70276,
+      "created": 1795553900.0498555
+    },
+    "started_at": "2026-11-24T20:58:20.941478+00:00",
+    "deadline": "2026-12-02T16:00:00+00:00",
+    "automatic_llm_reviews": 0,
+    "updated_at": "2026-11-24T20:58:20.983583+00:00",
+    "done": 0,
+    "passed": 0
+  },
+  "measurement_done": 9,
+  "measurement_passed": 9,
+  "active_calls": 2,
+  "usage": {
+    "google-subscription": {
+      "known": 108461,
+      "charged": 421805,
+      "requests": 8,
+      "unknown": 0
+    },
+    "claude-subscription": {
+      "known": 43846,
+      "charged": 43846,
+      "requests": 9,
+      "unknown": 0
+    },
+    "codex-subscription": {
+      "known": 53260,
+      "charged": 366604,
+      "requests": 6,
+      "unknown": 0
+    }
+  },
+  "security_halt": null,
+  "observed_measurements": [
+    {
+      "condition": "haiku-low-plans-hydrogen-low",
+      "task": "repair-packages-r1",
+      "success": true,
+      "seconds": 25.500000000014552
+    },
+    {
+      "condition": "haiku-medium-plans-luna-medium",
+      "task": "repair-ledger-r1",
+      "success": true,
+      "seconds": 26.672999999995227
+    },
+    {
+      "condition": "hydrogen-medium-plans-luna-medium",
+      "task": "repair-portfolio-r1",
+      "success": true,
+      "seconds": 42.04700000000594
+    },
+    {
+      "condition": "haiku-medium-plans-haiku-low",
+      "task": "repair-packages-r1",
+      "success": true,
+      "seconds": 24.889000000010128
+    },
+    {
+      "condition": "luna-medium-plans-hydrogen-medium",
+      "task": "repair-packages-r1",
+      "success": true,
+      "seconds": 38.43799999998009
+    },
+    {
+      "condition": "luna-low-plans-hydrogen-low",
+      "task": "repair-route-r1",
+      "success": true,
+      "seconds": 21.812000000005355
+    },
+    {
+      "condition": "solo-hydrogen-medium",
+      "task": "repair-route-r1",
+      "success": true,
+      "seconds": 39.76600000000326
+    },
+    {
+      "condition": "haiku-medium-plans-hydrogen-low",
+      "task": "repair-portfolio-r1",
+      "success": true,
+      "seconds": 27.936999999990803
+    },
+    {
+      "condition": "solo-haiku-medium",
+      "task": "repair-packages-r1",
+      "success": true,
+      "seconds": 23.656000000002678
+    }
+  ],
+  "context_links_checked": 159,
+  "missing_links": [],
+  "copied_evidence_hashes_match": true
+}

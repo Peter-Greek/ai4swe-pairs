@@ -1,0 +1,16 @@
+{
+  "job_id": "0401-repair-ledger-r3-solo-haiku-medium",
+  "status": "unknown",
+  "success": false,
+  "failure_kind": "unknown",
+  "active_seconds": 2.014999999999418,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 5.312034,
+  "known_tokens": 0,
+  "usage_complete": false,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 1,
+  "finished_at": "2026-11-26T08:16:07.176401+00:00"
+}

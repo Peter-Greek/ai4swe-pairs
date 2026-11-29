@@ -1,0 +1,16 @@
+{
+  "job_id": "0336-repair-portfolio-r3-luna-medium-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 55.79699999999866,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 58.940724,
+  "known_tokens": 31653,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T08:34:46.741317+00:00"
+}

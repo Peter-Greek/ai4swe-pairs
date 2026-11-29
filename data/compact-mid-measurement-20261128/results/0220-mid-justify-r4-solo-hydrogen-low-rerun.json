@@ -1,0 +1,65 @@
+{
+  "job_id": "0220-mid-justify-r4-solo-hydrogen-low-rerun",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 22.765999999988708,
+  "grader_seconds": 1.687999999994645,
+  "queue_to_finish_seconds": 25.854533,
+  "known_tokens": 23339,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1132817168,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "layout-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1133532518,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 13,
+      "passed_cases": 13,
+      "failures": []
+    },
+    "seeded-texts": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1154565105,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 30,
+      "passed_cases": 30,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-29T03:16:45.966405+00:00"
+}

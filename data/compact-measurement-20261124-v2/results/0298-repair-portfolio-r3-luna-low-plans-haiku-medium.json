@@ -1,0 +1,16 @@
+{
+  "job_id": "0298-repair-portfolio-r3-luna-low-plans-haiku-medium",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 47.750999999998385,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 49.48281,
+  "known_tokens": 26656,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T08:27:45.094753+00:00"
+}

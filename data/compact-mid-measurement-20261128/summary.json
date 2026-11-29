@@ -1,0 +1,195 @@
+{
+  "planned": 240,
+  "done": 240,
+  "passed": 235,
+  "pending": 0,
+  "source_matches": true,
+  "data_role": "prospective-measurement",
+  "deadline": "2026-12-02T16:00:00+00:00",
+  "session": {
+    "end_at": "2026-11-29T10:24:01.850821+00:00",
+    "error": null,
+    "finished_at": "2026-11-29T03:21:29.315004+00:00",
+    "owner": {
+      "created": 1795919100.6875732,
+      "pid": 52644
+    },
+    "phase": "complete"
+  },
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "gpu": "NVIDIA GeForce GTX 1060 6GB, 6144 MiB, 582.78",
+    "logical_cpus": 32,
+    "machine": "AMD64",
+    "packages": {
+      "ai4swe": "0.1.0",
+      "playwright": "1.65.0",
+      "psutil": "7.2.2",
+      "pywin32": "312",
+      "pywinauto": "0.6.9",
+      "wasmtime": "50.0.1"
+    },
+    "physical_memory_bytes": 68327096320,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "system": "Windows"
+  },
+  "providers": [
+    {
+      "id": "codex-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"codex-cli 0.169.0\",\"executable_sha256\":\"dbb564a83e0c13ad9f05122f54db7a284af7722deb87bffab8070b1ffa65bdf4\",\"provider\":\"codex-subscription\",\"worker_sha256\":\"8ce0f0ccb8d899694ff56b9bd7e84ad85223cf06273f5d314e49db0aa3dd4f4d\"}",
+      "consecutive_policy": 0
+    },
+    {
+      "id": "google-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"1.5.9\",\"executable_sha256\":\"917a87fa8be560b2a5fd7eb5c84001c6a819f176f7e955c50187df4dbb8732f3\",\"provider\":\"google-subscription\",\"worker_sha256\":\"8ce0f0ccb8d899694ff56b9bd7e84ad85223cf06273f5d314e49db0aa3dd4f4d\"}",
+      "consecutive_policy": 0
+    },
+    {
+      "id": "claude-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"2.1.326 (Claude Code)\",\"executable_sha256\":\"ece99c6a042d6a760361e045e63bc87929b449bb25f48bf31387ddfe80605c68\",\"provider\":\"claude-subscription\",\"worker_sha256\":\"8ce0f0ccb8d899694ff56b9bd7e84ad85223cf06273f5d314e49db0aa3dd4f4d\"}",
+      "consecutive_policy": 0
+    }
+  ],
+  "usage": {
+    "claude-subscription": {
+      "known": 708951,
+      "charged": 708951,
+      "requests": 144,
+      "unknown": 0
+    },
+    "codex-subscription": {
+      "known": 1511988,
+      "charged": 1511988,
+      "requests": 144,
+      "unknown": 0
+    },
+    "google-subscription": {
+      "known": 2050911,
+      "charged": 2050911,
+      "requests": 144,
+      "unknown": 0
+    }
+  },
+  "updated_at": "2026-11-29T03:21:44.520414+00:00",
+  "active_calls": 0,
+  "failure_counts": {},
+  "conditions": [
+    {
+      "condition": "solo-luna-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 15,
+      "median_active_seconds": 25.546000000016647
+    },
+    {
+      "condition": "solo-haiku-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 21.101999999998952
+    },
+    {
+      "condition": "solo-hydrogen-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 23.09299999999348
+    },
+    {
+      "condition": "direct-luna-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 17.695499999994354
+    },
+    {
+      "condition": "direct-haiku-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 14.422000000005937
+    },
+    {
+      "condition": "direct-hydrogen-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 13.00800000000163
+    },
+    {
+      "condition": "solo-luna-low-rerun",
+      "planned": 16,
+      "observed": 16,
+      "passed": 14,
+      "median_active_seconds": 24.999499999990803
+    },
+    {
+      "condition": "solo-haiku-low-rerun",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 21.656000000009954
+    },
+    {
+      "condition": "solo-hydrogen-low-rerun",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 22.80549999998766
+    },
+    {
+      "condition": "luna-low-plans-haiku-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 15,
+      "median_active_seconds": 21.797499999993306
+    },
+    {
+      "condition": "luna-low-plans-hydrogen-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 20.625
+    },
+    {
+      "condition": "haiku-low-plans-luna-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 26.273000000001048
+    },
+    {
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 21.243000000002212
+    },
+    {
+      "condition": "hydrogen-low-plans-luna-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 16,
+      "median_active_seconds": 28.422000000005937
+    },
+    {
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planned": 16,
+      "observed": 16,
+      "passed": 15,
+      "median_active_seconds": 25.171500000004016
+    }
+  ],
+  "actual_usage_complete": true,
+  "interpretation": "Four task families, three matched repair variants; cases are not independent trials. Model+CLI configurations, not raw-model rankings."
+}

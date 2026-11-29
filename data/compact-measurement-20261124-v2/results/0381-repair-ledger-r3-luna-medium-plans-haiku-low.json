@@ -1,0 +1,65 @@
+{
+  "job_id": "0381-repair-ledger-r3-luna-medium-plans-haiku-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 22.889999999999418,
+  "grader_seconds": 1.515000000001237,
+  "queue_to_finish_seconds": 25.033354,
+  "known_tokens": 16503,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2349999999987631,
+      "fuel_used": 1130419046,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    },
+    "fresh-seeded": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2349999999987631,
+      "fuel_used": 1161875547,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 16,
+      "passed_cases": 16,
+      "failures": []
+    },
+    "bounded-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.21899999999914144,
+      "fuel_used": 1144162128,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-28T08:39:35.202280+00:00"
+}

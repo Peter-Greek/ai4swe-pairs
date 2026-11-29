@@ -1,0 +1,65 @@
+{
+  "job_id": "0124-mid-lfu-r3-haiku-low-plans-luna-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 21.29700000002049,
+  "grader_seconds": 1.7340000000112923,
+  "queue_to_finish_seconds": 36.1871,
+  "known_tokens": 14049,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1131165489,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "policy-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2649999999994179,
+      "fuel_used": 1132315936,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 8,
+      "passed_cases": 8,
+      "failures": []
+    },
+    "seeded-traces": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1180389219,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 30,
+      "passed_cases": 30,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-29T02:54:55.671944+00:00"
+}

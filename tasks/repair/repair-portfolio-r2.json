@@ -1,0 +1,1623 @@
+{
+  "id": "repair-portfolio-r2",
+  "domain": "coding",
+  "goal": "Repair the supplied faulty module. Implement choose_projects(projects, budget) in the supplied module. Solve the exact dependency-constrained\nportfolio problem; a greedy approximation is insufficient. Return {\"ids\": sorted selected IDs,\n\"cost\": total cost, \"value\": total value}. Each project has a unique nonempty ASCII id, nonnegative\ninteger cost, integer value (possibly negative), requires (IDs that must also be selected), and\nconflicts (IDs that cannot coexist). All referenced IDs exist. Conflicts are effectively symmetric\neven when listed on only one project. Prerequisite cycles are allowed: selecting one member may\nforce the whole cycle. A project that conflicts with a prerequisite cannot be selected.\n\nBudget is a nonnegative integer. Choose a feasible subset with maximum total value; break ties by\nminimum cost, then by the lexicographically smallest tuple of sorted IDs using Python string order.\nThe empty subset is feasible and participates in ties. Zero-cost and zero/negative-value projects\nstill obey all rules. Input order must not affect the answer. Do not mutate any input. Inputs have\nat most 18 projects and otherwise obey this schema. Use only the Python standard library. Public\ntests are examples, not the full contract. Private tests include independent seeded exact oracles,\nclosure, cycles, asymmetric conflicts, greedy counterexamples and deterministic tie-breaking.\nAt most 12 projects are required in this repair track.",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def choose_projects(projects, budget):\n    n = len(projects)\n    position = {p['id']: i for i, p in enumerate(projects)}\n    requires = [sum(1 << position[x] for x in set(p['requires'])) for p in projects]\n    conflicts = [sum(1 << position[x] for x in set(p['conflicts'])) for p in projects]\n    best = (0, 0, ())\n    answer = {'ids': [], 'cost': 0, 'value': 0}\n    upper = [0] * (n + 1)\n    for i in range(n - 1, -1, -1):\n        upper[i] = upper[i + 1] + max(0, projects[i]['value'])\n\n    def visit(index, mask, cost, value):\n        nonlocal best, answer\n        if cost > budget or value + upper[index] < -best[0]:\n            return\n        if index == n:\n            ids = []\n            for i in range(n):\n                if mask & (1 << i):\n                    if requires[i] & mask != requires[i] or conflicts[i] & mask:\n                        return\n                    ids.append(projects[i]['id'])\n            ids.sort(reverse=True)\n            key = (-value, -cost, tuple(ids))\n            if key < best:\n                best = key\n                answer = {'ids': ids, 'cost': cost, 'value': value}\n            return\n        project = projects[index]\n        visit(index + 1, mask | (1 << index), cost + project['cost'], value + project['value'])\n        visit(index + 1, mask, cost, value)\n\n    visit(0, 0, 0, 0)\n    return answer\n"
+  },
+  "public_tests": "[{\"id\": \"basic\", \"args\": [[{\"id\": \"a\", \"cost\": 3, \"value\": 4, \"requires\": [], \"conflicts\": []}, {\"id\": \"b\", \"cost\": 2, \"value\": 3, \"requires\": [], \"conflicts\": []}], 5], \"expected\": {\"ids\": [\"a\", \"b\"], \"cost\": 5, \"value\": 7}}, {\"id\": \"prerequisite\", \"args\": [[{\"id\": \"base\", \"cost\": 2, \"value\": -1, \"requires\": [], \"conflicts\": []}, {\"id\": \"feature\", \"cost\": 2, \"value\": 9, \"requires\": [\"base\"], \"conflicts\": []}], 4], \"expected\": {\"ids\": [\"base\", \"feature\"], \"cost\": 4, \"value\": 8}}, {\"id\": \"tie\", \"args\": [[{\"id\": \"b\", \"cost\": 1, \"value\": 3, \"requires\": [], \"conflicts\": []}, {\"id\": \"a\", \"cost\": 1, \"value\": 3, \"requires\": [], \"conflicts\": []}], 1], \"expected\": {\"ids\": [\"a\"], \"cost\": 1, \"value\": 3}}]",
+  "final_tests": {},
+  "suite": "compact-repair-1",
+  "entrypoint": "choose_projects",
+  "public_cases": [
+    {
+      "id": "basic",
+      "args": [
+        [
+          {
+            "id": "a",
+            "cost": 3,
+            "value": 4,
+            "requires": [],
+            "conflicts": []
+          },
+          {
+            "id": "b",
+            "cost": 2,
+            "value": 3,
+            "requires": [],
+            "conflicts": []
+          }
+        ],
+        5
+      ],
+      "expected": {
+        "ids": [
+          "a",
+          "b"
+        ],
+        "cost": 5,
+        "value": 7
+      }
+    },
+    {
+      "id": "prerequisite",
+      "args": [
+        [
+          {
+            "id": "base",
+            "cost": 2,
+            "value": -1,
+            "requires": [],
+            "conflicts": []
+          },
+          {
+            "id": "feature",
+            "cost": 2,
+            "value": 9,
+            "requires": [
+              "base"
+            ],
+            "conflicts": []
+          }
+        ],
+        4
+      ],
+      "expected": {
+        "ids": [
+          "base",
+          "feature"
+        ],
+        "cost": 4,
+        "value": 8
+      }
+    },
+    {
+      "id": "tie",
+      "args": [
+        [
+          {
+            "id": "b",
+            "cost": 1,
+            "value": 3,
+            "requires": [],
+            "conflicts": []
+          },
+          {
+            "id": "a",
+            "cost": 1,
+            "value": 3,
+            "requires": [],
+            "conflicts": []
+          }
+        ],
+        1
+      ],
+      "expected": {
+        "ids": [
+          "a"
+        ],
+        "cost": 1,
+        "value": 3
+      }
+    }
+  ],
+  "private_cases": {
+    "fresh-seeded": [
+      {
+        "id": "seeded-0",
+        "args": [
+          [
+            {
+              "id": "p00",
+              "cost": 4,
+              "value": 8,
+              "requires": [],
+              "conflicts": [
+                "p05"
+              ]
+            },
+            {
+              "id": "p01",
+              "cost": 0,
+              "value": -3,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p03",
+              "cost": 1,
+              "value": 2,
+              "requires": [],
+              "conflicts": [
+                "p00"
+              ]
+            },
+            {
+              "id": "p06",
+              "cost": 5,
+              "value": -4,
+              "requires": [
+                "p01"
+              ],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p04",
+              "cost": 2,
+              "value": 13,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 3,
+              "value": 8,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p02",
+              "cost": 2,
+              "value": 1,
+              "requires": [
+                "p05"
+              ],
+              "conflicts": []
+            }
+          ],
+          9
+        ],
+        "expected": {
+          "ids": [
+            "p02",
+            "p03",
+            "p04",
+            "p05"
+          ],
+          "cost": 8,
+          "value": 24
+        }
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          [
+            {
+              "id": "p03",
+              "cost": 2,
+              "value": 11,
+              "requires": [
+                "p00",
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 2,
+              "value": 12,
+              "requires": [
+                "p06"
+              ],
+              "conflicts": [
+                "p00",
+                "p04"
+              ]
+            },
+            {
+              "id": "p00",
+              "cost": 2,
+              "value": 4,
+              "requires": [],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p01",
+              "cost": 5,
+              "value": 14,
+              "requires": [
+                "p00",
+                "p03",
+                "p05"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p06",
+              "cost": 0,
+              "value": -4,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p02",
+              "cost": 2,
+              "value": 8,
+              "requires": [
+                "p05"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 3,
+              "value": 13,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": []
+            }
+          ],
+          8
+        ],
+        "expected": {
+          "ids": [
+            "p00",
+            "p03",
+            "p04"
+          ],
+          "cost": 7,
+          "value": 28
+        }
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          [
+            {
+              "id": "p06",
+              "cost": 2,
+              "value": -4,
+              "requires": [
+                "p01",
+                "p04",
+                "p07"
+              ],
+              "conflicts": [
+                "p03",
+                "p07"
+              ]
+            },
+            {
+              "id": "p00",
+              "cost": 5,
+              "value": -3,
+              "requires": [
+                "p02",
+                "p08"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 0,
+              "value": 9,
+              "requires": [
+                "p03"
+              ],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p05",
+              "cost": 2,
+              "value": 14,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p08",
+              "cost": 1,
+              "value": 9,
+              "requires": [
+                "p00",
+                "p01",
+                "p05"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p03",
+              "cost": 1,
+              "value": 7,
+              "requires": [],
+              "conflicts": [
+                "p00",
+                "p02",
+                "p06"
+              ]
+            },
+            {
+              "id": "p04",
+              "cost": 4,
+              "value": -2,
+              "requires": [],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p02",
+              "cost": 3,
+              "value": -4,
+              "requires": [
+                "p06"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p07",
+              "cost": 3,
+              "value": 1,
+              "requires": [
+                "p01",
+                "p06"
+              ],
+              "conflicts": []
+            }
+          ],
+          14
+        ],
+        "expected": {
+          "ids": [
+            "p01",
+            "p03",
+            "p05"
+          ],
+          "cost": 3,
+          "value": 30
+        }
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          [
+            {
+              "id": "p05",
+              "cost": 3,
+              "value": 0,
+              "requires": [],
+              "conflicts": [
+                "p03"
+              ]
+            },
+            {
+              "id": "p02",
+              "cost": 4,
+              "value": -3,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 3,
+              "value": 8,
+              "requires": [
+                "p05"
+              ],
+              "conflicts": [
+                "p05"
+              ]
+            },
+            {
+              "id": "p00",
+              "cost": 5,
+              "value": -3,
+              "requires": [
+                "p05"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p03",
+              "cost": 4,
+              "value": -1,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 4,
+              "value": 5,
+              "requires": [],
+              "conflicts": []
+            }
+          ],
+          14
+        ],
+        "expected": {
+          "ids": [
+            "p04"
+          ],
+          "cost": 4,
+          "value": 5
+        }
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          [
+            {
+              "id": "p02",
+              "cost": 3,
+              "value": 0,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p03",
+              "cost": 2,
+              "value": 1,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": [
+                "p06"
+              ]
+            },
+            {
+              "id": "p05",
+              "cost": 0,
+              "value": 10,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p06",
+              "cost": 5,
+              "value": 6,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 4,
+              "value": -4,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p00",
+              "cost": 2,
+              "value": 13,
+              "requires": [
+                "p04",
+                "p05"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 0,
+              "value": 3,
+              "requires": [],
+              "conflicts": []
+            }
+          ],
+          8
+        ],
+        "expected": {
+          "ids": [
+            "p00",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "cost": 7,
+          "value": 32
+        }
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          [
+            {
+              "id": "p01",
+              "cost": 3,
+              "value": 3,
+              "requires": [
+                "p03",
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 4,
+              "value": 7,
+              "requires": [
+                "p03"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p02",
+              "cost": 5,
+              "value": 7,
+              "requires": [
+                "p03"
+              ],
+              "conflicts": [
+                "p01",
+                "p05"
+              ]
+            },
+            {
+              "id": "p04",
+              "cost": 0,
+              "value": 3,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p00",
+              "cost": 3,
+              "value": 7,
+              "requires": [],
+              "conflicts": [
+                "p04",
+                "p05"
+              ]
+            },
+            {
+              "id": "p03",
+              "cost": 3,
+              "value": 11,
+              "requires": [],
+              "conflicts": []
+            }
+          ],
+          5
+        ],
+        "expected": {
+          "ids": [
+            "p03"
+          ],
+          "cost": 3,
+          "value": 11
+        }
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          [
+            {
+              "id": "p02",
+              "cost": 0,
+              "value": -3,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p08",
+              "cost": 1,
+              "value": 14,
+              "requires": [
+                "p05",
+                "p06"
+              ],
+              "conflicts": [
+                "p09"
+              ]
+            },
+            {
+              "id": "p01",
+              "cost": 5,
+              "value": 1,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": [
+                "p07"
+              ]
+            },
+            {
+              "id": "p03",
+              "cost": 0,
+              "value": 12,
+              "requires": [
+                "p01"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p00",
+              "cost": 2,
+              "value": 0,
+              "requires": [],
+              "conflicts": [
+                "p09"
+              ]
+            },
+            {
+              "id": "p07",
+              "cost": 4,
+              "value": 10,
+              "requires": [
+                "p00",
+                "p01",
+                "p03",
+                "p08"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 4,
+              "value": -4,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p09",
+              "cost": 0,
+              "value": 14,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 3,
+              "value": 7,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": [
+                "p07"
+              ]
+            },
+            {
+              "id": "p06",
+              "cost": 0,
+              "value": 7,
+              "requires": [
+                "p05",
+                "p09"
+              ],
+              "conflicts": []
+            }
+          ],
+          3
+        ],
+        "expected": {
+          "ids": [
+            "p09"
+          ],
+          "cost": 0,
+          "value": 14
+        }
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          [
+            {
+              "id": "p00",
+              "cost": 4,
+              "value": 0,
+              "requires": [
+                "p03",
+                "p04"
+              ],
+              "conflicts": [
+                "p02",
+                "p05"
+              ]
+            },
+            {
+              "id": "p03",
+              "cost": 4,
+              "value": 0,
+              "requires": [],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p02",
+              "cost": 4,
+              "value": 6,
+              "requires": [
+                "p01"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 0,
+              "value": 3,
+              "requires": [],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p05",
+              "cost": 1,
+              "value": 1,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 2,
+              "value": 14,
+              "requires": [],
+              "conflicts": [
+                "p00"
+              ]
+            }
+          ],
+          11
+        ],
+        "expected": {
+          "ids": [
+            "p01",
+            "p02"
+          ],
+          "cost": 6,
+          "value": 20
+        }
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          [
+            {
+              "id": "p06",
+              "cost": 1,
+              "value": 10,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 4,
+              "value": 9,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": [
+                "p01",
+                "p06"
+              ]
+            },
+            {
+              "id": "p08",
+              "cost": 4,
+              "value": 11,
+              "requires": [],
+              "conflicts": [
+                "p06"
+              ]
+            },
+            {
+              "id": "p03",
+              "cost": 5,
+              "value": 9,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 3,
+              "value": 10,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p07",
+              "cost": 1,
+              "value": 1,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p02",
+              "cost": 4,
+              "value": 10,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p09",
+              "cost": 0,
+              "value": 0,
+              "requires": [
+                "p04",
+                "p07",
+                "p08"
+              ],
+              "conflicts": [
+                "p06"
+              ]
+            },
+            {
+              "id": "p01",
+              "cost": 4,
+              "value": 9,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p00",
+              "cost": 0,
+              "value": 0,
+              "requires": [],
+              "conflicts": [
+                "p02"
+              ]
+            }
+          ],
+          5
+        ],
+        "expected": {
+          "ids": [
+            "p00",
+            "p04",
+            "p06",
+            "p07"
+          ],
+          "cost": 5,
+          "value": 21
+        }
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          [
+            {
+              "id": "p02",
+              "cost": 2,
+              "value": -2,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 4,
+              "value": -1,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p00",
+              "cost": 2,
+              "value": -3,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p03",
+              "cost": 5,
+              "value": 1,
+              "requires": [],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p07",
+              "cost": 5,
+              "value": 14,
+              "requires": [
+                "p01",
+                "p02"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p06",
+              "cost": 2,
+              "value": 4,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": [
+                "p04"
+              ]
+            },
+            {
+              "id": "p04",
+              "cost": 0,
+              "value": -4,
+              "requires": [
+                "p07"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 3,
+              "value": 10,
+              "requires": [],
+              "conflicts": [
+                "p04"
+              ]
+            }
+          ],
+          5
+        ],
+        "expected": {
+          "ids": [
+            "p05"
+          ],
+          "cost": 3,
+          "value": 10
+        }
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          [
+            {
+              "id": "p03",
+              "cost": 1,
+              "value": 1,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p02",
+              "cost": 3,
+              "value": 11,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p00",
+              "cost": 2,
+              "value": 8,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": [
+                "p01"
+              ]
+            },
+            {
+              "id": "p01",
+              "cost": 1,
+              "value": -4,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 2,
+              "value": 7,
+              "requires": [],
+              "conflicts": []
+            }
+          ],
+          2
+        ],
+        "expected": {
+          "ids": [
+            "p04"
+          ],
+          "cost": 2,
+          "value": 7
+        }
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          [
+            {
+              "id": "p02",
+              "cost": 2,
+              "value": -1,
+              "requires": [
+                "p01"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 0,
+              "value": 1,
+              "requires": [],
+              "conflicts": [
+                "p01"
+              ]
+            },
+            {
+              "id": "p04",
+              "cost": 4,
+              "value": -2,
+              "requires": [
+                "p07"
+              ],
+              "conflicts": [
+                "p01"
+              ]
+            },
+            {
+              "id": "p03",
+              "cost": 4,
+              "value": 14,
+              "requires": [],
+              "conflicts": [
+                "p02"
+              ]
+            },
+            {
+              "id": "p00",
+              "cost": 5,
+              "value": 9,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p07",
+              "cost": 1,
+              "value": 12,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 0,
+              "value": 0,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p06",
+              "cost": 1,
+              "value": 3,
+              "requires": [],
+              "conflicts": [
+                "p03"
+              ]
+            }
+          ],
+          3
+        ],
+        "expected": {
+          "ids": [
+            "p05",
+            "p06"
+          ],
+          "cost": 1,
+          "value": 4
+        }
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          [
+            {
+              "id": "p03",
+              "cost": 2,
+              "value": -4,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": [
+                "p00"
+              ]
+            },
+            {
+              "id": "p08",
+              "cost": 4,
+              "value": 2,
+              "requires": [
+                "p06"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p07",
+              "cost": 3,
+              "value": -4,
+              "requires": [
+                "p03"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 5,
+              "value": 3,
+              "requires": [
+                "p01",
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 1,
+              "value": 7,
+              "requires": [
+                "p01",
+                "p07"
+              ],
+              "conflicts": [
+                "p00",
+                "p06"
+              ]
+            },
+            {
+              "id": "p06",
+              "cost": 5,
+              "value": 0,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p02",
+              "cost": 2,
+              "value": 8,
+              "requires": [
+                "p01",
+                "p05",
+                "p06"
+              ],
+              "conflicts": [
+                "p01",
+                "p06"
+              ]
+            },
+            {
+              "id": "p00",
+              "cost": 4,
+              "value": 2,
+              "requires": [
+                "p06"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 5,
+              "value": 10,
+              "requires": [
+                "p02",
+                "p08"
+              ],
+              "conflicts": [
+                "p05"
+              ]
+            }
+          ],
+          3
+        ],
+        "expected": {
+          "ids": [],
+          "cost": 0,
+          "value": 0
+        }
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          [
+            {
+              "id": "p04",
+              "cost": 5,
+              "value": 3,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p00",
+              "cost": 5,
+              "value": 1,
+              "requires": [
+                "p06"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p02",
+              "cost": 3,
+              "value": -3,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p03",
+              "cost": 5,
+              "value": 11,
+              "requires": [
+                "p05",
+                "p07"
+              ],
+              "conflicts": [
+                "p00"
+              ]
+            },
+            {
+              "id": "p05",
+              "cost": 5,
+              "value": 10,
+              "requires": [],
+              "conflicts": [
+                "p00"
+              ]
+            },
+            {
+              "id": "p01",
+              "cost": 2,
+              "value": -2,
+              "requires": [],
+              "conflicts": [
+                "p04",
+                "p06"
+              ]
+            },
+            {
+              "id": "p06",
+              "cost": 4,
+              "value": 0,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p07",
+              "cost": 2,
+              "value": -3,
+              "requires": [],
+              "conflicts": []
+            }
+          ],
+          8
+        ],
+        "expected": {
+          "ids": [
+            "p05"
+          ],
+          "cost": 5,
+          "value": 10
+        }
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          [
+            {
+              "id": "p06",
+              "cost": 1,
+              "value": 6,
+              "requires": [],
+              "conflicts": [
+                "p03"
+              ]
+            },
+            {
+              "id": "p02",
+              "cost": 4,
+              "value": -2,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 5,
+              "value": 6,
+              "requires": [
+                "p00",
+                "p06"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 3,
+              "value": 4,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": [
+                "p04"
+              ]
+            },
+            {
+              "id": "p03",
+              "cost": 2,
+              "value": 1,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p00",
+              "cost": 0,
+              "value": 2,
+              "requires": [],
+              "conflicts": [
+                "p01"
+              ]
+            },
+            {
+              "id": "p04",
+              "cost": 3,
+              "value": 11,
+              "requires": [],
+              "conflicts": [
+                "p06"
+              ]
+            }
+          ],
+          8
+        ],
+        "expected": {
+          "ids": [
+            "p00",
+            "p03",
+            "p04"
+          ],
+          "cost": 5,
+          "value": 14
+        }
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          [
+            {
+              "id": "p00",
+              "cost": 0,
+              "value": -1,
+              "requires": [
+                "p01",
+                "p07"
+              ],
+              "conflicts": [
+                "p02",
+                "p05"
+              ]
+            },
+            {
+              "id": "p03",
+              "cost": 4,
+              "value": -2,
+              "requires": [
+                "p00",
+                "p08"
+              ],
+              "conflicts": [
+                "p01"
+              ]
+            },
+            {
+              "id": "p07",
+              "cost": 0,
+              "value": -2,
+              "requires": [
+                "p08"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 5,
+              "value": 14,
+              "requires": [
+                "p07"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p06",
+              "cost": 2,
+              "value": 8,
+              "requires": [
+                "p04"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 3,
+              "value": 2,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 3,
+              "value": -2,
+              "requires": [],
+              "conflicts": [
+                "p00",
+                "p06"
+              ]
+            },
+            {
+              "id": "p02",
+              "cost": 0,
+              "value": 0,
+              "requires": [
+                "p00"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p08",
+              "cost": 2,
+              "value": -2,
+              "requires": [],
+              "conflicts": [
+                "p07"
+              ]
+            }
+          ],
+          6
+        ],
+        "expected": {
+          "ids": [],
+          "cost": 0,
+          "value": 0
+        }
+      }
+    ],
+    "bounded-scale": [
+      {
+        "id": "bounded-scale",
+        "args": [
+          [
+            {
+              "id": "p02",
+              "cost": 2,
+              "value": 2,
+              "requires": [
+                "p01"
+              ],
+              "conflicts": [
+                "p00"
+              ]
+            },
+            {
+              "id": "p07",
+              "cost": 2,
+              "value": 12,
+              "requires": [],
+              "conflicts": [
+                "p05"
+              ]
+            },
+            {
+              "id": "p09",
+              "cost": 1,
+              "value": 1,
+              "requires": [
+                "p08"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p08",
+              "cost": 3,
+              "value": -2,
+              "requires": [],
+              "conflicts": [
+                "p06"
+              ]
+            },
+            {
+              "id": "p00",
+              "cost": 4,
+              "value": 7,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p06",
+              "cost": 0,
+              "value": 14,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p05",
+              "cost": 0,
+              "value": 14,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p11",
+              "cost": 1,
+              "value": 4,
+              "requires": [
+                "p10"
+              ],
+              "conflicts": [
+                "p09"
+              ]
+            },
+            {
+              "id": "p10",
+              "cost": 3,
+              "value": 4,
+              "requires": [
+                "p09"
+              ],
+              "conflicts": []
+            },
+            {
+              "id": "p04",
+              "cost": 2,
+              "value": 11,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p01",
+              "cost": 4,
+              "value": 13,
+              "requires": [],
+              "conflicts": []
+            },
+            {
+              "id": "p03",
+              "cost": 1,
+              "value": 16,
+              "requires": [
+                "p02"
+              ],
+              "conflicts": []
+            }
+          ],
+          17
+        ],
+        "expected": {
+          "ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "cost": 9,
+          "value": 70
+        }
+      }
+    ]
+  }
+}

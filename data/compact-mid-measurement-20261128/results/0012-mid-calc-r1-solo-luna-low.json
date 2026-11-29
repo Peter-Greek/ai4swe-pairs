@@ -1,0 +1,65 @@
+{
+  "job_id": "0012-mid-calc-r1-solo-luna-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 35.9369999999908,
+  "grader_seconds": 1.7339999999967404,
+  "queue_to_finish_seconds": 38.775071,
+  "known_tokens": 21266,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1141416444,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "rules-and-errors": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1151965327,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 42,
+      "passed_cases": 42,
+      "failures": []
+    },
+    "seeded-expressions": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1156912731,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 40,
+      "passed_cases": 40,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-29T02:27:51.905504+00:00"
+}

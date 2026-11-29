@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-implement-measurement-20261128-v2",
+    "job_id": "0000-implement-packages-r1-haiku-low-plans-hydrogen-low",
+    "attempt_folder": "0ec07d51f31a4ed09307bd74b02cdcc2",
+    "stage": "plan",
+    "model_id": "haiku-low"
+  },
+  "max_output": 8192,
+  "requested_model": "claude-haiku-5-5",
+  "effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nReturn a concise implementation plan in the plan field (at most 1200 characters). Identify the algorithm, required state, edge cases and tie-breaking decisions. Do not return code.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"implement-packages-r1\",\"contract\":\"Implement resolve_packages(catalog, roots) in the supplied module. Catalog maps package names to records\\n{\\\"version\\\": positive integer, \\\"deps\\\": [[name, inclusive_min, inclusive_max], ...]}. Versions within a\\npackage are unique but records and requirements need not be sorted. Roots is a list of requirements\\nin the same [name,min,max] form. Choose one version per selected package satisfying every root and\\nevery dependency of every selected version, globally; intersect repeated requirements rather than\\nresolving them independently. A missing package/version can make a choice impossible. Cyclic and\\nself dependencies are allowed if the chosen versions satisfy all constraints.\\n\\nSelect exactly the transitive dependency closure reachable from roots for that assignment; no\\nunrelated packages. Return a {package:version} mapping, or None when unsatisfiable. Among feasible\\nassignments first minimize the number of selected packages; then lexicographically maximize the\\nversion vector over ALL catalog names in ascending Python string order, using 0 for an absent name.\\nThus a higher root version is not always better when it introduces extra dependencies. Empty roots\\nreturn {}. All bounds are positive integers with min<=max. Catalog has at most 8 packages with at\\nmost 4 versions each, at most 4 dependencies per version and 8 root requirements. Do not mutate any\\ninputs. Use the standard library. Hidden checks use independent exhaustive assignment oracles,\\nconflicting transitive bounds, cycles, backtracking traps and tie-breaking cases.\",\"module\":\"def resolve_packages(catalog, roots):\\n    raise NotImplementedError('implement the contract')\\n\",\"examples\":[{\"id\":\"public-0\",\"args\":[{\"a\":[{\"version\":1,\"deps\":[]},{\"version\":2,\"deps\":[]}]},[[\"a\",1,2]]],\"expected\":{\"a\":2}},{\"id\":\"public-1\",\"args\":[{\"a\":[{\"version\":1,\"deps\":[[\"b\",1,1]]},{\"version\":2,\"deps\":[[\"b\",2,2]]}],\"b\":[{\"version\":1,\"deps\":[]}]},[[\"a\",1,2]]],\"expected\":{\"a\":1,\"b\":1}},{\"id\":\"public-2\",\"args\":[{\"a\":[{\"version\":1,\"deps\":[[\"b\",1,1]]}],\"b\":[{\"version\":1,\"deps\":[[\"a\",1,1]]}]},[[\"a\",1,1]]],\"expected\":{\"a\":1,\"b\":1}}],\"mode\":\"implement\"}"
+    }
+  ]
+}

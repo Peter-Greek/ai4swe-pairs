@@ -1,0 +1,16 @@
+{
+  "job_id": "0149-implement-packages-r2-solo-haiku-medium",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 70.90599999999904,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 72.945305,
+  "known_tokens": 23742,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T11:03:08.565912+00:00"
+}

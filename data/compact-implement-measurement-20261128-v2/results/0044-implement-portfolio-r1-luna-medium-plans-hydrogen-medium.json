@@ -1,0 +1,16 @@
+{
+  "job_id": "0044-implement-portfolio-r1-luna-medium-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 61.21900000000096,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 85.333012,
+  "known_tokens": 31559,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T10:32:48.156006+00:00"
+}

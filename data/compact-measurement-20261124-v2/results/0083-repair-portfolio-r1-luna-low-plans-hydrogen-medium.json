@@ -1,0 +1,16 @@
+{
+  "job_id": "0083-repair-portfolio-r1-luna-low-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 46.34399999999732,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 53.44302,
+  "known_tokens": 29103,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-24T21:21:19.313826+00:00"
+}

@@ -1,0 +1,6325 @@
+{
+  "id": "implement-packages-r1",
+  "domain": "coding",
+  "goal": "Implement resolve_packages(catalog, roots) in the supplied module. Catalog maps package names to records\n{\"version\": positive integer, \"deps\": [[name, inclusive_min, inclusive_max], ...]}. Versions within a\npackage are unique but records and requirements need not be sorted. Roots is a list of requirements\nin the same [name,min,max] form. Choose one version per selected package satisfying every root and\nevery dependency of every selected version, globally; intersect repeated requirements rather than\nresolving them independently. A missing package/version can make a choice impossible. Cyclic and\nself dependencies are allowed if the chosen versions satisfy all constraints.\n\nSelect exactly the transitive dependency closure reachable from roots for that assignment; no\nunrelated packages. Return a {package:version} mapping, or None when unsatisfiable. Among feasible\nassignments first minimize the number of selected packages; then lexicographically maximize the\nversion vector over ALL catalog names in ascending Python string order, using 0 for an absent name.\nThus a higher root version is not always better when it introduces extra dependencies. Empty roots\nreturn {}. All bounds are positive integers with min<=max. Catalog has at most 8 packages with at\nmost 4 versions each, at most 4 dependencies per version and 8 root requirements. Do not mutate any\ninputs. Use the standard library. Hidden checks use independent exhaustive assignment oracles,\nconflicting transitive bounds, cycles, backtracking traps and tie-breaking cases.",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def resolve_packages(catalog, roots):\n    raise NotImplementedError('implement the contract')\n"
+  },
+  "public_tests": "[{\"id\": \"public-0\", \"args\": [{\"a\": [{\"version\": 1, \"deps\": []}, {\"version\": 2, \"deps\": []}]}, [[\"a\", 1, 2]]], \"expected\": {\"a\": 2}}, {\"id\": \"public-1\", \"args\": [{\"a\": [{\"version\": 1, \"deps\": [[\"b\", 1, 1]]}, {\"version\": 2, \"deps\": [[\"b\", 2, 2]]}], \"b\": [{\"version\": 1, \"deps\": []}]}, [[\"a\", 1, 2]]], \"expected\": {\"a\": 1, \"b\": 1}}, {\"id\": \"public-2\", \"args\": [{\"a\": [{\"version\": 1, \"deps\": [[\"b\", 1, 1]]}], \"b\": [{\"version\": 1, \"deps\": [[\"a\", 1, 1]]}]}, [[\"a\", 1, 1]]], \"expected\": {\"a\": 1, \"b\": 1}}]",
+  "final_tests": {},
+  "suite": "compact-implement-1",
+  "entrypoint": "resolve_packages",
+  "public_cases": [
+    {
+      "id": "public-0",
+      "args": [
+        {
+          "a": [
+            {
+              "version": 1,
+              "deps": []
+            },
+            {
+              "version": 2,
+              "deps": []
+            }
+          ]
+        },
+        [
+          [
+            "a",
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": {
+        "a": 2
+      }
+    },
+    {
+      "id": "public-1",
+      "args": [
+        {
+          "a": [
+            {
+              "version": 1,
+              "deps": [
+                [
+                  "b",
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "version": 2,
+              "deps": [
+                [
+                  "b",
+                  2,
+                  2
+                ]
+              ]
+            }
+          ],
+          "b": [
+            {
+              "version": 1,
+              "deps": []
+            }
+          ]
+        },
+        [
+          [
+            "a",
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": {
+        "a": 1,
+        "b": 1
+      }
+    },
+    {
+      "id": "public-2",
+      "args": [
+        {
+          "a": [
+            {
+              "version": 1,
+              "deps": [
+                [
+                  "b",
+                  1,
+                  1
+                ]
+              ]
+            }
+          ],
+          "b": [
+            {
+              "version": 1,
+              "deps": [
+                [
+                  "a",
+                  1,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        [
+          [
+            "a",
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": {
+        "a": 1,
+        "b": 1
+      }
+    }
+  ],
+  "private_cases": {
+    "global-constraints-cycles-ties": [
+      {
+        "id": "edge-0",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 1
+        }
+      },
+      {
+        "id": "edge-1",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              1
+            ],
+            [
+              "b",
+              1,
+              1
+            ]
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "id": "edge-2",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              }
+            ],
+            "unused": [
+              {
+                "version": 8,
+                "deps": []
+              }
+            ]
+          },
+          []
+        ],
+        "expected": {}
+      },
+      {
+        "id": "edge-3",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              1
+            ]
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "id": "edge-4",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    1
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "id": "edge-5",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              3
+            ],
+            [
+              "a",
+              2,
+              2
+            ]
+          ]
+        ],
+        "expected": null
+      }
+    ],
+    "seeded-assignment-oracle": [
+      {
+        "id": "seeded-0",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3
+        }
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "b",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 2
+        }
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "e",
+              1,
+              3
+            ],
+            [
+              "e",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "d": 3,
+          "e": 2
+        }
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3
+        }
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "b",
+              2,
+              3
+            ],
+            [
+              "e",
+              2,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 3,
+          "c": 3,
+          "e": 3
+        }
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "d",
+              1,
+              3
+            ],
+            [
+              "a",
+              2,
+              3
+            ],
+            [
+              "d",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3,
+          "d": 2
+        }
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "d",
+              1,
+              3
+            ],
+            [
+              "e",
+              1,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3,
+          "c": 3,
+          "d": 3,
+          "e": 1
+        }
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3
+        }
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "e",
+              1,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ],
+            [
+              "c",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3,
+          "b": 3,
+          "c": 2,
+          "e": 2
+        }
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 2
+        }
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "c": 1
+        }
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "c",
+              2,
+              3
+            ],
+            [
+              "b",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 3,
+          "c": 3
+        }
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "d",
+              1,
+              3
+            ],
+            [
+              "b",
+              1,
+              3
+            ],
+            [
+              "b",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 3,
+          "d": 3
+        }
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3
+        }
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 1,
+          "b": 3
+        }
+      },
+      {
+        "id": "seeded-16",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "b",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 2,
+          "d": 2
+        }
+      },
+      {
+        "id": "seeded-17",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "c": 3
+        }
+      },
+      {
+        "id": "seeded-18",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "c",
+              2,
+              3
+            ],
+            [
+              "e",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "c": 3,
+          "d": 2,
+          "e": 2
+        }
+      },
+      {
+        "id": "seeded-19",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "d",
+              2,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ],
+            [
+              "d",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 2,
+          "c": 3,
+          "d": 3
+        }
+      },
+      {
+        "id": "seeded-20",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "c",
+              1,
+              3
+            ],
+            [
+              "b",
+              1,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 3,
+          "c": 3
+        }
+      },
+      {
+        "id": "seeded-21",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "e",
+              1,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "c": 3,
+          "e": 1
+        }
+      },
+      {
+        "id": "seeded-22",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "c",
+              1,
+              3
+            ],
+            [
+              "d",
+              2,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "c": 3,
+          "d": 3
+        }
+      },
+      {
+        "id": "seeded-23",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "e",
+              2,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 3,
+          "c": 3,
+          "e": 3
+        }
+      },
+      {
+        "id": "seeded-24",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "b",
+              1,
+              3
+            ],
+            [
+              "a",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3,
+          "b": 3
+        }
+      },
+      {
+        "id": "seeded-25",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              2,
+              3
+            ],
+            [
+              "b",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      {
+        "id": "seeded-26",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "c",
+              2,
+              3
+            ],
+            [
+              "b",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "b": 3,
+          "c": 2
+        }
+      },
+      {
+        "id": "seeded-27",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "d",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ],
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "d",
+              2,
+              3
+            ],
+            [
+              "e",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "d": 3,
+          "e": 2
+        }
+      },
+      {
+        "id": "seeded-28",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "a",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    1,
+                    3
+                  ],
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              1,
+              3
+            ],
+            [
+              "c",
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 1,
+          "c": 3
+        }
+      },
+      {
+        "id": "seeded-29",
+        "args": [
+          {
+            "a": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "b": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ],
+            "c": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "c",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "missing",
+                    1,
+                    3
+                  ],
+                  [
+                    "e",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "d",
+                    2,
+                    3
+                  ],
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "d": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "e",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "b",
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "e",
+                    2,
+                    3
+                  ],
+                  [
+                    "missing",
+                    2,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "e": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "a",
+                    1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "a",
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": {
+          "a": 3,
+          "c": 1,
+          "e": 3
+        }
+      }
+    ],
+    "scale": [
+      {
+        "id": "scale-chain",
+        "args": [
+          {
+            "p0": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p1",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p1",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p1",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p1",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p1": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p2",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p2",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p2",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p2",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p2": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p3",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p3",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p3",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p3",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p3": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p4",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p4",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p4",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p4",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p4": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p5",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p5",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p5",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p5",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p5": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p6",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p6",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p6",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p6",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p6": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p7",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p7",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p7",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p7",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p7": [
+              {
+                "version": 1,
+                "deps": []
+              },
+              {
+                "version": 2,
+                "deps": []
+              },
+              {
+                "version": 3,
+                "deps": []
+              },
+              {
+                "version": 4,
+                "deps": []
+              }
+            ]
+          },
+          [
+            [
+              "p0",
+              1,
+              4
+            ]
+          ]
+        ],
+        "expected": {
+          "p0": 4,
+          "p1": 4,
+          "p2": 4,
+          "p3": 4,
+          "p4": 4,
+          "p5": 4,
+          "p6": 4,
+          "p7": 4
+        }
+      }
+    ],
+    "holdout-scale": [
+      {
+        "id": "holdout-scale",
+        "args": [
+          {
+            "p1": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p2",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p2",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p2",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p2",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p2": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p0",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p0",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p0",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p0",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p0": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p5",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p5",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p5",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p5",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p5": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p4",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p4",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p4",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p4",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p4": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p7",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p7",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p7",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p7",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p7": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p6",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p6",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p6",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p6",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p6": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p3",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p3",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p3",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p3",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ],
+            "p3": [
+              {
+                "version": 1,
+                "deps": [
+                  [
+                    "p1",
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "version": 2,
+                "deps": [
+                  [
+                    "p1",
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "version": 3,
+                "deps": [
+                  [
+                    "p1",
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "version": 4,
+                "deps": [
+                  [
+                    "p1",
+                    4,
+                    4
+                  ]
+                ]
+              }
+            ]
+          },
+          [
+            [
+              "p1",
+              2,
+              4
+            ]
+          ]
+        ],
+        "expected": {
+          "p1": 4,
+          "p2": 4,
+          "p0": 4,
+          "p5": 4,
+          "p4": 4,
+          "p7": 4,
+          "p6": 4,
+          "p3": 4
+        }
+      }
+    ]
+  }
+}

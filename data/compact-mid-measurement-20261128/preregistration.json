@@ -1,0 +1,8 @@
+{
+  "document": "../../docs/mid-tier-preregistration.md",
+  "sha256": "8cbf4e5acdd49a06284104a47c00533ddb48fc1fad20840b2cedddc8ae609842",
+  "plan_hash": "fcecb8dfb84db84de92fd4fd20e53caaec438cea996fd908dd0372ac1ec179ba",
+  "source_hash": "5ad0db511375299195a4b0be82717e8483539ee272ab5190d1e0c720da3bb954",
+  "model_calls_before_registration": 0,
+  "registered_at_utc": "2026-11-29T02:22:44.742200+00:00"
+}

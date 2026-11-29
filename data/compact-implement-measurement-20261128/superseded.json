@@ -1,0 +1,1 @@
+{"superseded_at": "2026-11-28T10:20:00Z", "reason": "Implementation-tier output allowance 12288 exceeded the guest bridge's fixed 1..8192 bound and three-way parallelism exceeded the store's two-call guard. Source changed to 8192/2; this plan's source hash no longer matches.", "model_calls": "none", "replacement": "../compact-implement-measurement-20261128-v2"}

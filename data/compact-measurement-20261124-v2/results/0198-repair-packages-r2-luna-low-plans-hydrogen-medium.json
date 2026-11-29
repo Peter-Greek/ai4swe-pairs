@@ -1,0 +1,16 @@
+{
+  "job_id": "0198-repair-packages-r2-luna-low-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 47.88999999999942,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 51.43834,
+  "known_tokens": 28660,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T08:11:35.586515+00:00"
+}

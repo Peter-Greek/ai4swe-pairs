@@ -1,0 +1,115 @@
+{
+  "job_id": "0271-repair-packages-r2-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 24.844999999997526,
+  "grader_seconds": 1.5319999999992433,
+  "queue_to_finish_seconds": 27.133353,
+  "known_tokens": 21037,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000037835,
+      "fuel_used": 1134856937,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 2,
+      "failures": [
+        {
+          "id": "public-0",
+          "expected": {
+            "id": "public-0",
+            "value": {
+              "a": 2
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "public-0",
+            "value": null,
+            "exception": "TypeError",
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "fresh-seeded": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000037835,
+      "fuel_used": 1159988536,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 16,
+      "passed_cases": 7,
+      "failures": [
+        {
+          "id": "seeded-3"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-14"
+        },
+        {
+          "id": "seeded-15"
+        }
+      ]
+    },
+    "bounded-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000037835,
+      "fuel_used": 1136169928,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "bounded-scale"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-28T08:22:40.731686+00:00"
+}

@@ -1,0 +1,4718 @@
+{
+  "id": "repair-ledger-r2",
+  "domain": "coding",
+  "goal": "Repair the supplied faulty module. Implement replay_ledger(balances, events) in the supplied module. Return {\"balances\": final balances,\n\"statuses\": one status per event in replay order}. Replay order is ascending (seq,id), stable for\nequal keys. Balances map account strings to nonnegative integer amounts. Events have a string id,\ninteger seq and kind. A transfer also has src,dst,amount. A reverse also has target (an event id).\n\nAn event's first occurrence in replay order reserves its id even if rejected. Every later occurrence\nof that id is \"duplicate\" and has no effect. A transfer is \"applied\" only if both accounts exist,\nsrc!=dst, amount>0, and src can cover amount. Otherwise it is \"rejected\", atomically, with no changes.\nA reverse is \"applied\" only if target is a previously applied, not yet reversed transfer and that\ntransfer's destination currently has enough funds to return the entire amount to its source.\nIt reverses exactly that transfer and marks the target reversed. Rejected reversals leave the target\neligible for a later reversal under a different event id. Reversals cannot reverse reversals, rejected\ntransfers, duplicates, unknown IDs or future events. Rejections and duplicates never change balances.\n\nStatuses are exactly \"applied\", \"rejected\" or \"duplicate\". Initial input order affects only stable\nties; do not mutate balances, events or nested objects. All inputs obey this schema; transfer amounts\nmay be zero or negative and account references may be unknown. At most 2,000 events and 30 accounts.\nUse the standard library. Hidden checks cover replay order, failed reversal retries, idempotency,\nconservation, atomicity and seeded independent replay scenarios.\nAt most 160 events and six accounts are required in this repair track.",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def replay_ledger(balances, events):\n    accounts = balances.copy()\n    records = {}\n    statuses = []\n    for event in sorted(events, key=lambda item: (item['seq'], item['id'])):\n        key = event['id']\n        if key in records:\n            statuses.append('duplicate')\n            continue\n        # rejected IDs are not reserved\n        if event['kind'] == 'transfer':\n            src, dst, amount = event['src'], event['dst'], event['amount']\n            ok = src in accounts and dst in accounts and src != dst and amount > 0 and accounts[src] >= amount\n            if ok:\n                accounts[src] -= amount\n                accounts[dst] += amount\n                records[key] = [src, dst, amount, False]\n        else:\n            previous = records.get(event['target'])\n            ok = previous is not None and not previous[3] and accounts[previous[1]] >= previous[2]\n            if ok:\n                src, dst, amount, _ = previous\n                accounts[src] += amount\n                accounts[dst] -= amount\n                previous[3] = False\n        statuses.append('applied' if ok else 'rejected')\n    return {'balances': accounts, 'statuses': statuses}\n"
+  },
+  "public_tests": "[{\"id\": \"public-0\", \"args\": [{\"a\": 10, \"b\": 0}, [{\"id\": \"x\", \"seq\": 1, \"kind\": \"transfer\", \"src\": \"a\", \"dst\": \"b\", \"amount\": 4}, {\"id\": \"undo\", \"seq\": 2, \"kind\": \"reverse\", \"target\": \"x\"}]], \"expected\": {\"balances\": {\"a\": 10, \"b\": 0}, \"statuses\": [\"applied\", \"applied\"]}}, {\"id\": \"public-1\", \"args\": [{\"a\": 10, \"b\": 0}, [{\"id\": \"x\", \"seq\": 1, \"kind\": \"transfer\", \"src\": \"a\", \"dst\": \"b\", \"amount\": 4}, {\"id\": \"x\", \"seq\": 2, \"kind\": \"transfer\", \"src\": \"a\", \"dst\": \"b\", \"amount\": 4}]], \"expected\": {\"balances\": {\"a\": 6, \"b\": 4}, \"statuses\": [\"applied\", \"duplicate\"]}}]",
+  "final_tests": {},
+  "suite": "compact-repair-1",
+  "entrypoint": "replay_ledger",
+  "public_cases": [
+    {
+      "id": "public-0",
+      "args": [
+        {
+          "a": 10,
+          "b": 0
+        },
+        [
+          {
+            "id": "x",
+            "seq": 1,
+            "kind": "transfer",
+            "src": "a",
+            "dst": "b",
+            "amount": 4
+          },
+          {
+            "id": "undo",
+            "seq": 2,
+            "kind": "reverse",
+            "target": "x"
+          }
+        ]
+      ],
+      "expected": {
+        "balances": {
+          "a": 10,
+          "b": 0
+        },
+        "statuses": [
+          "applied",
+          "applied"
+        ]
+      }
+    },
+    {
+      "id": "public-1",
+      "args": [
+        {
+          "a": 10,
+          "b": 0
+        },
+        [
+          {
+            "id": "x",
+            "seq": 1,
+            "kind": "transfer",
+            "src": "a",
+            "dst": "b",
+            "amount": 4
+          },
+          {
+            "id": "x",
+            "seq": 2,
+            "kind": "transfer",
+            "src": "a",
+            "dst": "b",
+            "amount": 4
+          }
+        ]
+      ],
+      "expected": {
+        "balances": {
+          "a": 6,
+          "b": 4
+        },
+        "statuses": [
+          "applied",
+          "duplicate"
+        ]
+      }
+    }
+  ],
+  "private_cases": {
+    "fresh-seeded": [
+      {
+        "id": "seeded-0",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e06",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 6
+            },
+            {
+              "id": "e01",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 2
+            },
+            {
+              "id": "e09",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 8
+            },
+            {
+              "id": "e02",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e12"
+            },
+            {
+              "id": "e14",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 9
+            },
+            {
+              "id": "e05",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e02",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e07",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 8
+            },
+            {
+              "id": "e05",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e03",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e07"
+            },
+            {
+              "id": "e10",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e07",
+              "seq": 1,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e12",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 4
+            },
+            {
+              "id": "e13",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 3
+            },
+            {
+              "id": "e04",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 6
+            },
+            {
+              "id": "e13",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e14",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 5
+            },
+            {
+              "id": "e10",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 10
+            },
+            {
+              "id": "e04",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 7
+            },
+            {
+              "id": "e10",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 2
+            },
+            {
+              "id": "e00",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e09",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 2
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 10,
+            "b": 10,
+            "c": 3
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "applied",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e00",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e00",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e01",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 0
+            },
+            {
+              "id": "e12",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 2
+            },
+            {
+              "id": "e11",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e06"
+            },
+            {
+              "id": "e03",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 11
+            },
+            {
+              "id": "e14",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e13",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e06",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e02",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 10
+            },
+            {
+              "id": "e03",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 5
+            },
+            {
+              "id": "e11",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e06",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e10",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e15"
+            },
+            {
+              "id": "e07",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e09"
+            },
+            {
+              "id": "e10",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e12",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e14",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 8
+            },
+            {
+              "id": "e00",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e02",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e04",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e06",
+              "seq": 6,
+              "kind": "reverse",
+              "target": "e08"
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e06",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 3
+            },
+            {
+              "id": "e08",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 7
+            },
+            {
+              "id": "e15",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 7
+            },
+            {
+              "id": "e11",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 0
+            },
+            {
+              "id": "e00",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e13",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e07",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 0
+            },
+            {
+              "id": "e10",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 0
+            },
+            {
+              "id": "e14",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 7
+            },
+            {
+              "id": "e03",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 3
+            },
+            {
+              "id": "e03",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e03",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e06",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e05",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e15"
+            },
+            {
+              "id": "e06",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e09",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 9
+            },
+            {
+              "id": "e10",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e14",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e05"
+            },
+            {
+              "id": "e12",
+              "seq": 1,
+              "kind": "reverse",
+              "target": "e07"
+            },
+            {
+              "id": "e06",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 0
+            },
+            {
+              "id": "e03",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 6
+            },
+            {
+              "id": "e02",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 7
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 12,
+            "b": 1,
+            "c": 10
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "applied",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e07",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 6
+            },
+            {
+              "id": "e12",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 4
+            },
+            {
+              "id": "e06",
+              "seq": 1,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e12",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 3
+            },
+            {
+              "id": "e11",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e12",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e00"
+            },
+            {
+              "id": "e12",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 11
+            },
+            {
+              "id": "e02",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 10
+            },
+            {
+              "id": "e10",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 8
+            },
+            {
+              "id": "e15",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 8
+            },
+            {
+              "id": "e08",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 0
+            },
+            {
+              "id": "e06",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e13",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 5
+            },
+            {
+              "id": "e00",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 0
+            },
+            {
+              "id": "e03",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e13"
+            },
+            {
+              "id": "e13",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e06",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e10",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 5
+            },
+            {
+              "id": "e01",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 3
+            },
+            {
+              "id": "e12",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e10",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e09",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 9
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 9,
+            "b": 8,
+            "c": 6
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "applied",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e04",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 7
+            },
+            {
+              "id": "e03",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 8
+            },
+            {
+              "id": "e15",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e04"
+            },
+            {
+              "id": "e10",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e00"
+            },
+            {
+              "id": "e06",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e12",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": -1
+            },
+            {
+              "id": "e07",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 10
+            },
+            {
+              "id": "e04",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e01",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e14",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 3
+            },
+            {
+              "id": "e00",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 0
+            },
+            {
+              "id": "e03",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e11",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 11
+            },
+            {
+              "id": "e08",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 8
+            },
+            {
+              "id": "e03",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e08",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 7
+            },
+            {
+              "id": "e06",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e06"
+            },
+            {
+              "id": "e14",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e15",
+              "seq": 1,
+              "kind": "reverse",
+              "target": "e09"
+            },
+            {
+              "id": "e09",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 7
+            },
+            {
+              "id": "e02",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e13",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 9
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 4,
+            "b": 9,
+            "c": 10
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "applied",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "applied",
+            "applied",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e05",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 9
+            },
+            {
+              "id": "e13",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 7
+            },
+            {
+              "id": "e09",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 0
+            },
+            {
+              "id": "e03",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e14",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e09",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 2
+            },
+            {
+              "id": "e07",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 3
+            },
+            {
+              "id": "e12",
+              "seq": 1,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e04",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 1
+            },
+            {
+              "id": "e04",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e09"
+            },
+            {
+              "id": "e12",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": -1
+            },
+            {
+              "id": "e11",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e00",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e06",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 7
+            },
+            {
+              "id": "e15",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e11"
+            },
+            {
+              "id": "e08",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e07",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 2
+            },
+            {
+              "id": "e12",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e02",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e05"
+            },
+            {
+              "id": "e11",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e08",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e14",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 5
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 5,
+            "b": 15,
+            "c": 3
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "applied"
+          ]
+        }
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e15",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 7
+            },
+            {
+              "id": "e02",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e06",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e01",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e15"
+            },
+            {
+              "id": "e05",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e12"
+            },
+            {
+              "id": "e13",
+              "seq": 6,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e11",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e05"
+            },
+            {
+              "id": "e15",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 1
+            },
+            {
+              "id": "e13",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e12",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 8
+            },
+            {
+              "id": "e06",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e02",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e00"
+            },
+            {
+              "id": "e00",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e04",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e11"
+            },
+            {
+              "id": "e12",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 11
+            },
+            {
+              "id": "e12",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e04"
+            },
+            {
+              "id": "e11",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e15"
+            },
+            {
+              "id": "e11",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 6
+            },
+            {
+              "id": "e02",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 8
+            },
+            {
+              "id": "e04",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e10",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e09",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 4
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 7,
+            "b": 8,
+            "c": 8
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "applied",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e01",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 5
+            },
+            {
+              "id": "e04",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 11
+            },
+            {
+              "id": "e04",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e11",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 6
+            },
+            {
+              "id": "e05",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": -1
+            },
+            {
+              "id": "e10",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 9
+            },
+            {
+              "id": "e12",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 5
+            },
+            {
+              "id": "e09",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": -1
+            },
+            {
+              "id": "e00",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e12"
+            },
+            {
+              "id": "e10",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e09",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 8
+            },
+            {
+              "id": "e02",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 1
+            },
+            {
+              "id": "e09",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e11"
+            },
+            {
+              "id": "e04",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 10
+            },
+            {
+              "id": "e13",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 8
+            },
+            {
+              "id": "e05",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 5
+            },
+            {
+              "id": "e09",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e11",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e02",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 10
+            },
+            {
+              "id": "e13",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 10
+            },
+            {
+              "id": "e04",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 2
+            },
+            {
+              "id": "e07",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 9
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 9,
+            "b": 12,
+            "c": 2
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e02",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e06",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e02",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 10
+            },
+            {
+              "id": "e04",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 4
+            },
+            {
+              "id": "e14",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e09"
+            },
+            {
+              "id": "e13",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 7
+            },
+            {
+              "id": "e02",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 9
+            },
+            {
+              "id": "e11",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e07"
+            },
+            {
+              "id": "e04",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e15"
+            },
+            {
+              "id": "e13",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e03",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 2
+            },
+            {
+              "id": "e11",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e13",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e01",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e07"
+            },
+            {
+              "id": "e02",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e09",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 0
+            },
+            {
+              "id": "e13",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e11",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e01",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e12"
+            },
+            {
+              "id": "e11",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 2
+            },
+            {
+              "id": "e07",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e03",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e06"
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 10,
+            "b": 10,
+            "c": 3
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e06",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e08",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e04",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e11",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 5
+            },
+            {
+              "id": "e11",
+              "seq": 1,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e05",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e12"
+            },
+            {
+              "id": "e07",
+              "seq": 6,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e03",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 8
+            },
+            {
+              "id": "e04",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": -1
+            },
+            {
+              "id": "e00",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 7
+            },
+            {
+              "id": "e08",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e03",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 3
+            },
+            {
+              "id": "e07",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e11",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e13",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 3
+            },
+            {
+              "id": "e01",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e15",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e07",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": -1
+            },
+            {
+              "id": "e05",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e12",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 6
+            },
+            {
+              "id": "e15",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 8
+            },
+            {
+              "id": "e13",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 5
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 18,
+            "b": 2,
+            "c": 3
+          },
+          "statuses": [
+            "applied",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "applied",
+            "duplicate",
+            "applied",
+            "rejected",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e14",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 7
+            },
+            {
+              "id": "e04",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e15",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 8
+            },
+            {
+              "id": "e02",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e05",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e05"
+            },
+            {
+              "id": "e04",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e11"
+            },
+            {
+              "id": "e03",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": -1
+            },
+            {
+              "id": "e05",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e00",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": -1
+            },
+            {
+              "id": "e03",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e00"
+            },
+            {
+              "id": "e11",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e05"
+            },
+            {
+              "id": "e01",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e05",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e04",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e14",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 6
+            },
+            {
+              "id": "e15",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 0
+            },
+            {
+              "id": "e13",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e14",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 9
+            },
+            {
+              "id": "e15",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e03",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 10
+            },
+            {
+              "id": "e10",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e03",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 6
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 3,
+            "b": 8,
+            "c": 12
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "applied",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "applied",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected"
+          ]
+        }
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e14",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 3
+            },
+            {
+              "id": "e09",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e06"
+            },
+            {
+              "id": "e01",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e00",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 8
+            },
+            {
+              "id": "e11",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e14",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 11
+            },
+            {
+              "id": "e03",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 11
+            },
+            {
+              "id": "e13",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 7
+            },
+            {
+              "id": "e10",
+              "seq": 0,
+              "kind": "reverse",
+              "target": "e05"
+            },
+            {
+              "id": "e04",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e13",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e08",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e07"
+            },
+            {
+              "id": "e09",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": -1
+            },
+            {
+              "id": "e11",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e00"
+            },
+            {
+              "id": "e12",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 10
+            },
+            {
+              "id": "e04",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e11"
+            },
+            {
+              "id": "e00",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e09",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e02",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 9
+            },
+            {
+              "id": "e08",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e12",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e05",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": -1
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 7,
+            "b": 8,
+            "c": 8
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "applied",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e07",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e07",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 4
+            },
+            {
+              "id": "e09",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e04"
+            },
+            {
+              "id": "e07",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 0
+            },
+            {
+              "id": "e07",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e15",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": -1
+            },
+            {
+              "id": "e12",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e09"
+            },
+            {
+              "id": "e12",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": -1
+            },
+            {
+              "id": "e14",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": -1
+            },
+            {
+              "id": "e01",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e11"
+            },
+            {
+              "id": "e15",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e04",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e09"
+            },
+            {
+              "id": "e07",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e13"
+            },
+            {
+              "id": "e15",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e10",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 0
+            },
+            {
+              "id": "e12",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e08"
+            },
+            {
+              "id": "e05",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 4
+            },
+            {
+              "id": "e15",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e10",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e01",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 10
+            },
+            {
+              "id": "e11",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e00",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 4
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          "statuses": [
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected"
+          ]
+        }
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e10",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e06",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e11",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e05",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 0
+            },
+            {
+              "id": "e03",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": -1
+            },
+            {
+              "id": "e04",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e13"
+            },
+            {
+              "id": "e07",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 3
+            },
+            {
+              "id": "e03",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 2
+            },
+            {
+              "id": "e00",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e12",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e10",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e11",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 5
+            },
+            {
+              "id": "e04",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 7
+            },
+            {
+              "id": "e05",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e15"
+            },
+            {
+              "id": "e13",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e14"
+            },
+            {
+              "id": "e08",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 6
+            },
+            {
+              "id": "e00",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e11",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 8
+            },
+            {
+              "id": "e04",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": -1
+            },
+            {
+              "id": "e08",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e15"
+            },
+            {
+              "id": "e11",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 4
+            },
+            {
+              "id": "e10",
+              "seq": 6,
+              "kind": "reverse",
+              "target": "e12"
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 15,
+            "b": 5,
+            "c": 3
+          },
+          "statuses": [
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e07",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 11
+            },
+            {
+              "id": "e13",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 1
+            },
+            {
+              "id": "e03",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e05",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e05"
+            },
+            {
+              "id": "e01",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e04",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e08",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 3
+            },
+            {
+              "id": "e03",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e01",
+              "seq": 11,
+              "kind": "reverse",
+              "target": "e07"
+            },
+            {
+              "id": "e05",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 4
+            },
+            {
+              "id": "e09",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 6
+            },
+            {
+              "id": "e00",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 1
+            },
+            {
+              "id": "e12",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 6
+            },
+            {
+              "id": "e03",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e10",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 0
+            },
+            {
+              "id": "e04",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e08",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e14",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 6
+            },
+            {
+              "id": "e04",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 8
+            },
+            {
+              "id": "e06",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 11
+            },
+            {
+              "id": "e06",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 11
+            },
+            {
+              "id": "e07",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 10
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 15,
+            "b": 5,
+            "c": 3
+          },
+          "statuses": [
+            "rejected",
+            "applied",
+            "rejected",
+            "applied",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied"
+          ]
+        }
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          {
+            "a": 12,
+            "b": 8,
+            "c": 3
+          },
+          [
+            {
+              "id": "e02",
+              "seq": 1,
+              "kind": "reverse",
+              "target": "e13"
+            },
+            {
+              "id": "e03",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e12",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 10
+            },
+            {
+              "id": "e06",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e04",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e03",
+              "seq": 4,
+              "kind": "reverse",
+              "target": "e10"
+            },
+            {
+              "id": "e08",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e01"
+            },
+            {
+              "id": "e01",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 10
+            },
+            {
+              "id": "e10",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e11"
+            },
+            {
+              "id": "e11",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e05",
+              "seq": 3,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 4
+            },
+            {
+              "id": "e09",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 0
+            },
+            {
+              "id": "e08",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e13",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 3
+            },
+            {
+              "id": "e14",
+              "seq": 3,
+              "kind": "reverse",
+              "target": "e12"
+            },
+            {
+              "id": "e03",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e03"
+            },
+            {
+              "id": "e05",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e02"
+            },
+            {
+              "id": "e05",
+              "seq": 0,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 7
+            },
+            {
+              "id": "e10",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e04",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 11
+            },
+            {
+              "id": "e14",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e04",
+              "seq": 9,
+              "kind": "reverse",
+              "target": "e09"
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 12,
+            "b": 5,
+            "c": 6
+          },
+          "statuses": [
+            "rejected",
+            "applied",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate"
+          ]
+        }
+      }
+    ],
+    "bounded-scale": [
+      {
+        "id": "bounded-scale",
+        "args": [
+          {
+            "a": 40,
+            "b": 40,
+            "c": 40,
+            "d": 40
+          },
+          [
+            {
+              "id": "e011",
+              "seq": 2,
+              "kind": "reverse",
+              "target": "e065"
+            },
+            {
+              "id": "e062",
+              "seq": 25,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 11
+            },
+            {
+              "id": "e043",
+              "seq": 68,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 10
+            },
+            {
+              "id": "e074",
+              "seq": 88,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 16
+            },
+            {
+              "id": "e077",
+              "seq": 70,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 1
+            },
+            {
+              "id": "e078",
+              "seq": 86,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 18
+            },
+            {
+              "id": "e027",
+              "seq": 54,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e064",
+              "seq": 89,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 17
+            },
+            {
+              "id": "e019",
+              "seq": 55,
+              "kind": "reverse",
+              "target": "e044"
+            },
+            {
+              "id": "e085",
+              "seq": 13,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 7
+            },
+            {
+              "id": "e084",
+              "seq": 73,
+              "kind": "reverse",
+              "target": "e086"
+            },
+            {
+              "id": "e022",
+              "seq": 25,
+              "kind": "reverse",
+              "target": "e010"
+            },
+            {
+              "id": "e006",
+              "seq": 7,
+              "kind": "reverse",
+              "target": "e020"
+            },
+            {
+              "id": "e023",
+              "seq": 22,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 9
+            },
+            {
+              "id": "e007",
+              "seq": 68,
+              "kind": "reverse",
+              "target": "e038"
+            },
+            {
+              "id": "e003",
+              "seq": 17,
+              "kind": "reverse",
+              "target": "e057"
+            },
+            {
+              "id": "e082",
+              "seq": 46,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e015",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 5
+            },
+            {
+              "id": "e039",
+              "seq": 16,
+              "kind": "reverse",
+              "target": "e000"
+            },
+            {
+              "id": "e002",
+              "seq": 10,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 5
+            },
+            {
+              "id": "e024",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 1
+            },
+            {
+              "id": "e062",
+              "seq": 45,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e082",
+              "seq": 52,
+              "kind": "reverse",
+              "target": "e012"
+            },
+            {
+              "id": "e006",
+              "seq": 71,
+              "kind": "reverse",
+              "target": "e094"
+            },
+            {
+              "id": "e007",
+              "seq": 76,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 4
+            },
+            {
+              "id": "e099",
+              "seq": 51,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 10
+            },
+            {
+              "id": "e029",
+              "seq": 36,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e030",
+              "seq": 73,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 3
+            },
+            {
+              "id": "e085",
+              "seq": 25,
+              "kind": "reverse",
+              "target": "e021"
+            },
+            {
+              "id": "e087",
+              "seq": 87,
+              "kind": "reverse",
+              "target": "e038"
+            },
+            {
+              "id": "e072",
+              "seq": 39,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e022",
+              "seq": 19,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 17
+            },
+            {
+              "id": "e005",
+              "seq": 57,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e092",
+              "seq": 28,
+              "kind": "reverse",
+              "target": "e012"
+            },
+            {
+              "id": "e063",
+              "seq": 31,
+              "kind": "reverse",
+              "target": "e054"
+            },
+            {
+              "id": "e015",
+              "seq": 45,
+              "kind": "reverse",
+              "target": "e061"
+            },
+            {
+              "id": "e042",
+              "seq": 37,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 11
+            },
+            {
+              "id": "e083",
+              "seq": 34,
+              "kind": "reverse",
+              "target": "e087"
+            },
+            {
+              "id": "e009",
+              "seq": 2,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 2
+            },
+            {
+              "id": "e073",
+              "seq": 40,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 8
+            },
+            {
+              "id": "e086",
+              "seq": 21,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e071",
+              "seq": 71,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 13
+            },
+            {
+              "id": "e033",
+              "seq": 19,
+              "kind": "reverse",
+              "target": "e064"
+            },
+            {
+              "id": "e078",
+              "seq": 48,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 1
+            },
+            {
+              "id": "e008",
+              "seq": 20,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e084",
+              "seq": 74,
+              "kind": "reverse",
+              "target": "e063"
+            },
+            {
+              "id": "e070",
+              "seq": 33,
+              "kind": "reverse",
+              "target": "e099"
+            },
+            {
+              "id": "e003",
+              "seq": 5,
+              "kind": "reverse",
+              "target": "e091"
+            },
+            {
+              "id": "e082",
+              "seq": 4,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 12
+            },
+            {
+              "id": "e087",
+              "seq": 39,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 12
+            },
+            {
+              "id": "e013",
+              "seq": 24,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 12
+            },
+            {
+              "id": "e050",
+              "seq": 67,
+              "kind": "reverse",
+              "target": "e031"
+            },
+            {
+              "id": "e032",
+              "seq": 67,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 9
+            },
+            {
+              "id": "e084",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 10
+            },
+            {
+              "id": "e069",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 5
+            },
+            {
+              "id": "e080",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e038",
+              "seq": 57,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 5
+            },
+            {
+              "id": "e034",
+              "seq": 16,
+              "kind": "reverse",
+              "target": "e004"
+            },
+            {
+              "id": "e061",
+              "seq": 81,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 11
+            },
+            {
+              "id": "e064",
+              "seq": 61,
+              "kind": "reverse",
+              "target": "e062"
+            },
+            {
+              "id": "e032",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 16
+            },
+            {
+              "id": "e094",
+              "seq": 71,
+              "kind": "reverse",
+              "target": "e094"
+            },
+            {
+              "id": "e039",
+              "seq": 8,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 9
+            },
+            {
+              "id": "e078",
+              "seq": 60,
+              "kind": "reverse",
+              "target": "e095"
+            },
+            {
+              "id": "e057",
+              "seq": 30,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e030",
+              "seq": 76,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 4
+            },
+            {
+              "id": "e049",
+              "seq": 80,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 15
+            },
+            {
+              "id": "e006",
+              "seq": 32,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 10
+            },
+            {
+              "id": "e016",
+              "seq": 58,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 14
+            },
+            {
+              "id": "e069",
+              "seq": 58,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 9
+            },
+            {
+              "id": "e021",
+              "seq": 71,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 7
+            },
+            {
+              "id": "e060",
+              "seq": 37,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 4
+            },
+            {
+              "id": "e074",
+              "seq": 53,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 5
+            },
+            {
+              "id": "e055",
+              "seq": 1,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 15
+            },
+            {
+              "id": "e009",
+              "seq": 58,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": -1
+            },
+            {
+              "id": "e034",
+              "seq": 35,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "b",
+              "amount": 8
+            },
+            {
+              "id": "e002",
+              "seq": 59,
+              "kind": "reverse",
+              "target": "e098"
+            },
+            {
+              "id": "e052",
+              "seq": 33,
+              "kind": "reverse",
+              "target": "e089"
+            },
+            {
+              "id": "e086",
+              "seq": 60,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 4
+            },
+            {
+              "id": "e015",
+              "seq": 22,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 17
+            },
+            {
+              "id": "e067",
+              "seq": 24,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 0
+            },
+            {
+              "id": "e064",
+              "seq": 83,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 7
+            },
+            {
+              "id": "e056",
+              "seq": 84,
+              "kind": "reverse",
+              "target": "e047"
+            },
+            {
+              "id": "e038",
+              "seq": 35,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 16
+            },
+            {
+              "id": "e098",
+              "seq": 50,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 13
+            },
+            {
+              "id": "e029",
+              "seq": 52,
+              "kind": "reverse",
+              "target": "e006"
+            },
+            {
+              "id": "e096",
+              "seq": 59,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 6
+            },
+            {
+              "id": "e032",
+              "seq": 23,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 6
+            },
+            {
+              "id": "e008",
+              "seq": 14,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 17
+            },
+            {
+              "id": "e032",
+              "seq": 21,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": -1
+            },
+            {
+              "id": "e066",
+              "seq": 86,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 9
+            },
+            {
+              "id": "e021",
+              "seq": 8,
+              "kind": "reverse",
+              "target": "e090"
+            },
+            {
+              "id": "e031",
+              "seq": 56,
+              "kind": "reverse",
+              "target": "e095"
+            },
+            {
+              "id": "e080",
+              "seq": 69,
+              "kind": "reverse",
+              "target": "e084"
+            },
+            {
+              "id": "e040",
+              "seq": 86,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 5
+            },
+            {
+              "id": "e015",
+              "seq": 48,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": -1
+            },
+            {
+              "id": "e076",
+              "seq": 60,
+              "kind": "reverse",
+              "target": "e086"
+            },
+            {
+              "id": "e018",
+              "seq": 87,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 19
+            },
+            {
+              "id": "e079",
+              "seq": 51,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 4
+            },
+            {
+              "id": "e045",
+              "seq": 16,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 19
+            },
+            {
+              "id": "e004",
+              "seq": 81,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": -1
+            },
+            {
+              "id": "e021",
+              "seq": 71,
+              "kind": "reverse",
+              "target": "e000"
+            },
+            {
+              "id": "e004",
+              "seq": 81,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 8
+            },
+            {
+              "id": "e099",
+              "seq": 65,
+              "kind": "reverse",
+              "target": "e074"
+            },
+            {
+              "id": "e074",
+              "seq": 53,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 12
+            },
+            {
+              "id": "e038",
+              "seq": 33,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 3
+            },
+            {
+              "id": "e072",
+              "seq": 29,
+              "kind": "reverse",
+              "target": "e068"
+            },
+            {
+              "id": "e017",
+              "seq": 21,
+              "kind": "reverse",
+              "target": "e094"
+            },
+            {
+              "id": "e027",
+              "seq": 48,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e041",
+              "seq": 13,
+              "kind": "reverse",
+              "target": "e068"
+            },
+            {
+              "id": "e006",
+              "seq": 73,
+              "kind": "reverse",
+              "target": "e023"
+            },
+            {
+              "id": "e013",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "b",
+              "amount": 5
+            },
+            {
+              "id": "e019",
+              "seq": 14,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 8
+            },
+            {
+              "id": "e058",
+              "seq": 40,
+              "kind": "reverse",
+              "target": "e096"
+            },
+            {
+              "id": "e098",
+              "seq": 38,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 4
+            },
+            {
+              "id": "e017",
+              "seq": 44,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 19
+            },
+            {
+              "id": "e041",
+              "seq": 13,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 1
+            },
+            {
+              "id": "e037",
+              "seq": 38,
+              "kind": "reverse",
+              "target": "e039"
+            },
+            {
+              "id": "e086",
+              "seq": 37,
+              "kind": "reverse",
+              "target": "e068"
+            },
+            {
+              "id": "e008",
+              "seq": 7,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "d",
+              "amount": 16
+            },
+            {
+              "id": "e036",
+              "seq": 55,
+              "kind": "reverse",
+              "target": "e048"
+            },
+            {
+              "id": "e017",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e084"
+            },
+            {
+              "id": "e097",
+              "seq": 34,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 5
+            },
+            {
+              "id": "e015",
+              "seq": 52,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 2
+            },
+            {
+              "id": "e006",
+              "seq": 58,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "b",
+              "amount": 14
+            },
+            {
+              "id": "e095",
+              "seq": 84,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "c",
+              "amount": 13
+            },
+            {
+              "id": "e078",
+              "seq": 79,
+              "kind": "reverse",
+              "target": "e086"
+            },
+            {
+              "id": "e043",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 2
+            },
+            {
+              "id": "e048",
+              "seq": 12,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 6
+            },
+            {
+              "id": "e034",
+              "seq": 11,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 18
+            },
+            {
+              "id": "e083",
+              "seq": 45,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "a",
+              "amount": 7
+            },
+            {
+              "id": "e009",
+              "seq": 19,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 18
+            },
+            {
+              "id": "e084",
+              "seq": 19,
+              "kind": "reverse",
+              "target": "e031"
+            },
+            {
+              "id": "e079",
+              "seq": 70,
+              "kind": "reverse",
+              "target": "e030"
+            },
+            {
+              "id": "e014",
+              "seq": 24,
+              "kind": "reverse",
+              "target": "e005"
+            },
+            {
+              "id": "e022",
+              "seq": 6,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "d",
+              "amount": 11
+            },
+            {
+              "id": "e085",
+              "seq": 70,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 15
+            },
+            {
+              "id": "e025",
+              "seq": 44,
+              "kind": "reverse",
+              "target": "e055"
+            },
+            {
+              "id": "e057",
+              "seq": 66,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 3
+            },
+            {
+              "id": "e012",
+              "seq": 43,
+              "kind": "reverse",
+              "target": "e023"
+            },
+            {
+              "id": "e098",
+              "seq": 9,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "c",
+              "amount": 3
+            },
+            {
+              "id": "e091",
+              "seq": 37,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "a",
+              "amount": 6
+            },
+            {
+              "id": "e030",
+              "seq": 74,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 4
+            },
+            {
+              "id": "e099",
+              "seq": 44,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 11
+            },
+            {
+              "id": "e081",
+              "seq": 10,
+              "kind": "reverse",
+              "target": "e032"
+            },
+            {
+              "id": "e002",
+              "seq": 19,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "d",
+              "amount": 19
+            },
+            {
+              "id": "e012",
+              "seq": 5,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 11
+            },
+            {
+              "id": "e022",
+              "seq": 58,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "a",
+              "amount": 12
+            },
+            {
+              "id": "e049",
+              "seq": 55,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 9
+            },
+            {
+              "id": "e065",
+              "seq": 50,
+              "kind": "reverse",
+              "target": "e063"
+            },
+            {
+              "id": "e035",
+              "seq": 70,
+              "kind": "reverse",
+              "target": "e036"
+            },
+            {
+              "id": "e013",
+              "seq": 41,
+              "kind": "transfer",
+              "src": "d",
+              "dst": "d",
+              "amount": 0
+            },
+            {
+              "id": "e051",
+              "seq": 57,
+              "kind": "reverse",
+              "target": "e089"
+            },
+            {
+              "id": "e005",
+              "seq": 48,
+              "kind": "transfer",
+              "src": "c",
+              "dst": "c",
+              "amount": 13
+            },
+            {
+              "id": "e056",
+              "seq": 68,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 17
+            },
+            {
+              "id": "e052",
+              "seq": 15,
+              "kind": "reverse",
+              "target": "e009"
+            },
+            {
+              "id": "e040",
+              "seq": 59,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "b",
+              "amount": 13
+            },
+            {
+              "id": "e022",
+              "seq": 82,
+              "kind": "transfer",
+              "src": "b",
+              "dst": "a",
+              "amount": 2
+            },
+            {
+              "id": "e028",
+              "seq": 81,
+              "kind": "transfer",
+              "src": "a",
+              "dst": "c",
+              "amount": 5
+            },
+            {
+              "id": "e057",
+              "seq": 83,
+              "kind": "reverse",
+              "target": "e058"
+            }
+          ]
+        ],
+        "expected": {
+          "balances": {
+            "a": 40,
+            "b": 28,
+            "c": 40,
+            "d": 52
+          },
+          "statuses": [
+            "applied",
+            "applied",
+            "applied",
+            "applied",
+            "rejected",
+            "applied",
+            "applied",
+            "rejected",
+            "rejected",
+            "applied",
+            "rejected",
+            "applied",
+            "rejected",
+            "applied",
+            "applied",
+            "rejected",
+            "applied",
+            "rejected",
+            "applied",
+            "applied",
+            "applied",
+            "rejected",
+            "applied",
+            "applied",
+            "applied",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "applied",
+            "rejected",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "applied",
+            "rejected",
+            "duplicate",
+            "applied",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "rejected",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "applied",
+            "rejected",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "applied",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "applied",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "applied",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "rejected",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "rejected",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "applied",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "rejected",
+            "duplicate",
+            "applied",
+            "duplicate",
+            "duplicate",
+            "duplicate"
+          ]
+        }
+      }
+    ]
+  }
+}

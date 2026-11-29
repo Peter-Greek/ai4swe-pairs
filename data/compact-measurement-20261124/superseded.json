@@ -1,0 +1,4 @@
+{
+  "reason": "Pre-measurement calibration found the common planning output ceiling too low for medium reasoning; zero measurement calls sent. Preserve frozen source and plan.",
+  "replacement": "compact-measurement-20261124-v2"
+}

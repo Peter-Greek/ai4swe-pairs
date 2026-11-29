@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-measurement-20261124-v2",
+    "job_id": "0001-repair-ledger-r1-haiku-medium-plans-luna-medium",
+    "attempt_folder": "070ff702a7264c368b681218e2aed618",
+    "stage": "code",
+    "model_id": "luna-medium"
+  },
+  "max_output": 6144,
+  "requested_model": "gpt-6-luna",
+  "effort": "medium",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nRepair the entire supplied Python module and return it in the source field. Follow the complete contract and consider the supplied plan critically. Use only the Python standard library. Return the full module, no explanations.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"repair-ledger-r1\",\"contract\":\"Repair the supplied faulty module. Implement replay_ledger(balances, events) in the supplied module. Return {\\\"balances\\\": final balances,\\n\\\"statuses\\\": one status per event in replay order}. Replay order is ascending (seq,id), stable for\\nequal keys. Balances map account strings to nonnegative integer amounts. Events have a string id,\\ninteger seq and kind. A transfer also has src,dst,amount. A reverse also has target (an event id).\\n\\nAn event's first occurrence in replay order reserves its id even if rejected. Every later occurrence\\nof that id is \\\"duplicate\\\" and has no effect. A transfer is \\\"applied\\\" only if both accounts exist,\\nsrc!=dst, amount>0, and src can cover amount. Otherwise it is \\\"rejected\\\", atomically, with no changes.\\nA reverse is \\\"applied\\\" only if target is a previously applied, not yet reversed transfer and that\\ntransfer's destination currently has enough funds to return the entire amount to its source.\\nIt reverses exactly that transfer and marks the target reversed. Rejected reversals leave the target\\neligible for a later reversal under a different event id. Reversals cannot reverse reversals, rejected\\ntransfers, duplicates, unknown IDs or future events. Rejections and duplicates never change balances.\\n\\nStatuses are exactly \\\"applied\\\", \\\"rejected\\\" or \\\"duplicate\\\". Initial input order affects only stable\\nties; do not mutate balances, events or nested objects. All inputs obey this schema; transfer amounts\\nmay be zero or negative and account references may be unknown. At most 2,000 events and 30 accounts.\\nUse the standard library. Hidden checks cover replay order, failed reversal retries, idempotency,\\nconservation, atomicity and seeded independent replay scenarios.\\nAt most 160 events and six accounts are required in this repair track.\",\"module\":\"def replay_ledger(balances, events):\\n    accounts = balances.copy()\\n    records = {}\\n    statuses = []\\n    for event in sorted(events, key=lambda item: (item['id'], item['seq'])):\\n        key = event['id']\\n        if key in records:\\n            statuses.append('duplicate')\\n            continue\\n        # rejected IDs are not reserved\\n        if event['kind'] == 'transfer':\\n            src, dst, amount = event['src'], event['dst'], event['amount']\\n            ok = src in accounts and dst in accounts and src != dst and amount > 0 and accounts[src] >= amount\\n            if ok:\\n                accounts[src] -= amount\\n                accounts[dst] += amount\\n                records[key] = [src, dst, amount, False]\\n        else:\\n            previous = records.get(event['target'])\\n            ok = previous is not None and not previous[3] and accounts[previous[1]] >= previous[2]\\n            if ok:\\n                src, dst, amount, _ = previous\\n                accounts[src] += amount\\n                accounts[dst] -= amount\\n                previous[3] = True\\n        statuses.append('applied' if ok else 'rejected')\\n    return {'balances': accounts, 'statuses': statuses}\\n\",\"examples\":[{\"id\":\"public-0\",\"args\":[{\"a\":10,\"b\":0},[{\"id\":\"x\",\"seq\":1,\"kind\":\"transfer\",\"src\":\"a\",\"dst\":\"b\",\"amount\":4},{\"id\":\"undo\",\"seq\":2,\"kind\":\"reverse\",\"target\":\"x\"}]],\"expected\":{\"balances\":{\"a\":10,\"b\":0},\"statuses\":[\"applied\",\"applied\"]}},{\"id\":\"public-1\",\"args\":[{\"a\":10,\"b\":0},[{\"id\":\"x\",\"seq\":1,\"kind\":\"transfer\",\"src\":\"a\",\"dst\":\"b\",\"amount\":4},{\"id\":\"x\",\"seq\":2,\"kind\":\"transfer\",\"src\":\"a\",\"dst\":\"b\",\"amount\":4}]],\"expected\":{\"balances\":{\"a\":6,\"b\":4},\"statuses\":[\"applied\",\"duplicate\"]}}],\"implementation_plan\":\"Likely defects in the supplied module:\\n1. Wrong replay order: sorts by (id, seq). It must sort by (seq, id), relying on Python's stable sort so equal keys keep input order.\\n2. Wrong reservation: ids are recorded only for applied transfers, so rejected transfers and all reverse events leave their ids unreserved. Every event's first occurrence in replay order must reserve its id, whatever its outcome, and later occurrences must return \\\"duplicate\\\" without any effect.\\n3. Reverse validation depends on a records dict that stores only applied transfers. Keep that model, but also require the target to be an applied transfer, not already reversed, and not a reverse. Lookups must happen in replay order so future events are excluded.\\n4. Reverse funds check: the destination must hold at least the full amount. The current check is correct but must run before any mutation.\\n5. Atomicity: all checks (account existence, src!=dst, amount>0, sufficient funds) must complete before any balance change. A rejected event must not touch balances or mark anything.\\n6. Mutation: copy balances into a new dict and never write into the input dict, events, or nested objects. Records should be internal, not shared\"}"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "job_id": "0166-implement-portfolio-r2-haiku-low-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 49.89099999999962,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 96.084928,
+  "known_tokens": 23504,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T11:09:32.115832+00:00"
+}

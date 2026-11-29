@@ -1,0 +1,2101 @@
+{
+  "version": "compact-coding-campaign-2",
+  "data_role": "prospective-measurement",
+  "protocol": "plan-code-v4",
+  "created_at": "2026-11-29T02:22:44.044235+00:00",
+  "source_hash": "5ad0db511375299195a4b0be82717e8483539ee272ab5190d1e0c720da3bb954",
+  "models": [
+    {
+      "id": "luna-low",
+      "provider": "codex-subscription",
+      "model": "gpt-6-luna",
+      "family": "openai-gpt-6",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "haiku-low",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "hydrogen-low",
+      "provider": "google-subscription",
+      "model": "gemini-4-hydrogen",
+      "family": "google-gemini-4",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "0000-mid-justify-r1-solo-luna-low-rerun",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0001-mid-holds-r1-solo-haiku-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0002-mid-holds-r1-luna-low-plans-haiku-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0003-mid-holds-r1-hydrogen-low-plans-luna-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0004-mid-lfu-r1-solo-haiku-low-rerun",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0005-mid-calc-r1-solo-hydrogen-low-rerun",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0006-mid-lfu-r1-direct-luna-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0007-mid-holds-r1-direct-hydrogen-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0008-mid-justify-r1-solo-hydrogen-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0009-mid-calc-r1-haiku-low-plans-hydrogen-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0010-mid-justify-r1-hydrogen-low-plans-haiku-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0011-mid-justify-r1-luna-low-plans-hydrogen-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0012-mid-calc-r1-solo-luna-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0013-mid-lfu-r1-haiku-low-plans-luna-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0014-mid-calc-r1-direct-haiku-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0015-mid-calc-r1-solo-haiku-low-rerun",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0016-mid-calc-r1-haiku-low-plans-luna-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0017-mid-lfu-r1-solo-hydrogen-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0018-mid-justify-r1-direct-hydrogen-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0019-mid-calc-r1-direct-luna-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0020-mid-justify-r1-solo-haiku-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0021-mid-lfu-r1-hydrogen-low-plans-haiku-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0022-mid-justify-r1-luna-low-plans-haiku-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0023-mid-holds-r1-direct-haiku-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0024-mid-lfu-r1-solo-luna-low-rerun",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0025-mid-justify-r1-hydrogen-low-plans-luna-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0026-mid-holds-r1-haiku-low-plans-hydrogen-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0027-mid-holds-r1-solo-luna-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0028-mid-lfu-r1-luna-low-plans-hydrogen-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0029-mid-holds-r1-solo-hydrogen-low-rerun",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0030-mid-holds-r1-haiku-low-plans-luna-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0031-mid-calc-r1-luna-low-plans-hydrogen-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0032-mid-calc-r1-solo-hydrogen-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0033-mid-lfu-r1-luna-low-plans-haiku-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0034-mid-lfu-r1-direct-hydrogen-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0035-mid-calc-r1-hydrogen-low-plans-haiku-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0036-mid-lfu-r1-hydrogen-low-plans-luna-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0037-mid-lfu-r1-solo-haiku-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0038-mid-holds-r1-solo-haiku-low-rerun",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0039-mid-holds-r1-direct-luna-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0040-mid-justify-r1-solo-hydrogen-low-rerun",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0041-mid-justify-r1-solo-luna-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0042-mid-calc-r1-solo-luna-low-rerun",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0043-mid-justify-r1-haiku-low-plans-hydrogen-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0044-mid-justify-r1-direct-haiku-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0045-mid-holds-r1-solo-hydrogen-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0046-mid-holds-r1-solo-luna-low-rerun",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0047-mid-justify-r1-direct-luna-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0048-mid-calc-r1-solo-haiku-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0049-mid-holds-r1-luna-low-plans-hydrogen-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0050-mid-lfu-r1-solo-hydrogen-low-rerun",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0051-mid-holds-r1-hydrogen-low-plans-haiku-low",
+      "task": "mid-holds-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0052-mid-lfu-r1-haiku-low-plans-hydrogen-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0053-mid-lfu-r1-direct-haiku-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0054-mid-justify-r1-haiku-low-plans-luna-low",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0055-mid-calc-r1-luna-low-plans-haiku-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0056-mid-calc-r1-hydrogen-low-plans-luna-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0057-mid-lfu-r1-solo-luna-low",
+      "task": "mid-lfu-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0058-mid-justify-r1-solo-haiku-low-rerun",
+      "task": "mid-justify-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0059-mid-calc-r1-direct-hydrogen-low",
+      "task": "mid-calc-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0060-mid-lfu-r2-haiku-low-plans-luna-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0061-mid-lfu-r2-solo-haiku-low-rerun",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0062-mid-holds-r2-direct-hydrogen-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0063-mid-calc-r2-direct-haiku-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0064-mid-calc-r2-haiku-low-plans-hydrogen-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0065-mid-justify-r2-luna-low-plans-hydrogen-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0066-mid-justify-r2-solo-hydrogen-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0067-mid-justify-r2-hydrogen-low-plans-haiku-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0068-mid-calc-r2-solo-hydrogen-low-rerun",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0069-mid-holds-r2-luna-low-plans-haiku-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0070-mid-holds-r2-solo-haiku-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0071-mid-calc-r2-solo-luna-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0072-mid-lfu-r2-direct-luna-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0073-mid-justify-r2-solo-luna-low-rerun",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0074-mid-holds-r2-hydrogen-low-plans-luna-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0075-mid-calc-r2-direct-luna-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0076-mid-justify-r2-direct-hydrogen-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0077-mid-justify-r2-hydrogen-low-plans-luna-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0078-mid-calc-r2-haiku-low-plans-luna-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0079-mid-holds-r2-solo-luna-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0080-mid-lfu-r2-luna-low-plans-hydrogen-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0081-mid-justify-r2-luna-low-plans-haiku-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0082-mid-holds-r2-haiku-low-plans-hydrogen-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0083-mid-calc-r2-solo-haiku-low-rerun",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0084-mid-lfu-r2-solo-luna-low-rerun",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0085-mid-holds-r2-solo-hydrogen-low-rerun",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0086-mid-lfu-r2-solo-hydrogen-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0087-mid-lfu-r2-hydrogen-low-plans-haiku-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0088-mid-holds-r2-direct-haiku-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0089-mid-justify-r2-solo-haiku-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0090-mid-holds-r2-haiku-low-plans-luna-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0091-mid-calc-r2-solo-hydrogen-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0092-mid-justify-r2-solo-luna-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0093-mid-lfu-r2-luna-low-plans-haiku-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0094-mid-lfu-r2-direct-hydrogen-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0095-mid-holds-r2-solo-haiku-low-rerun",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0096-mid-justify-r2-haiku-low-plans-hydrogen-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0097-mid-calc-r2-solo-luna-low-rerun",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0098-mid-justify-r2-direct-haiku-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0099-mid-justify-r2-solo-hydrogen-low-rerun",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0100-mid-lfu-r2-hydrogen-low-plans-luna-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0101-mid-holds-r2-direct-luna-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0102-mid-lfu-r2-solo-haiku-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0103-mid-calc-r2-hydrogen-low-plans-haiku-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0104-mid-calc-r2-luna-low-plans-hydrogen-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0105-mid-calc-r2-luna-low-plans-haiku-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0106-mid-lfu-r2-solo-luna-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0107-mid-justify-r2-direct-luna-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0108-mid-lfu-r2-solo-hydrogen-low-rerun",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0109-mid-lfu-r2-haiku-low-plans-hydrogen-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0110-mid-lfu-r2-direct-haiku-low",
+      "task": "mid-lfu-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0111-mid-holds-r2-luna-low-plans-hydrogen-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0112-mid-calc-r2-solo-haiku-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0113-mid-justify-r2-haiku-low-plans-luna-low",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0114-mid-calc-r2-hydrogen-low-plans-luna-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0115-mid-holds-r2-hydrogen-low-plans-haiku-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0116-mid-holds-r2-solo-hydrogen-low",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0117-mid-holds-r2-solo-luna-low-rerun",
+      "task": "mid-holds-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0118-mid-justify-r2-solo-haiku-low-rerun",
+      "task": "mid-justify-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0119-mid-calc-r2-direct-hydrogen-low",
+      "task": "mid-calc-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0120-mid-holds-r3-hydrogen-low-plans-luna-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0121-mid-calc-r3-solo-luna-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0122-mid-justify-r3-solo-hydrogen-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0123-mid-holds-r3-direct-hydrogen-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0124-mid-lfu-r3-haiku-low-plans-luna-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0125-mid-lfu-r3-solo-haiku-low-rerun",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0126-mid-justify-r3-solo-luna-low-rerun",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0127-mid-holds-r3-luna-low-plans-haiku-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0128-mid-calc-r3-direct-haiku-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0129-mid-lfu-r3-direct-luna-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0130-mid-holds-r3-solo-haiku-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0131-mid-calc-r3-solo-hydrogen-low-rerun",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0132-mid-justify-r3-luna-low-plans-hydrogen-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0133-mid-justify-r3-hydrogen-low-plans-haiku-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0134-mid-calc-r3-haiku-low-plans-hydrogen-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0135-mid-lfu-r3-solo-hydrogen-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0136-mid-justify-r3-hydrogen-low-plans-luna-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0137-mid-holds-r3-solo-hydrogen-low-rerun",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0138-mid-holds-r3-direct-haiku-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0139-mid-calc-r3-direct-luna-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0140-mid-holds-r3-solo-luna-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0141-mid-calc-r3-haiku-low-plans-luna-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0142-mid-holds-r3-haiku-low-plans-hydrogen-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0143-mid-calc-r3-solo-haiku-low-rerun",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0144-mid-justify-r3-solo-haiku-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0145-mid-justify-r3-direct-hydrogen-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0146-mid-justify-r3-luna-low-plans-haiku-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0147-mid-lfu-r3-solo-luna-low-rerun",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0148-mid-lfu-r3-hydrogen-low-plans-haiku-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0149-mid-lfu-r3-luna-low-plans-hydrogen-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0150-mid-calc-r3-solo-hydrogen-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0151-mid-holds-r3-haiku-low-plans-luna-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0152-mid-justify-r3-haiku-low-plans-hydrogen-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0153-mid-justify-r3-solo-hydrogen-low-rerun",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0154-mid-holds-r3-direct-luna-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0155-mid-lfu-r3-direct-hydrogen-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0156-mid-calc-r3-hydrogen-low-plans-haiku-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0157-mid-lfu-r3-luna-low-plans-haiku-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0158-mid-justify-r3-solo-luna-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0159-mid-calc-r3-solo-luna-low-rerun",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0160-mid-calc-r3-luna-low-plans-hydrogen-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0161-mid-lfu-r3-hydrogen-low-plans-luna-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0162-mid-lfu-r3-solo-haiku-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0163-mid-holds-r3-solo-haiku-low-rerun",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0164-mid-justify-r3-direct-haiku-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0165-mid-lfu-r3-solo-luna-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0166-mid-justify-r3-direct-luna-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0167-mid-calc-r3-luna-low-plans-haiku-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0168-mid-calc-r3-solo-haiku-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0169-mid-calc-r3-direct-hydrogen-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0170-mid-justify-r3-haiku-low-plans-luna-low",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0171-mid-lfu-r3-solo-hydrogen-low-rerun",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0172-mid-calc-r3-hydrogen-low-plans-luna-low",
+      "task": "mid-calc-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0173-mid-holds-r3-solo-luna-low-rerun",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0174-mid-justify-r3-solo-haiku-low-rerun",
+      "task": "mid-justify-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0175-mid-holds-r3-hydrogen-low-plans-haiku-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0176-mid-holds-r3-luna-low-plans-hydrogen-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0177-mid-lfu-r3-haiku-low-plans-hydrogen-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0178-mid-lfu-r3-direct-haiku-low",
+      "task": "mid-lfu-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0179-mid-holds-r3-solo-hydrogen-low",
+      "task": "mid-holds-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0180-mid-justify-r4-hydrogen-low-plans-haiku-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0181-mid-calc-r4-solo-hydrogen-low-rerun",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0182-mid-justify-r4-solo-hydrogen-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0183-mid-lfu-r4-direct-luna-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0184-mid-calc-r4-solo-luna-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0185-mid-calc-r4-direct-haiku-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0186-mid-holds-r4-hydrogen-low-plans-luna-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0187-mid-holds-r4-direct-hydrogen-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0188-mid-holds-r4-luna-low-plans-haiku-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0189-mid-justify-r4-solo-luna-low-rerun",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0190-mid-lfu-r4-haiku-low-plans-luna-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0191-mid-holds-r4-solo-haiku-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0192-mid-lfu-r4-solo-haiku-low-rerun",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0193-mid-calc-r4-haiku-low-plans-hydrogen-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0194-mid-justify-r4-luna-low-plans-hydrogen-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0195-mid-justify-r4-direct-hydrogen-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0196-mid-justify-r4-luna-low-plans-haiku-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0197-mid-calc-r4-solo-haiku-low-rerun",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0198-mid-holds-r4-haiku-low-plans-hydrogen-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0199-mid-calc-r4-haiku-low-plans-luna-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0200-mid-holds-r4-solo-luna-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0201-mid-lfu-r4-hydrogen-low-plans-haiku-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0202-mid-holds-r4-solo-hydrogen-low-rerun",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0203-mid-holds-r4-direct-haiku-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0204-mid-lfu-r4-solo-hydrogen-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0205-mid-calc-r4-direct-luna-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0206-mid-justify-r4-hydrogen-low-plans-luna-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0207-mid-lfu-r4-luna-low-plans-hydrogen-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0208-mid-justify-r4-solo-haiku-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0209-mid-lfu-r4-solo-luna-low-rerun",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0210-mid-lfu-r4-solo-haiku-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0211-mid-lfu-r4-luna-low-plans-haiku-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0212-mid-lfu-r4-direct-hydrogen-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0213-mid-holds-r4-direct-luna-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0214-mid-justify-r4-solo-luna-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0215-mid-calc-r4-solo-hydrogen-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0216-mid-holds-r4-haiku-low-plans-luna-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0217-mid-lfu-r4-hydrogen-low-plans-luna-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0218-mid-calc-r4-hydrogen-low-plans-haiku-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0219-mid-holds-r4-solo-haiku-low-rerun",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0220-mid-justify-r4-solo-hydrogen-low-rerun",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0221-mid-calc-r4-solo-luna-low-rerun",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0222-mid-justify-r4-haiku-low-plans-hydrogen-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0223-mid-justify-r4-direct-haiku-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0224-mid-calc-r4-luna-low-plans-hydrogen-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0225-mid-calc-r4-direct-hydrogen-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0226-mid-lfu-r4-solo-hydrogen-low-rerun",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0227-mid-lfu-r4-solo-luna-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0228-mid-justify-r4-solo-haiku-low-rerun",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0229-mid-justify-r4-haiku-low-plans-luna-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0230-mid-calc-r4-solo-haiku-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0231-mid-holds-r4-solo-hydrogen-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0232-mid-calc-r4-luna-low-plans-haiku-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0233-mid-holds-r4-solo-luna-low-rerun",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0234-mid-justify-r4-direct-luna-low",
+      "task": "mid-justify-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0235-mid-lfu-r4-direct-haiku-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0236-mid-lfu-r4-haiku-low-plans-hydrogen-low",
+      "task": "mid-lfu-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0237-mid-calc-r4-hydrogen-low-plans-luna-low",
+      "task": "mid-calc-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0238-mid-holds-r4-hydrogen-low-plans-haiku-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0239-mid-holds-r4-luna-low-plans-hydrogen-low",
+      "task": "mid-holds-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "solo-luna-low-rerun",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "solo-haiku-low-rerun",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "solo-hydrogen-low-rerun",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    }
+  ],
+  "task_hashes": {
+    "mid-justify-r1": "3083a77da077cf0ce72fdb78f8d9c47f2da5514f04cdf3b56e6ee7f445b11d59",
+    "mid-holds-r1": "a3defbb334b98438aa8a0f79015dc996c3ba09539ec072e484bf22fdcbda11b1",
+    "mid-lfu-r1": "1d9dd94ab2ed70934fd090def9e95716dd62a689cc6644513c5162be0eb230bc",
+    "mid-calc-r1": "d0393f4bac41a09a3ac97e3015450a4fb47551740a6244e25befa79828880aaf",
+    "mid-lfu-r2": "c6a82c5c70f5d21c253576ffde7d57d3284ce20204072e9e889e33dc88eadc97",
+    "mid-holds-r2": "c6f453ddfed90d6cbfeff35b53b97d81dc264bfa7de92883ae8f7678c02961cd",
+    "mid-calc-r2": "beb05b3329ad083120c515e84a358f433c36609e44c52f54fbb9503794ec4e65",
+    "mid-justify-r2": "703dc16ab857cf20d26e62070a9c6fe603486af7d7c5429a1d1b6e1ef87b98d4",
+    "mid-holds-r3": "17e02cfb8c0f9fb06951db4b7bcd0644205b2603e4579075d1cd73f7c107a083",
+    "mid-calc-r3": "8fb078f0973b7e13181d301ce31d8cdad2415da68748edbfa542370f9050e16b",
+    "mid-justify-r3": "5a8c44cc3fd357b1d2bdd2c17155da0faba9533f7e4b06631e53661c97512d19",
+    "mid-lfu-r3": "756a3e4dc16a8560aa9faf17913ebee261b50e619459e7733f91f38885c32e97",
+    "mid-justify-r4": "7405a5c23a6678509d97580733d8d71108b03e63a4a22b0b06d4ec14108d6d28",
+    "mid-calc-r4": "28cb81164aae6d6a01ab721d29bbd376c6c5d3fc65f6c9b54d0aaca64790b3f6",
+    "mid-lfu-r4": "6fe2ab9d25c5d77f7f2c8e5cd604312f8527f0baa66b6a53133792b264f6debf",
+    "mid-holds-r4": "93abf4813d325bf71da879c4a20bab7947314a44c01e39d7e071515c1eae09d4"
+  },
+  "runtime": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\compact-mid-measurement-20261128-b03215040d26",
+  "database": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\compact-mid-measurement-20261128-b03215040d26\\state.sqlite3",
+  "deadline": "2026-12-02T16:00:00+00:00",
+  "initial_start": "2026-11-29T02:22:44.044235+00:00",
+  "initial_end": "2026-11-29T10:22:44.044235+00:00",
+  "daily_window": "03:00-11:00 America/New_York",
+  "repeats": 4,
+  "max_parallel_calls": 2,
+  "max_parallel_per_provider": 1,
+  "max_workflow_tokens": 300000,
+  "max_workflow_active_seconds": 480,
+  "daily_tokens_per_provider": 6000000,
+  "campaign_tokens_per_provider": 8000000,
+  "daily_requests_per_provider": 210,
+  "campaign_requests_per_provider": 300,
+  "quota_ceiling": 80,
+  "quota_poll_seconds": 1800,
+  "billing": "subscription-only",
+  "memory": "off; fresh invocation per stage; own trial plan only",
+  "pipeline": "exactly plan then code; solo uses same model/effort for both; no repair/resampling",
+  "scope": "coding only; full six-by-six plan/code factorial including same-model effort controls; mutable-alias native-CLI experiment",
+  "unknown_policy": "never replay; retain full reservation; verified unit cleanup then 1h cooldown on first transport uncertainty, second requires attention",
+  "armed": false,
+  "tier": "mid",
+  "task_suite": "compact-implement-1",
+  "output": {
+    "plan": 8192,
+    "code": 8192
+  },
+  "plan_hash": "fcecb8dfb84db84de92fd4fd20e53caaec438cea996fd908dd0372ac1ec179ba"
+}

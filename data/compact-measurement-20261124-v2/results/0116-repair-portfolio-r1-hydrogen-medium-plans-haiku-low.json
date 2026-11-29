@@ -1,0 +1,16 @@
+{
+  "job_id": "0116-repair-portfolio-r1-hydrogen-medium-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 62.453000000008615,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 65.647237,
+  "known_tokens": 42859,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-24T21:30:42.901032+00:00"
+}

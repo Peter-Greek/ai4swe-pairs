@@ -1,0 +1,4 @@
+id,task,condition,repeat,planner,coder,state,success,status,active_seconds,queue_to_finish_seconds,known_tokens,usage_complete,public_passed,private_passed,grader_seconds,failure_kind
+0000-mid-calc-cal1-solo-hydrogen-low,mid-calc-cal1,solo-hydrogen-low,1,hydrogen-low,hydrogen-low,done,True,passed,31.686000000001513,35.008649,36676,True,True,True,2.0780000000086147,
+0001-mid-calc-cal1-solo-luna-low,mid-calc-cal1,solo-luna-low,1,luna-low,luna-low,done,True,passed,35.280999999988126,38.0783,21286,True,True,True,2.1719999999913853,
+0002-mid-calc-cal1-solo-haiku-low,mid-calc-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,True,passed,37.312999999994645,39.76574,13101,True,True,True,2.0,

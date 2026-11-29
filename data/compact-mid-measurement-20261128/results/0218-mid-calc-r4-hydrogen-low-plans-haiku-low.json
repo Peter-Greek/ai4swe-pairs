@@ -1,0 +1,65 @@
+{
+  "job_id": "0218-mid-calc-r4-hydrogen-low-plans-haiku-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 38.828000000008615,
+  "grader_seconds": 2.2810000000026776,
+  "queue_to_finish_seconds": 40.743855,
+  "known_tokens": 20334,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.4220000000059372,
+      "fuel_used": 2371006771,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "rules-and-errors": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.4379999999946449,
+      "fuel_used": 2372139679,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 42,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "seeded-expressions": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.42199999999138527,
+      "fuel_used": 2372170863,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 40,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-29T03:16:27.204953+00:00"
+}

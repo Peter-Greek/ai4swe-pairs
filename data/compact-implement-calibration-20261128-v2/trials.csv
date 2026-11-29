@@ -1,0 +1,7 @@
+id,task,condition,repeat,planner,coder,state,success,status,active_seconds,queue_to_finish_seconds,known_tokens,usage_complete,public_passed,private_passed,grader_seconds,failure_kind
+0000-implement-route-cal1-solo-luna-medium,implement-route-cal1,solo-luna-medium,1,luna-medium,luna-medium,done,True,passed,25.09400000000096,27.725952,20446,True,True,True,2.7659999999996217,
+0001-implement-route-cal1-solo-haiku-medium,implement-route-cal1,solo-haiku-medium,1,haiku-medium,haiku-medium,done,True,passed,23.63999999999578,30.2983,9058,True,True,True,2.7339999999967404,
+0002-implement-route-cal1-solo-hydrogen-low,implement-route-cal1,solo-hydrogen-low,1,hydrogen-low,hydrogen-low,done,True,passed,24.75,29.103339,34804,True,True,True,2.7340000000003783,
+0003-implement-route-cal1-solo-hydrogen-medium,implement-route-cal1,solo-hydrogen-medium,1,hydrogen-medium,hydrogen-medium,done,True,passed,35.49999999999636,38.552161,26408,True,True,True,2.8909999999996217,
+0004-implement-route-cal1-solo-luna-low,implement-route-cal1,solo-luna-low,1,luna-low,luna-low,done,True,passed,23.17199999999866,29.929368,20453,True,True,True,2.75,
+0005-implement-route-cal1-solo-haiku-low,implement-route-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,True,passed,21.34299999999712,23.851801,8099,True,True,True,4.65599999999904,

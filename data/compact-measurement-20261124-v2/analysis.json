@@ -1,0 +1,224 @@
+{
+  "compact-measurement-20261124-v2": {
+    "planned": 432,
+    "done": 432,
+    "success": 0.9282407407407407,
+    "partial": 0.9335511982570807,
+    "status": {
+      "incorrect": 6,
+      "output_format": 4,
+      "output_limit": 20,
+      "passed": 401,
+      "unknown": 1
+    },
+    "by_kind": {
+      "cross-model": {
+        "n": 288,
+        "success": 0.9270833333333334,
+        "partial": 0.9309640522875817,
+        "median_tokens": 18915.5,
+        "median_seconds": 26.38300000000163
+      },
+      "same-model-mixed-effort": {
+        "n": 72,
+        "success": 0.9583333333333334,
+        "partial": 0.9583333333333334,
+        "median_tokens": 21143.5,
+        "median_seconds": 25.585499999993772
+      },
+      "solo": {
+        "n": 72,
+        "success": 0.9027777777777778,
+        "partial": 0.9191176470588235,
+        "median_tokens": 21108.0,
+        "median_seconds": 24.023999999993976
+      }
+    },
+    "by_coder": {
+      "haiku-low": {
+        "n": 72,
+        "success": 0.9722222222222222,
+        "partial": 0.9763071895424837,
+        "median_tokens": 15800.0,
+        "median_seconds": 24.156000000001768
+      },
+      "haiku-medium": {
+        "n": 72,
+        "success": 0.9444444444444444,
+        "partial": 0.9444444444444444,
+        "median_tokens": 16364.5,
+        "median_seconds": 26.624500000001717
+      },
+      "hydrogen-low": {
+        "n": 72,
+        "success": 0.9861111111111112,
+        "partial": 0.9975490196078431,
+        "median_tokens": 22561.5,
+        "median_seconds": 24.196499999994558
+      },
+      "hydrogen-medium": {
+        "n": 72,
+        "success": 0.7222222222222222,
+        "partial": 0.7222222222222222,
+        "median_tokens": 24421.5,
+        "median_seconds": 35.311500000003434
+      },
+      "luna-low": {
+        "n": 72,
+        "success": 0.9583333333333334,
+        "partial": 0.9746732026143791,
+        "median_tokens": 21145.0,
+        "median_seconds": 24.336499999999432
+      },
+      "luna-medium": {
+        "n": 72,
+        "success": 0.9861111111111112,
+        "partial": 0.9861111111111112,
+        "median_tokens": 21134.0,
+        "median_seconds": 26.1720000000023
+      }
+    },
+    "by_planner": {
+      "haiku-low": {
+        "n": 72,
+        "success": 0.9166666666666666,
+        "partial": 0.9321895424836603,
+        "median_tokens": 15503.0,
+        "median_seconds": 25.374500000005355
+      },
+      "haiku-medium": {
+        "n": 72,
+        "success": 0.9444444444444444,
+        "partial": 0.948529411764706,
+        "median_tokens": 15682.0,
+        "median_seconds": 26.71100000000024
+      },
+      "hydrogen-low": {
+        "n": 72,
+        "success": 0.9305555555555556,
+        "partial": 0.9305555555555556,
+        "median_tokens": 26920.0,
+        "median_seconds": 26.265500000004977
+      },
+      "hydrogen-medium": {
+        "n": 72,
+        "success": 0.9444444444444444,
+        "partial": 0.9444444444444444,
+        "median_tokens": 25870.5,
+        "median_seconds": 34.82900000000063
+      },
+      "luna-low": {
+        "n": 72,
+        "success": 0.8888888888888888,
+        "partial": 0.9011437908496731,
+        "median_tokens": 21113.5,
+        "median_seconds": 22.39799999999923
+      },
+      "luna-medium": {
+        "n": 72,
+        "success": 0.9444444444444444,
+        "partial": 0.9444444444444444,
+        "median_tokens": 21176.0,
+        "median_seconds": 23.077499999999418
+      }
+    },
+    "by_family": {
+      "ledger": {
+        "n": 108,
+        "success": 0.9907407407407407,
+        "partial": 0.9907407407407407,
+        "median_tokens": 20718.5,
+        "median_seconds": 23.758999999980006
+      },
+      "packages": {
+        "n": 108,
+        "success": 0.8888888888888888,
+        "partial": 0.9025054466230936,
+        "median_tokens": 20913.0,
+        "median_seconds": 27.28150000000187
+      },
+      "portfolio": {
+        "n": 108,
+        "success": 0.8425925925925926,
+        "partial": 0.8502178649237473,
+        "median_tokens": 21337.5,
+        "median_seconds": 30.086000000004788
+      },
+      "route": {
+        "n": 108,
+        "success": 0.9907407407407407,
+        "partial": 0.9907407407407407,
+        "median_tokens": 20689.0,
+        "median_seconds": 22.914499999998043
+      }
+    },
+    "contrasts": {
+      "pair_vs_coder_solo/success": {
+        "mean": 0.030555555555555555,
+        "ci95": [
+          -0.013888888888888888,
+          0.08333333333333333
+        ],
+        "pairs": 360,
+        "tasks": 12,
+        "better": 24,
+        "worse": 13
+      },
+      "pair_vs_coder_solo/partial": {
+        "mean": 0.017320261437908498,
+        "ci95": [
+          -0.01715686274509804,
+          0.05686274509803921
+        ],
+        "pairs": 360,
+        "tasks": 12,
+        "better": 24,
+        "worse": 14
+      },
+      "cross_vs_own_model_planner/success": {
+        "mean": -0.003472222222222222,
+        "ci95": [
+          -0.03819444444444445,
+          0.027777777777777776
+        ],
+        "pairs": 288,
+        "tasks": 12,
+        "better": 13,
+        "worse": 14
+      },
+      "cross_vs_own_model_planner/partial": {
+        "mean": -0.007761437908496732,
+        "ci95": [
+          -0.041666666666666664,
+          0.024305555555555556
+        ],
+        "pairs": 288,
+        "tasks": 12,
+        "better": 13,
+        "worse": 14
+      },
+      "medium_vs_low_planner/success": {
+        "mean": 0.032407407407407406,
+        "ci95": [
+          0.004629629629629629,
+          0.06018518518518518
+        ],
+        "pairs": 216,
+        "tasks": 12,
+        "better": 11,
+        "worse": 4
+      },
+      "medium_vs_low_planner/partial": {
+        "mean": 0.024509803921568627,
+        "ci95": [
+          0.0010893246187363838,
+          0.04820261437908497
+        ],
+        "pairs": 216,
+        "tasks": 12,
+        "better": 11,
+        "worse": 4
+      }
+    }
+  }
+}

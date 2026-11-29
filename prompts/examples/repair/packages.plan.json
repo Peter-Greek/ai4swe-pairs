@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-measurement-20261124-v2",
+    "job_id": "0000-repair-packages-r1-haiku-low-plans-hydrogen-low",
+    "attempt_folder": "579e311bcf7a46a4b0770c82b948b88e",
+    "stage": "plan",
+    "model_id": "haiku-low"
+  },
+  "max_output": 6144,
+  "requested_model": "claude-haiku-5-5",
+  "effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nReturn a concise implementation plan in the plan field (at most 1200 characters). Identify the likely defects and the key implementation decisions. Do not return code.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"repair-packages-r1\",\"contract\":\"Repair the supplied faulty module. Implement resolve_packages(catalog, roots) in the supplied module. Catalog maps package names to records\\n{\\\"version\\\": positive integer, \\\"deps\\\": [[name, inclusive_min, inclusive_max], ...]}. Versions within a\\npackage are unique but records and requirements need not be sorted. Roots is a list of requirements\\nin the same [name,min,max] form. Choose one version per selected package satisfying every root and\\nevery dependency of every selected version, globally; intersect repeated requirements rather than\\nresolving them independently. A missing package/version can make a choice impossible. Cyclic and\\nself dependencies are allowed if the chosen versions satisfy all constraints.\\n\\nSelect exactly the transitive dependency closure reachable from roots for that assignment; no\\nunrelated packages. Return a {package:version} mapping, or None when unsatisfiable. Among feasible\\nassignments first minimize the number of selected packages; then lexicographically maximize the\\nversion vector over ALL catalog names in ascending Python string order, using 0 for an absent name.\\nThus a higher root version is not always better when it introduces extra dependencies. Empty roots\\nreturn {}. All bounds are positive integers with min<=max. Catalog has at most 8 packages with at\\nmost 4 versions each, at most 4 dependencies per version and 8 root requirements. Do not mutate any\\ninputs. Use the standard library. Hidden checks use independent exhaustive assignment oracles,\\nconflicting transitive bounds, cycles, backtracking traps and tie-breaking cases.\\nAt most six packages and three versions per package are required in this repair track.\",\"module\":\"def resolve_packages(catalog, roots):\\n    names = sorted(catalog)\\n    best_key, best = None, None\\n\\n    def visit(chosen, pending):\\n        nonlocal best_key, best\\n        while pending:\\n            name, lower, upper = pending[-1]\\n            pending = pending[:-1]\\n            if name in chosen:\\n                if False:\\n                    return\\n                continue\\n            if name not in catalog:\\n                return\\n            for item in catalog[name]:\\n                version = item['version']\\n                if lower <= version <= upper:\\n                    visit({**chosen, name: version}, pending + item['deps'])\\n            return\\n        key = (len(chosen), tuple(-chosen.get(name, 0) for name in names))\\n        if best_key is None or key < best_key:\\n            best_key, best = key, chosen\\n\\n    visit({}, list(roots))\\n    return best\\n\",\"examples\":[{\"id\":\"public-0\",\"args\":[{\"a\":[{\"version\":1,\"deps\":[]},{\"version\":2,\"deps\":[]}]},[[\"a\",1,2]]],\"expected\":{\"a\":2}},{\"id\":\"public-1\",\"args\":[{\"a\":[{\"version\":1,\"deps\":[[\"b\",1,1]]},{\"version\":2,\"deps\":[[\"b\",2,2]]}],\"b\":[{\"version\":1,\"deps\":[]}]},[[\"a\",1,2]]],\"expected\":{\"a\":1,\"b\":1}},{\"id\":\"public-2\",\"args\":[{\"a\":[{\"version\":1,\"deps\":[[\"b\",1,1]]}],\"b\":[{\"version\":1,\"deps\":[[\"a\",1,1]]}]},[[\"a\",1,1]]],\"expected\":{\"a\":1,\"b\":1}}]}"
+    }
+  ]
+}

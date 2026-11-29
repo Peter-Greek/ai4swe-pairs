@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-mid-measurement-20261128",
+    "job_id": "0004-mid-lfu-r1-solo-haiku-low-rerun",
+    "attempt_folder": "395af182e55b4e5eb7d3c43437dca59f",
+    "stage": "code",
+    "model_id": "haiku-low"
+  },
+  "max_output": 8192,
+  "requested_model": "claude-haiku-5-5",
+  "effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nImplement the entire supplied Python module and return it in the source field. Follow the complete contract and consider the supplied plan critically. Use only the Python standard library. Return the full module, no explanations.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"mid-lfu-r1\",\"contract\":\"Implement simulate(capacity, ops) in the supplied module. Simulate a least-frequently-used cache and\\nreturn one result per operation. capacity is an integer >= 0. Each op is a list:\\n  [\\\"get\\\", key]        -> the stored value, or None on a miss\\n  [\\\"put\\\", key, value] -> the evicted key, or None if nothing was evicted\\n  [\\\"del\\\", key]        -> True if the key was present and removed, else False\\n  [\\\"decay\\\"]           -> None\\nKeys are strings and values are integers.\\n\\nEvery key has a use count and a last-use time; there is one logical clock that advances on every\\noperation. A get hit and a put of an existing key each count as one use: increment the count, record\\nthe last-use time and (for put) replace the value. A get miss changes nothing. A put of a new key with\\ncapacity 0 stores nothing and returns None. Otherwise, if the cache is full, first evict the key with the\\nsmallest use count, breaking ties by the earliest last-use time; then insert the new key with count 1\\nand the current last-use time. del removes the key and forgets its count. decay halves every stored\\ncount with integer division but never below 1; it does not change last-use times.\\n\\nDo not mutate the inputs. At most 400 operations, capacity at most 50. Use only the Python standard\\nlibrary. Hidden checks cover tie-breaking, updates of existing keys, capacity 0 and 1, deletion, decay and\\nseeded random traces.\",\"module\":\"def simulate(capacity, ops):\\n    raise NotImplementedError('implement the contract')\\n\",\"examples\":[{\"id\":\"basic\",\"args\":[2,[[\"put\",\"a\",1],[\"put\",\"b\",2],[\"get\",\"a\"],[\"put\",\"c\",3],[\"get\",\"b\"]]],\"expected\":[null,null,1,\"b\",null]},{\"id\":\"tie\",\"args\":[2,[[\"put\",\"a\",1],[\"put\",\"b\",2],[\"put\",\"c\",3]]],\"expected\":[null,null,\"a\"]},{\"id\":\"decay\",\"args\":[2,[[\"put\",\"a\",1],[\"get\",\"a\"],[\"get\",\"a\"],[\"put\",\"b\",2],[\"decay\"],[\"put\",\"c\",3]]],\"expected\":[null,1,1,null,null,\"a\"]}],\"mode\":\"implement\",\"implementation_plan\":\"Algorithm: direct simulation with a dict mapping key -> [value, count, last_use]. Keep a logical clock that increments once per operation (including misses, del, and decay) and stamp each use with the current tick, so last-use times are unique and tie-breaking is deterministic.\\n\\nPer op:\\n- get: if key present, count += 1, last_use = now, return value; else return None, no state change.\\n- put, capacity == 0: return None, store nothing (still advance clock).\\n- put, existing key: count += 1, last_use = now, replace value, return None (no eviction).\\n- put, new key, cache full: evict the key minimizing (count, last_use); return that key. Then insert with count 1, last_use = now. If not full, insert and return None.\\n- del: if present, remove (count forgotten) and return True; else False.\\n- decay: for every stored key, count = max(1, count // 2); last_use unchanged; return None.\\n\\nEdge cases: capacity 0 and 1 (capacity 1 always evicts the sole key on a new put); an existing-key put at full capacity must not evict; decay never drops counts below 1; del of missing key returns False; empty ops returns []. Since last_use values are unique, no further tie-break is needed.\\n\\nState: the dict and in\"}"
+    }
+  ]
+}

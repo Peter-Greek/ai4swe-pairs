@@ -1,0 +1,16 @@
+{
+  "job_id": "0233-repair-portfolio-r2-hydrogen-low-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 52.296000000002095,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 55.279104,
+  "known_tokens": 31803,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-25T08:22:39.270884+00:00"
+}

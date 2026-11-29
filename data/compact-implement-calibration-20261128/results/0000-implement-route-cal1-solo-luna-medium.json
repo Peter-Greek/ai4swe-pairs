@@ -1,0 +1,16 @@
+{
+  "job_id": "0000-implement-route-cal1-solo-luna-medium",
+  "status": "unknown",
+  "success": false,
+  "failure_kind": "unknown",
+  "active_seconds": 2.0940000000009604,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 6.796737,
+  "known_tokens": 0,
+  "usage_complete": false,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 1,
+  "finished_at": "2026-11-28T10:14:07.344288+00:00"
+}

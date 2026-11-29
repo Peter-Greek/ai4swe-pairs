@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-mid-measurement-20261128",
+    "job_id": "0007-mid-holds-r1-direct-hydrogen-low",
+    "attempt_folder": "5f1816ef8e4d47b394e03cdc30532272",
+    "stage": "code",
+    "model_id": "hydrogen-low"
+  },
+  "max_output": 8192,
+  "requested_model": "gemini-4-hydrogen",
+  "effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nImplement the entire supplied Python module and return it in the source field. Follow the complete contract. Use only the Python standard library. Return the full module, no explanations.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"mid-holds-r1\",\"contract\":\"Implement process(stock, events) in the supplied module. Simulate timed inventory holds. stock maps SKU\\nstrings to nonnegative integer available quantities. Each event is a dict with integer \\\"t\\\" and string\\n\\\"op\\\", one of:\\n  hold:    also \\\"id\\\" (string), \\\"sku\\\" (string), \\\"qty\\\" (int), \\\"ttl\\\" (int)\\n  confirm: also \\\"id\\\"\\n  release: also \\\"id\\\"\\n  restock: also \\\"sku\\\", \\\"qty\\\"\\nProcess events in ascending t; events with equal t keep their input order.\\n\\nBefore processing each event at time t, every active hold whose expiry time is <= t expires: its\\nquantity returns to available stock. A hold created at time t with ttl k expires at t + k. Nothing\\nexpires after the last event.\\n\\nhold: the first hold event carrying a given id reserves that id, even if it is rejected; any later hold\\nwith the same id has status \\\"duplicate\\\" and no effect. Otherwise the hold is \\\"held\\\" only if the SKU\\nexists, qty >= 1, ttl >= 1 and available stock >= qty; it moves qty from available to held. Otherwise\\n\\\"rejected\\\".\\nconfirm: if id names an active hold (held, not expired, released or confirmed), the held quantity is\\nconsumed permanently, status \\\"confirmed\\\". Otherwise \\\"rejected\\\".\\nrelease: if id names an active hold, its quantity returns to available, status \\\"released\\\". Otherwise\\n\\\"rejected\\\". confirm and release never reserve ids.\\nrestock: if qty >= 1, add qty to available (creating the SKU with zero held if new), status \\\"restocked\\\".\\nOtherwise \\\"rejected\\\".\\n\\nReturn {\\\"available\\\": {sku: qty}, \\\"held\\\": {sku: currently held qty}, \\\"results\\\": [...]}, where both maps\\ncontain every SKU from stock plus every SKU created by restock, and results[i] is the status of\\nevents[i] (input order, not processing order). Do not mutate the inputs. At most 300 events, 20 SKUs.\\nUse only the Python standard library. Hidden checks cover expiry at exactly t, id reservation, tie order,\\nresult alignment, new SKUs and seeded random traces.\",\"module\":\"def process(stock, events):\\n    raise NotImplementedError('implement the contract')\\n\",\"examples\":[{\"id\":\"basic\",\"args\":[{\"a\":5},[{\"t\":0,\"op\":\"hold\",\"id\":\"x\",\"sku\":\"a\",\"qty\":3,\"ttl\":5},{\"t\":2,\"op\":\"confirm\",\"id\":\"x\"},{\"t\":3,\"op\":\"hold\",\"id\":\"y\",\"sku\":\"a\",\"qty\":3,\"ttl\":1}]],\"expected\":{\"available\":{\"a\":2},\"held\":{\"a\":0},\"results\":[\"held\",\"confirmed\",\"rejected\"]}},{\"id\":\"expiry\",\"args\":[{\"a\":2},[{\"t\":0,\"op\":\"hold\",\"id\":\"x\",\"sku\":\"a\",\"qty\":2,\"ttl\":4},{\"t\":3,\"op\":\"hold\",\"id\":\"y\",\"sku\":\"a\",\"qty\":1,\"ttl\":1},{\"t\":4,\"op\":\"confirm\",\"id\":\"x\"}]],\"expected\":{\"available\":{\"a\":2},\"held\":{\"a\":0},\"results\":[\"held\",\"rejected\",\"rejected\"]}},{\"id\":\"unsorted\",\"args\":[{\"a\":1},[{\"t\":5,\"op\":\"hold\",\"id\":\"late\",\"sku\":\"a\",\"qty\":1,\"ttl\":2},{\"t\":1,\"op\":\"hold\",\"id\":\"early\",\"sku\":\"a\",\"qty\":1,\"ttl\":2}]],\"expected\":{\"available\":{\"a\":0},\"held\":{\"a\":1},\"results\":[\"held\",\"held\"]}}],\"mode\":\"implement\"}"
+    }
+  ]
+}

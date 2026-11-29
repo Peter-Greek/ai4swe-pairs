@@ -1,0 +1,16 @@
+{
+  "job_id": "0142-implement-portfolio-r1-solo-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 81.31299999999828,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 84.901945,
+  "known_tokens": 51165,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T11:02:16.893610+00:00"
+}

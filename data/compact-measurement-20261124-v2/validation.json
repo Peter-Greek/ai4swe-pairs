@@ -1,0 +1,28 @@
+{
+  "source_hash": "4d4f336ecd5f5ab4ad4f4bdb0b23b5300dd2080d52e8ee505604765bfc663b73",
+  "plan_hash": "d7660fa53ea0cd442206d44f351daec507e0cf7b61902693550d47c4d8c86eb2",
+  "full_regression": {
+    "passed": 441,
+    "deselected": 16,
+    "seconds": 279.89,
+    "note": "Before only the common output-ceiling/campaign-version constant change; focused checks repeated for the final source."
+  },
+  "ruff": "src and tests passed",
+  "real_wasi_repair_variants": 12,
+  "account_inference_in_offline_tests": false,
+  "pilot_preserved": "../compact-calibration-20261124/report.md",
+  "pilot_outcome": "5/6 passed; medium Hydrogen planning exceeded the 2048 total-output cap (2760 tokens). Both stages now allow 6144 uniformly before measurement.",
+  "measured_calls_before_limit_revision": 0,
+  "old_unstarted_measurement": "../compact-measurement-20261124/superseded.json",
+  "final_source_focused": {
+    "passed": 59,
+    "seconds": 89.18
+  },
+  "final_source_hash": "4d4f336ecd5f5ab4ad4f4bdb0b23b5300dd2080d52e8ee505604765bfc663b73",
+  "calibration": "calibration-readiness.json",
+  "timezone_package": "tzdata==2026.6",
+  "documentation_links": {
+    "checked": 247,
+    "all_valid": true
+  }
+}

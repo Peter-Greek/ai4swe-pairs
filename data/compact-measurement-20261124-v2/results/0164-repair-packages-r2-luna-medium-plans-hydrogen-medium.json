@@ -1,0 +1,16 @@
+{
+  "job_id": "0164-repair-packages-r2-luna-medium-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 46.5630000000001,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 49.87192,
+  "known_tokens": 28753,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T08:06:58.330518+00:00"
+}

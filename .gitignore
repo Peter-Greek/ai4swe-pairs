@@ -1,0 +1,46 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Local runtime state, credentials and secrets (never commit)
+.runtime/
+.env
+.env.*
+*.local.json
+*.pem
+*.key
+id_rsa*
+auth.json
+credentials*.json
+STOP
+heartbeat.json
+controller.lock
+*.sqlite3
+*.sqlite3-*
+
+# Generated locally by the documented commands
+/analysis.md
+/analysis.json
+/extracted/
+/fuel.json
+/regrade*.json
+experiments/
+
+# LaTeX build artifacts (report/)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz

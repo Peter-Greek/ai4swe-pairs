@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-implement-measurement-20261128-v2",
+    "job_id": "0001-implement-ledger-r1-haiku-medium-plans-luna-medium",
+    "attempt_folder": "e5b70fcbe1b54b8192cfca3895c300ff",
+    "stage": "code",
+    "model_id": "luna-medium"
+  },
+  "max_output": 8192,
+  "requested_model": "gpt-6-luna",
+  "effort": "medium",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nImplement the entire supplied Python module and return it in the source field. Follow the complete contract and consider the supplied plan critically. Use only the Python standard library. Return the full module, no explanations.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"implement-ledger-r1\",\"contract\":\"Implement replay_ledger(balances, events) in the supplied module. Return {\\\"balances\\\": final balances,\\n\\\"statuses\\\": one status per event in replay order}. Replay order is ascending (seq,id), stable for\\nequal keys. Balances map account strings to nonnegative integer amounts. Events have a string id,\\ninteger seq and kind. A transfer also has src,dst,amount. A reverse also has target (an event id).\\n\\nAn event's first occurrence in replay order reserves its id even if rejected. Every later occurrence\\nof that id is \\\"duplicate\\\" and has no effect. A transfer is \\\"applied\\\" only if both accounts exist,\\nsrc!=dst, amount>0, and src can cover amount. Otherwise it is \\\"rejected\\\", atomically, with no changes.\\nA reverse is \\\"applied\\\" only if target is a previously applied, not yet reversed transfer and that\\ntransfer's destination currently has enough funds to return the entire amount to its source.\\nIt reverses exactly that transfer and marks the target reversed. Rejected reversals leave the target\\neligible for a later reversal under a different event id. Reversals cannot reverse reversals, rejected\\ntransfers, duplicates, unknown IDs or future events. Rejections and duplicates never change balances.\\n\\nStatuses are exactly \\\"applied\\\", \\\"rejected\\\" or \\\"duplicate\\\". Initial input order affects only stable\\nties; do not mutate balances, events or nested objects. All inputs obey this schema; transfer amounts\\nmay be zero or negative and account references may be unknown. At most 2,000 events and 30 accounts.\\nUse the standard library. Hidden checks cover replay order, failed reversal retries, idempotency,\\nconservation, atomicity and seeded independent replay scenarios.\",\"module\":\"def replay_ledger(balances, events):\\n    raise NotImplementedError('implement the contract')\\n\",\"examples\":[{\"id\":\"public-0\",\"args\":[{\"a\":10,\"b\":0},[{\"id\":\"x\",\"seq\":1,\"kind\":\"transfer\",\"src\":\"a\",\"dst\":\"b\",\"amount\":4},{\"id\":\"undo\",\"seq\":2,\"kind\":\"reverse\",\"target\":\"x\"}]],\"expected\":{\"balances\":{\"a\":10,\"b\":0},\"statuses\":[\"applied\",\"applied\"]}},{\"id\":\"public-1\",\"args\":[{\"a\":10,\"b\":0},[{\"id\":\"x\",\"seq\":1,\"kind\":\"transfer\",\"src\":\"a\",\"dst\":\"b\",\"amount\":4},{\"id\":\"x\",\"seq\":2,\"kind\":\"transfer\",\"src\":\"a\",\"dst\":\"b\",\"amount\":4}]],\"expected\":{\"balances\":{\"a\":6,\"b\":4},\"statuses\":[\"applied\",\"duplicate\"]}}],\"mode\":\"implement\",\"implementation_plan\":\"Algorithm: single pass over events sorted by (seq, id) using a stable sort, so equal keys keep input order and decide which occurrence is first. Output statuses in this replay order, not input order.\\n\\nState: a copied balances dict (never mutate inputs), a seen-id set that reserves an id on its first occurrence even if rejected, and an applied-transfers map id -> (src, dst, amount, reversed flag). Only applied transfers enter the map.\\n\\nPer event:\\n- If id is already reserved, return \\\"duplicate\\\" with no effect.\\n- Otherwise reserve id, then:\\n- Transfer: valid only if src and dst both exist, src != dst, amount > 0, and balances[src] >= amount. If valid, debit src, credit dst, record in the map, and return \\\"applied\\\". Otherwise return \\\"rejected\\\" with no changes. Check everything before mutating.\\n- Reverse: valid only if target is in the applied map, not yet reversed, and balances[dst] >= amount. If valid, move amount from dst back to src, set reversed, and return \\\"applied\\\". Otherwise \\\"rejected\\\", leaving the target eligible for a later reverse.\\n\\nEdge cases: a reverse whose target is a later event, a rejected transfer, a duplicate, an unknown id, or a reverse is rejected because it is not i\"}"
+    }
+  ]
+}

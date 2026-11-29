@@ -1,0 +1,46 @@
+{
+  "protocol_version": "plan-code-v4",
+  "system_prompts": [
+    {
+      "file": "repair-plan.system.txt",
+      "stage": "plan",
+      "mode": "repair",
+      "direct": false,
+      "used_for": "repair tier, planner stage"
+    },
+    {
+      "file": "repair-code.system.txt",
+      "stage": "code",
+      "mode": "repair",
+      "direct": false,
+      "used_for": "repair tier, coder stage (receives the plan)"
+    },
+    {
+      "file": "implement-plan.system.txt",
+      "stage": "plan",
+      "mode": "implement",
+      "direct": false,
+      "used_for": "implementation and mid tiers, planner stage"
+    },
+    {
+      "file": "implement-code.system.txt",
+      "stage": "code",
+      "mode": "implement",
+      "direct": false,
+      "used_for": "implementation and mid tiers, coder stage (receives the plan)"
+    },
+    {
+      "file": "implement-code-direct.system.txt",
+      "stage": "code",
+      "mode": "implement",
+      "direct": true,
+      "used_for": "mid tier direct control: single coding call, no plan"
+    }
+  ],
+  "schemas": {
+    "plan": "schemas/plan.schema.json",
+    "code": "schemas/code.schema.json"
+  },
+  "user_message": "JSON packet {task, contract, module, examples[, mode]} plus implementation_plan for planned coding stages; see examples/<tier>/<family>.<stage>.json",
+  "plan_truncation": "decode() keeps at most the first 1200 characters of a returned plan"
+}

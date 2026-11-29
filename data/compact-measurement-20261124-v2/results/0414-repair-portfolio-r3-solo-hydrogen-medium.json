@@ -1,0 +1,16 @@
+{
+  "job_id": "0414-repair-portfolio-r3-solo-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 61.3440000000046,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 64.403686,
+  "known_tokens": 32382,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-26T08:22:01.163409+00:00"
+}

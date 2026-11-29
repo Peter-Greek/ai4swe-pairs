@@ -1,0 +1,99 @@
+{
+  "job_id": "0260-implement-portfolio-r2-haiku-medium-plans-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 26.250000000003638,
+  "grader_seconds": 3.7190000000009604,
+  "queue_to_finish_seconds": 28.993057,
+  "known_tokens": 14651,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000037835,
+      "fuel_used": 1133657955,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "closure-conflicts-ties": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000037835,
+      "fuel_used": 1134863978,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 7,
+      "passed_cases": 7,
+      "failures": []
+    },
+    "seeded-exact-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1237358278,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 32,
+      "passed_cases": 32,
+      "failures": []
+    },
+    "scale": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0: 0x1ec8c2 - python.wasm!_PyEval_EvalFrameDefault\n    1: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    2: 0x27d189 - python.wasm!run_eval_code_obj\n    3: 0x27d611 - python.wasm!run_mod\n    4: 0x27c551 - python.wasm!_PyRun_SimpleFile\n    5: 0x27bf1e - python.wasm!_PyRun_AnyFile\n    6: 0x2a69b2 - python.wasm!pymain_run_file\n    7: 0x2a6300 - python.wasm!Py_RunMain\n    8: 0x2a74a6 - python.wasm!pymain_main\n    9: 0x2a7549 - python.wasm!Py_BytesMain\n   10:   0x62aa - python.wasm!main\n   11: 0x4562b2 - python.wasm!__main_void\n   12:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 0.8130000000019209,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "holdout-scale": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0: 0x1ec8c2 - python.wasm!_PyEval_EvalFrameDefault\n    1: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    2: 0x27d189 - python.wasm!run_eval_code_obj\n    3: 0x27d611 - python.wasm!run_mod\n    4: 0x27c551 - python.wasm!_PyRun_SimpleFile\n    5: 0x27bf1e - python.wasm!_PyRun_AnyFile\n    6: 0x2a69b2 - python.wasm!pymain_run_file\n    7: 0x2a6300 - python.wasm!Py_RunMain\n    8: 0x2a74a6 - python.wasm!pymain_main\n    9: 0x2a7549 - python.wasm!Py_BytesMain\n   10:   0x62aa - python.wasm!main\n   11: 0x4562b2 - python.wasm!__main_void\n   12:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 0.7809999999990396,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-28T11:37:37.918161+00:00"
+}

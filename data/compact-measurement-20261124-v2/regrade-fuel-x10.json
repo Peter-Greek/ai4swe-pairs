@@ -1,0 +1,242 @@
+{
+  "campaign": "compact-measurement-20261124-v2",
+  "fuel_multiplier": 10,
+  "failed_workflows": 31,
+  "gradable_candidates": 6,
+  "pass_with_more_fuel": 0,
+  "note": "Sensitivity only; frozen campaign grades are unchanged.",
+  "rows": [
+    {
+      "job": "0008-repair-portfolio-r1-haiku-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0051-repair-portfolio-r1-haiku-low-plans-hydrogen-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1136521144,
+        "fresh-seeded": 1153917096,
+        "bounded-scale": 1138002466
+      },
+      "failing_groups": [
+        "fresh-seeded"
+      ]
+    },
+    {
+      "job": "0083-repair-portfolio-r1-luna-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0084-repair-portfolio-r1-hydrogen-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0088-repair-packages-r1-luna-medium-plans-haiku-medium",
+      "original_status": "output_format",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0116-repair-portfolio-r1-hydrogen-medium-plans-haiku-low",
+      "original_status": "output_format",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0130-repair-portfolio-r1-hydrogen-low-plans-haiku-medium",
+      "original_status": "output_format",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0136-repair-packages-r1-haiku-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0138-repair-portfolio-r1-haiku-medium-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0142-repair-portfolio-r1-solo-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0164-repair-packages-r2-luna-medium-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0166-repair-portfolio-r2-haiku-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0198-repair-packages-r2-luna-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0226-repair-portfolio-r2-luna-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0231-repair-packages-r2-haiku-medium-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0233-repair-portfolio-r2-hydrogen-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0246-repair-route-r2-hydrogen-low-plans-luna-medium",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 2366907369,
+        "fresh-seeded": 2368211876,
+        "bounded-scale": 2367406273
+      },
+      "failing_groups": [
+        "bounded-scale",
+        "fresh-seeded",
+        "public"
+      ]
+    },
+    {
+      "job": "0257-repair-packages-r2-haiku-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0267-repair-portfolio-r2-solo-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0271-repair-packages-r2-solo-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1134879056,
+        "fresh-seeded": 1159514100,
+        "bounded-scale": 1135889425
+      },
+      "failing_groups": [
+        "bounded-scale",
+        "fresh-seeded",
+        "public"
+      ]
+    },
+    {
+      "job": "0293-repair-packages-r3-luna-medium-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0298-repair-portfolio-r3-luna-low-plans-haiku-medium",
+      "original_status": "output_format",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0336-repair-portfolio-r3-luna-medium-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0339-repair-packages-r3-solo-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1131841250,
+        "fresh-seeded": 1158349364,
+        "bounded-scale": 1132335433
+      },
+      "failing_groups": [
+        "fresh-seeded"
+      ]
+    },
+    {
+      "job": "0357-repair-packages-r3-luna-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0372-repair-packages-r3-haiku-medium-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1131616431,
+        "fresh-seeded": 1161005525,
+        "bounded-scale": 1132145528
+      },
+      "failing_groups": [
+        "fresh-seeded"
+      ]
+    },
+    {
+      "job": "0382-repair-portfolio-r3-luna-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0395-repair-portfolio-r3-hydrogen-low-plans-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0399-repair-packages-r3-solo-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1134597355,
+        "fresh-seeded": 1165747326,
+        "bounded-scale": 1135429036
+      },
+      "failing_groups": [
+        "fresh-seeded"
+      ]
+    },
+    {
+      "job": "0401-repair-ledger-r3-solo-haiku-medium",
+      "original_status": "unknown",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0414-repair-portfolio-r3-solo-hydrogen-medium",
+      "original_status": "output_limit",
+      "regraded": null,
+      "reason": "no saved candidate"
+    }
+  ]
+}

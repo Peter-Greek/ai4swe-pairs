@@ -1,0 +1,16 @@
+{
+  "job_id": "0084-implement-portfolio-r1-hydrogen-low-plans-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 50.87600000000384,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 94.396947,
+  "known_tokens": 31569,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-11-28T10:44:24.210281+00:00"
+}

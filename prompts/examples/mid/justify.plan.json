@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-mid-measurement-20261128",
+    "job_id": "0000-mid-justify-r1-solo-luna-low-rerun",
+    "attempt_folder": "93fdd804b65341bbb6f248fa02bc7e28",
+    "stage": "plan",
+    "model_id": "luna-low"
+  },
+  "max_output": 8192,
+  "requested_model": "gpt-6-luna",
+  "effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nReturn a concise implementation plan in the plan field (at most 1200 characters). Identify the algorithm, required state, edge cases and tie-breaking decisions. Do not return code.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"mid-justify-r1\",\"contract\":\"Implement justify(words, width) in the supplied module. Return the list of output lines, each exactly\\nwidth characters long. words is a list of strings without spaces; the empty string \\\"\\\" is a paragraph\\nbreak. width is an integer >= 2.\\n\\nFirst, every word longer than width is split into pieces: while the remaining text is longer than\\nwidth, emit its first width-1 characters followed by \\\"-\\\"; the remaining text (1..width characters) is\\nthe final piece. Pieces are then treated as ordinary words.\\n\\nWithin each paragraph, fill lines greedily: put as many words on a line as fit when separated by single\\nspaces. Every line except the last line of a paragraph is fully justified: distribute the extra spaces\\nbetween words as evenly as possible, giving the leftmost gaps one more space when they cannot be equal.\\nA line with a single word, and the last line of each paragraph, is left-justified with single spaces and\\npadded with trailing spaces to width.\\n\\nA paragraph break ends the current paragraph. Empty paragraphs (leading, trailing or consecutive breaks)\\nproduce no lines; words == [] returns []. Do not mutate the inputs. At most 400 words, width at most 80.\\nUse only the Python standard library. Hidden checks cover uneven gaps, single-word lines, hyphen splits,\\nexact-width words, paragraph breaks and seeded random texts.\",\"module\":\"def justify(words, width):\\n    raise NotImplementedError('implement the contract')\\n\",\"examples\":[{\"id\":\"basic\",\"args\":[[\"This\",\"is\",\"an\",\"example\",\"of\",\"text\"],16],\"expected\":[\"This    is    an\",\"example of text \"]},{\"id\":\"hyphen\",\"args\":[[\"a\",\"abcdefghij\",\"b\"],5],\"expected\":[\"a    \",\"abcd-\",\"efgh-\",\"ij b \"]},{\"id\":\"paragraphs\",\"args\":[[\"one\",\"two\",\"\",\"three\"],9],\"expected\":[\"one two  \",\"three    \"]}],\"mode\":\"implement\"}"
+    }
+  ]
+}

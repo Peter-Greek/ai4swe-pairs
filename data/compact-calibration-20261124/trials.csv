@@ -1,0 +1,7 @@
+id,task,condition,repeat,planner,coder,state,success,status,active_seconds,queue_to_finish_seconds,known_tokens,usage_complete,public_passed,private_passed,grader_seconds,failure_kind
+0000-repair-route-cal1-solo-luna-medium,repair-route-cal1,solo-luna-medium,1,luna-medium,luna-medium,done,True,passed,22.25,25.297811,20809,True,True,True,1.9060000000026776,
+0001-repair-route-cal1-solo-haiku-medium,repair-route-cal1,solo-haiku-medium,1,haiku-medium,haiku-medium,done,True,passed,30.014999999999418,32.546751,10993,True,True,True,1.9369999999908032,
+0002-repair-route-cal1-solo-hydrogen-low,repair-route-cal1,solo-hydrogen-low,1,hydrogen-low,hydrogen-low,done,True,passed,24.077999999994063,27.394451,35317,True,True,True,1.8439999999973224,
+0003-repair-route-cal1-solo-hydrogen-medium,repair-route-cal1,solo-hydrogen-medium,1,hydrogen-medium,hydrogen-medium,done,False,output_limit,20.077999999994063,20.762658,13332,True,,False,0,output_limit
+0004-repair-route-cal1-solo-luna-low,repair-route-cal1,solo-luna-low,1,luna-low,luna-low,done,True,passed,20.73399999999674,23.647212,20717,True,True,True,1.875,
+0005-repair-route-cal1-solo-haiku-low,repair-route-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,True,passed,20.421000000002095,22.824581,8922,True,True,True,1.8429999999934807,

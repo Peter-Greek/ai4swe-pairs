@@ -1,0 +1,34 @@
+{
+  "source": {
+    "campaign": "compact-implement-measurement-20261128-v2",
+    "job_id": "0002-implement-portfolio-r1-hydrogen-medium-plans-luna-medium",
+    "attempt_folder": "156d2845eb17484fa4ab108940eb818b",
+    "stage": "plan",
+    "model_id": "hydrogen-medium"
+  },
+  "max_output": 8192,
+  "requested_model": "gemini-4-hydrogen",
+  "effort": "medium",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a stateless text-completion component in a controlled coding study.\nAll information is supplied inline below. There is no repository to explore.\nDo not read files, run commands, browse, invoke execution tools, or request agents.\nOnly the native in-memory JSON formatter, if available, may be used.\nThe controller alone saves the returned module and runs its tests in a sandbox.\nDo not refer to prior tasks, conversations, account memory or other solutions.\nReturn exactly the object required by the supplied JSON schema, without Markdown.\nReturn a concise implementation plan in the plan field (at most 1200 characters). Identify the algorithm, required state, edge cases and tie-breaking decisions. Do not return code.\n",
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "role": "user",
+      "content": "{\"task\":\"implement-portfolio-r1\",\"contract\":\"Implement choose_projects(projects, budget) in the supplied module. Solve the exact dependency-constrained\\nportfolio problem; a greedy approximation is insufficient. Return {\\\"ids\\\": sorted selected IDs,\\n\\\"cost\\\": total cost, \\\"value\\\": total value}. Each project has a unique nonempty ASCII id, nonnegative\\ninteger cost, integer value (possibly negative), requires (IDs that must also be selected), and\\nconflicts (IDs that cannot coexist). All referenced IDs exist. Conflicts are effectively symmetric\\neven when listed on only one project. Prerequisite cycles are allowed: selecting one member may\\nforce the whole cycle. A project that conflicts with a prerequisite cannot be selected.\\n\\nBudget is a nonnegative integer. Choose a feasible subset with maximum total value; break ties by\\nminimum cost, then by the lexicographically smallest tuple of sorted IDs using Python string order.\\nThe empty subset is feasible and participates in ties. Zero-cost and zero/negative-value projects\\nstill obey all rules. Input order must not affect the answer. Do not mutate any input. Inputs have\\nat most 18 projects and otherwise obey this schema. Use only the Python standard library. Public\\ntests are examples, not the full contract. Private tests include independent seeded exact oracles,\\nclosure, cycles, asymmetric conflicts, greedy counterexamples and deterministic tie-breaking.\",\"module\":\"def choose_projects(projects, budget):\\n    raise NotImplementedError('implement the contract')\\n\",\"examples\":[{\"id\":\"basic\",\"args\":[[{\"id\":\"a\",\"cost\":3,\"value\":4,\"requires\":[],\"conflicts\":[]},{\"id\":\"b\",\"cost\":2,\"value\":3,\"requires\":[],\"conflicts\":[]}],5],\"expected\":{\"ids\":[\"a\",\"b\"],\"cost\":5,\"value\":7}},{\"id\":\"prerequisite\",\"args\":[[{\"id\":\"base\",\"cost\":2,\"value\":-1,\"requires\":[],\"conflicts\":[]},{\"id\":\"feature\",\"cost\":2,\"value\":9,\"requires\":[\"base\"],\"conflicts\":[]}],4],\"expected\":{\"ids\":[\"base\",\"feature\"],\"cost\":4,\"value\":8}},{\"id\":\"tie\",\"args\":[[{\"id\":\"b\",\"cost\":1,\"value\":3,\"requires\":[],\"conflicts\":[]},{\"id\":\"a\",\"cost\":1,\"value\":3,\"requires\":[],\"conflicts\":[]}],1],\"expected\":{\"ids\":[\"a\"],\"cost\":1,\"value\":3}}],\"mode\":\"implement\"}"
+    }
+  ]
+}

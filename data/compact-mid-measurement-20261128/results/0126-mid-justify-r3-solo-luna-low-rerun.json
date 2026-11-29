@@ -1,0 +1,118 @@
+{
+  "job_id": "0126-mid-justify-r3-solo-luna-low-rerun",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 23.10899999999674,
+  "grader_seconds": 1.7030000000086147,
+  "queue_to_finish_seconds": 43.615004,
+  "known_tokens": 20337,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1131428294,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "layout-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1133580693,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 13,
+      "passed_cases": 11,
+      "failures": [
+        {
+          "id": "edge-7"
+        },
+        {
+          "id": "edge-10"
+        }
+      ]
+    },
+    "seeded-texts": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1160737148,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 30,
+      "passed_cases": 15,
+      "failures": [
+        {
+          "id": "seeded-2"
+        },
+        {
+          "id": "seeded-4"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-6"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-13"
+        },
+        {
+          "id": "seeded-17"
+        },
+        {
+          "id": "seeded-18"
+        },
+        {
+          "id": "seeded-22"
+        },
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-24"
+        },
+        {
+          "id": "seeded-27"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-11-29T02:55:12.898015+00:00"
+}

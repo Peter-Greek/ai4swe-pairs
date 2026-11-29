@@ -1,0 +1,16 @@
+{
+  "job_id": "0003-repair-route-cal1-solo-hydrogen-medium",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 20.077999999994063,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 20.762658,
+  "known_tokens": 13332,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 1,
+  "finished_at": "2026-11-24T20:54:11.370361+00:00"
+}
