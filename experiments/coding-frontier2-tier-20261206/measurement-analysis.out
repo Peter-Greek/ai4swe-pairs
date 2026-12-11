@@ -1,0 +1,47 @@
+{
+  "medium": {
+    "primary": {
+      "n_instances": 4,
+      "n_pairs": 12,
+      "estimate": 0.25,
+      "ci95": [
+        0.0833,
+        0.3333
+      ],
+      "upper95_one_sided": 0.3333,
+      "decision": "benefit",
+      "per_coder": {
+        "luna-low": {
+          "n_instances": 4,
+          "n_pairs": 4,
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "upper95_one_sided": 0.0
+        },
+        "hydrogen-low": {
+          "n_instances": 4,
+          "n_pairs": 4,
+          "estimate": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "upper95_one_sided": 1.0
+        },
+        "haiku-low": {
+          "n_instances": 4,
+          "n_pairs": 4,
+          "estimate": 0.25,
+          "ci95": [
+            0.0,
+            0.75
+          ],
+          "upper95_one_sided": 0.5
+        }
+      }
+    }
+  }
+}

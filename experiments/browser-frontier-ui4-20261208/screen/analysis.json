@@ -1,0 +1,475 @@
+{
+  "stage": "screen",
+  "valid_workflows": 36,
+  "registered": 45,
+  "pending": [
+    "0026-b4-allocation-cal2-solo-hydrogen-low-r1",
+    "0018-b4-access-cal2-solo-hydrogen-low-r1",
+    "0036-b4-rota-cal2-solo-hydrogen-low-r1",
+    "0022-b4-claims-cal2-solo-hydrogen-low-r1",
+    "0024-b4-expenses-cal3-solo-hydrogen-low-r1",
+    "0035-b4-allocation-cal3-solo-hydrogen-low-r1",
+    "0031-b4-access-cal3-solo-hydrogen-low-r1",
+    "0044-b4-rota-cal3-solo-hydrogen-low-r1",
+    "0023-b4-claims-cal3-solo-hydrogen-low-r1"
+  ],
+  "exhausted": [],
+  "by_condition": {
+    "solo-hydrogen-low": {
+      "n": 6,
+      "passes": 4,
+      "success": 0.6666666666666666,
+      "partial": 0.876984126984127,
+      "median_calls": 29.5,
+      "median_tokens": 593569.5,
+      "mean_tokens": 569842.3333333334,
+      "median_agent_seconds": 357.35,
+      "leader_token_share": 0.0,
+      "successes_per_1m_tokens": 1.1699142511349632,
+      "protocol_errors": 0,
+      "failures": {
+        "transport error": 1,
+        "wrong answer or not saved": 1
+      }
+    },
+    "solo-haiku-low": {
+      "n": 15,
+      "passes": 15,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_calls": 37,
+      "median_tokens": 774788,
+      "mean_tokens": 868721.0666666667,
+      "median_agent_seconds": 609.9,
+      "leader_token_share": 0.0,
+      "successes_per_1m_tokens": 1.1511174741474364,
+      "protocol_errors": 7,
+      "failures": {}
+    },
+    "solo-opus-low": {
+      "n": 15,
+      "passes": 15,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_calls": 32,
+      "median_tokens": 511779,
+      "mean_tokens": 602157.2666666667,
+      "median_agent_seconds": 337.8,
+      "leader_token_share": 0.0,
+      "successes_per_1m_tokens": 1.6606957274395315,
+      "protocol_errors": 5,
+      "failures": {}
+    }
+  },
+  "by_family_condition": {
+    "expenses": {
+      "solo-hydrogen-low": {
+        "n": 2,
+        "passes": 2,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 29.5,
+        "median_tokens": 593569.5,
+        "mean_tokens": 593569.5,
+        "median_agent_seconds": 357.35,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.684722682011121,
+        "protocol_errors": 0,
+        "failures": {}
+      },
+      "solo-haiku-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 39,
+        "median_tokens": 915425,
+        "mean_tokens": 942920.3333333334,
+        "median_agent_seconds": 642.8,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.060534983337228,
+        "protocol_errors": 1,
+        "failures": {}
+      },
+      "solo-opus-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 30,
+        "median_tokens": 474822,
+        "mean_tokens": 480063.3333333333,
+        "median_agent_seconds": 299.1,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 2.08305848533874,
+        "protocol_errors": 1,
+        "failures": {}
+      }
+    },
+    "allocation": {
+      "solo-hydrogen-low": {
+        "n": 1,
+        "passes": 1,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 36,
+        "median_tokens": 685124,
+        "mean_tokens": 685124.0,
+        "median_agent_seconds": 472.5,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.459589796883484,
+        "protocol_errors": 0,
+        "failures": {}
+      },
+      "solo-haiku-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 37,
+        "median_tokens": 646957,
+        "mean_tokens": 672160.6666666666,
+        "median_agent_seconds": 423.2,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.4877395384635221,
+        "protocol_errors": 3,
+        "failures": {}
+      },
+      "solo-opus-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 37,
+        "median_tokens": 609872,
+        "mean_tokens": 609654.3333333334,
+        "median_agent_seconds": 338.1,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.6402737507538425,
+        "protocol_errors": 2,
+        "failures": {}
+      }
+    },
+    "access": {
+      "solo-hydrogen-low": {
+        "n": 1,
+        "passes": 0,
+        "success": 0.0,
+        "partial": 0.3333333333333333,
+        "median_calls": 8,
+        "median_tokens": 97649,
+        "mean_tokens": 97649.0,
+        "median_agent_seconds": 190.1,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 0.0,
+        "protocol_errors": 0,
+        "failures": {
+          "transport error": 1
+        }
+      },
+      "solo-haiku-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 36,
+        "median_tokens": 628054,
+        "mean_tokens": 626820.3333333334,
+        "median_agent_seconds": 581.1,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.5953534798115994,
+        "protocol_errors": 2,
+        "failures": {}
+      },
+      "solo-opus-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 32,
+        "median_tokens": 463053,
+        "mean_tokens": 509118.3333333333,
+        "median_agent_seconds": 302.5,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.9641799057848373,
+        "protocol_errors": 0,
+        "failures": {}
+      }
+    },
+    "rota": {
+      "solo-hydrogen-low": {
+        "n": 1,
+        "passes": 0,
+        "success": 0.0,
+        "partial": 0.9285714285714286,
+        "median_calls": 21,
+        "median_tokens": 384121,
+        "mean_tokens": 384121.0,
+        "median_agent_seconds": 323.5,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 0.0,
+        "protocol_errors": 0,
+        "failures": {
+          "wrong answer or not saved": 1
+        }
+      },
+      "solo-haiku-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 25,
+        "median_tokens": 674507,
+        "mean_tokens": 694532.0,
+        "median_agent_seconds": 789.7,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 1.439818467687594,
+        "protocol_errors": 0,
+        "failures": {}
+      },
+      "solo-opus-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 21,
+        "median_tokens": 359230,
+        "mean_tokens": 384038.6666666667,
+        "median_agent_seconds": 338.2,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 2.6039044679528796,
+        "protocol_errors": 0,
+        "failures": {}
+      }
+    },
+    "claims": {
+      "solo-hydrogen-low": {
+        "n": 1,
+        "passes": 1,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 44,
+        "median_tokens": 1065021,
+        "mean_tokens": 1065021.0,
+        "median_agent_seconds": 580.3,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 0.9389486216703709,
+        "protocol_errors": 0,
+        "failures": {}
+      },
+      "solo-haiku-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 52,
+        "median_tokens": 1430197,
+        "mean_tokens": 1407172.0,
+        "median_agent_seconds": 659.6,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 0.7106451805465146,
+        "protocol_errors": 1,
+        "failures": {}
+      },
+      "solo-opus-low": {
+        "n": 3,
+        "passes": 3,
+        "success": 1.0,
+        "partial": 1.0,
+        "median_calls": 45,
+        "median_tokens": 1030704,
+        "mean_tokens": 1027911.6666666666,
+        "median_agent_seconds": 413.3,
+        "leader_token_share": 0.0,
+        "successes_per_1m_tokens": 0.9728462400303528,
+        "protocol_errors": 2,
+        "failures": {}
+      }
+    }
+  },
+  "budget": {
+    "claude": {
+      "requests": 1079,
+      "known_tokens": 22073096,
+      "conservative_charge": 22073096,
+      "unknown_calls": 0,
+      "usage_limit_calls": 0,
+      "remaining_requests": 1321,
+      "remaining_tokens": 13926904,
+      "at_cap": false
+    },
+    "google": {
+      "requests": 178,
+      "known_tokens": 3488111,
+      "conservative_charge": 4471151,
+      "unknown_calls": 1,
+      "usage_limit_calls": 0,
+      "remaining_requests": 1322,
+      "remaining_tokens": 25528849,
+      "at_cap": false
+    }
+  },
+  "unknown_usage_runs": [],
+  "attempts": {
+    "0003-b4-expenses-cal1-solo-hydrogen-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0000-b4-expenses-cal2-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0001-b4-rota-cal1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0002-b4-allocation-cal1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0005-b4-allocation-cal1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0006-b4-rota-cal1-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0007-b4-access-cal1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0008-b4-allocation-cal1-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0009-b4-claims-cal1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0010-b4-allocation-cal2-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0011-b4-expenses-cal2-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0012-b4-expenses-cal1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0013-b4-claims-cal1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0014-b4-expenses-cal1-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0015-b4-access-cal2-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0019-b4-rota-cal1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0020-b4-access-cal1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0025-b4-expenses-cal2-solo-haiku-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0026-b4-allocation-cal2-solo-hydrogen-low-r1": [
+      "infrastructure",
+      "infrastructure"
+    ],
+    "0027-b4-rota-cal2-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0028-b4-rota-cal2-solo-haiku-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0029-b4-claims-cal1-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0033-b4-claims-cal2-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0034-b4-allocation-cal2-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0038-b4-access-cal2-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0041-b4-access-cal1-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0004-b4-claims-cal3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0016-b4-claims-cal2-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0017-b4-allocation-cal3-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0021-b4-rota-cal3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0030-b4-claims-cal3-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0032-b4-rota-cal3-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0037-b4-access-cal3-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0039-b4-allocation-cal3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0040-b4-expenses-cal3-solo-opus-low-r1": [
+      "valid"
+    ],
+    "0042-b4-access-cal3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0043-b4-expenses-cal3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0018-b4-access-cal2-solo-hydrogen-low-r1": [
+      "infrastructure"
+    ]
+  },
+  "operator_review": {
+    "infrastructure_attempts": {
+      "w04/0003-b4-expenses-cal1-solo-hydrogen-low-r1": "Operator error, not a model outcome: at 13:31:04 UTC the operator ran a sandbox rehearsal of collect.py measurement --dry-run whose exit path stopped the shared account VM (STOP file 'Explicit owned VM stop' in VM run 773869e2). The live workflow then ended with 'TimeoutError: VM manager did not answer' after one model call. Excluded and re-run as infrastructure.",
+      "w05/0026-b4-allocation-cal2-solo-hydrogen-low-r1": "Usage-limit refusal with zero usage (registered rule: such refusals pause the provider and the workflow is excluded and re-run). The first native call returned RESOURCE_EXHAUSTED (code 429) \"Individual quota reached ... Resets in 104h12m57s\" at 15:48:34 UTC with 0 tokens (w05 cli hydrogen-low-6b04110d, native.json stderr). The harness recognizes only Claude usage-limit messages, so it ended the workflow as a generic ProviderError; the operator applied the pause to w05 at 15:51:31 UTC.",
+      "w07/0026-b4-allocation-cal2-solo-hydrogen-low-r1": "Usage-limit refusal (registered rule: excluded and re-run). After the w07 Hydrogen canary (2 calls) and the first workflow call (10,228 tokens) succeeded, the second call was refused with zero usage at 18:28:57 UTC: RESOURCE_EXHAUSTED (code 429) \"Individual quota reached ... Resets in 101h32m32s\" (w07 cli hydrogen-low-0230b6d7, native.json stderr). The harness ended the workflow as a generic ProviderError (\"VM client exited 3\"); the operator paused Google in w07 at 18:29:30 UTC."
+    },
+    "acknowledged_unknown_usage": {
+      "w04": "The one unknown-usage call (hydrogen-low) is the call cut off by the operator's VM stop above; its conservative charge (1,002,631 tokens of the Google screen budget) stays in the totals."
+    }
+  },
+  "band_inputs": {
+    "expenses": {
+      "s": 5,
+      "fast_valid": 5,
+      "o": 3,
+      "opus_valid": 3
+    },
+    "allocation": {
+      "s": 4,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3
+    },
+    "access": {
+      "s": 3,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3
+    },
+    "rota": {
+      "s": 3,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3
+    },
+    "claims": {
+      "s": 4,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3
+    }
+  }
+}

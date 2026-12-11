@@ -1,0 +1,29 @@
+{
+  "values": {
+    "title": "Q4 vendor plan",
+    "owner": "Dana Kim",
+    "due": "2026-12-12",
+    "reviewer": "Jonas Berg",
+    "classification": "Public",
+    "distribution": [
+      "Sales"
+    ]
+  },
+  "events": [
+    {
+      "action": "save",
+      "values": {
+        "title": "Q4 vendor plan",
+        "owner": "Dana Kim",
+        "due": "2026-12-12",
+        "reviewer": "Jonas Berg",
+        "classification": "Public",
+        "distribution": [
+          "Sales"
+        ]
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "160dba5103ee754ae3bfc9aaf3fcebdcc6224da7dfb62265e1b9b0e098def766"
+}

@@ -1,0 +1,47 @@
+{
+  "values": {
+    "region": "North",
+    "columns": [
+      "Product",
+      "Unit price",
+      "Revenue"
+    ],
+    "total": [
+      "Include total row"
+    ],
+    "formats": [
+      "CSV",
+      "Text"
+    ],
+    "filename": "north-dec-77",
+    "checked": "612"
+  },
+  "events": [
+    {
+      "action": "export",
+      "values": {
+        "region": "North",
+        "columns": [
+          "Product",
+          "Unit price",
+          "Revenue"
+        ],
+        "total": [
+          "Include total row"
+        ],
+        "formats": [
+          "CSV",
+          "Text"
+        ],
+        "filename": "north-dec-77",
+        "checked": "612"
+      },
+      "number": 1,
+      "artifacts": {
+        "north-dec-77.csv": "Product,Unit price,Revenue\nTape,51,102\nCable,32,384\nTape,7,126\nTotal,,612\n",
+        "north-dec-77.txt": "Product | Unit price | Revenue\nTape | 51 | 102\nCable | 32 | 384\nTape | 7 | 126\nTotal |  | 612\n"
+      }
+    }
+  ],
+  "data_sha256": "167fff66813aaaad974f8995182ce284bef053cb43275953e6246bb9dc0acb62"
+}

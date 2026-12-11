@@ -1,0 +1,2427 @@
+{
+  "version": "unified-vm-suite-v1",
+  "created_at": "2026-12-04T10:52:06.439472+00:00",
+  "config": {
+    "name": "unified-vm-suite",
+    "models": [
+      {
+        "id": "luna-low",
+        "provider": "codex-subscription",
+        "model": "gpt-6-luna",
+        "family": "openai-gpt-6",
+        "base_url": "https://subscription.invalid",
+        "key_env": "",
+        "context": 65536,
+        "temperature": 0.2,
+        "revision": "mutable-subscription-alias",
+        "think": false,
+        "effort": "low",
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      },
+      {
+        "id": "haiku-low",
+        "provider": "claude-subscription",
+        "model": "claude-haiku-5-5",
+        "family": "anthropic-claude-5.5",
+        "base_url": "https://subscription.invalid",
+        "key_env": "",
+        "context": 65536,
+        "temperature": 0.2,
+        "revision": "mutable-subscription-alias",
+        "think": false,
+        "effort": "low",
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      },
+      {
+        "id": "hydrogen-low",
+        "provider": "google-subscription",
+        "model": "gemini-4-hydrogen",
+        "family": "google-gemini-4",
+        "base_url": "https://subscription.invalid",
+        "key_env": "",
+        "context": 65536,
+        "temperature": 0.2,
+        "revision": "mutable-subscription-alias",
+        "think": false,
+        "effort": "low",
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      },
+      {
+        "id": "opus-low",
+        "provider": "claude-subscription",
+        "model": "claude-opus-5-5",
+        "family": "anthropic-claude-5.5",
+        "base_url": "https://subscription.invalid",
+        "key_env": "",
+        "context": 65536,
+        "temperature": 0.2,
+        "revision": "mutable-subscription-alias",
+        "think": false,
+        "effort": "low",
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      }
+    ],
+    "task_ids": [
+      "b2-invoices-1",
+      "b2-invoices-2",
+      "b2-invoices-3",
+      "b2-invoices-4",
+      "b2-shop-1",
+      "b2-shop-2",
+      "b2-shop-3",
+      "b2-shop-4",
+      "b2-calendar-1",
+      "b2-calendar-2",
+      "b2-calendar-3",
+      "b2-calendar-4",
+      "b2-tickets-1",
+      "b2-tickets-2",
+      "b2-tickets-3",
+      "b2-tickets-4"
+    ],
+    "repeats": 1,
+    "seed": 680,
+    "mode": "pilot",
+    "backend": "vm",
+    "limits": {
+      "seconds": 900,
+      "tokens": 600000,
+      "turns": 44,
+      "tool_calls": 36,
+      "output_tokens": 8192,
+      "verification_seconds": 40
+    },
+    "sampling": "full",
+    "pairing": "cross-model",
+    "protocol": "json-actions-v1"
+  },
+  "rows": [
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 0,
+      "run_id": "0000-b2-tickets-2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 1,
+      "run_id": "0001-b2-tickets-4-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 2,
+      "run_id": "0002-b2-calendar-3-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 3,
+      "run_id": "0003-b2-calendar-4-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 4,
+      "run_id": "0004-b2-calendar-1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 5,
+      "run_id": "0005-b2-shop-4-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 6,
+      "run_id": "0006-b2-invoices-4-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 7,
+      "run_id": "0007-b2-calendar-4-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 8,
+      "run_id": "0008-b2-shop-4-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 9,
+      "run_id": "0009-b2-shop-2-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 10,
+      "run_id": "0010-b2-invoices-2-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 11,
+      "run_id": "0011-b2-shop-2-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 12,
+      "run_id": "0012-b2-invoices-3-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 13,
+      "run_id": "0013-b2-calendar-3-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 14,
+      "run_id": "0014-b2-shop-2-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 15,
+      "run_id": "0015-b2-invoices-1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 16,
+      "run_id": "0016-b2-calendar-2-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 17,
+      "run_id": "0017-b2-tickets-1-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 18,
+      "run_id": "0018-b2-tickets-3-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 19,
+      "run_id": "0019-b2-calendar-1-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 20,
+      "run_id": "0020-b2-invoices-1-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 21,
+      "run_id": "0021-b2-shop-1-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 22,
+      "run_id": "0022-b2-invoices-1-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 23,
+      "run_id": "0023-b2-shop-4-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 24,
+      "run_id": "0024-b2-shop-2-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 25,
+      "run_id": "0025-b2-calendar-3-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 26,
+      "run_id": "0026-b2-tickets-2-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 27,
+      "run_id": "0027-b2-calendar-3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 28,
+      "run_id": "0028-b2-tickets-4-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 29,
+      "run_id": "0029-b2-invoices-1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 30,
+      "run_id": "0030-b2-calendar-4-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 31,
+      "run_id": "0031-b2-calendar-1-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 32,
+      "run_id": "0032-b2-calendar-4-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 33,
+      "run_id": "0033-b2-shop-4-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 34,
+      "run_id": "0034-b2-invoices-1-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 35,
+      "run_id": "0035-b2-shop-2-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 36,
+      "run_id": "0036-b2-calendar-2-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 37,
+      "run_id": "0037-b2-calendar-2-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 38,
+      "run_id": "0038-b2-calendar-2-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 39,
+      "run_id": "0039-b2-shop-3-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 40,
+      "run_id": "0040-b2-calendar-1-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 41,
+      "run_id": "0041-b2-invoices-4-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 42,
+      "run_id": "0042-b2-shop-1-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 43,
+      "run_id": "0043-b2-invoices-3-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 44,
+      "run_id": "0044-b2-tickets-2-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 45,
+      "run_id": "0045-b2-invoices-2-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 46,
+      "run_id": "0046-b2-calendar-1-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 47,
+      "run_id": "0047-b2-tickets-1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 48,
+      "run_id": "0048-b2-calendar-4-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 49,
+      "run_id": "0049-b2-calendar-4-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 50,
+      "run_id": "0050-b2-invoices-3-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 51,
+      "run_id": "0051-b2-invoices-1-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 52,
+      "run_id": "0052-b2-shop-3-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 53,
+      "run_id": "0053-b2-shop-1-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 54,
+      "run_id": "0054-b2-tickets-4-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 55,
+      "run_id": "0055-b2-calendar-1-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 56,
+      "run_id": "0056-b2-shop-2-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 57,
+      "run_id": "0057-b2-tickets-2-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 58,
+      "run_id": "0058-b2-invoices-3-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 59,
+      "run_id": "0059-b2-invoices-4-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 60,
+      "run_id": "0060-b2-invoices-3-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 61,
+      "run_id": "0061-b2-shop-1-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 62,
+      "run_id": "0062-b2-invoices-3-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 63,
+      "run_id": "0063-b2-tickets-3-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 64,
+      "run_id": "0064-b2-invoices-4-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 65,
+      "run_id": "0065-b2-invoices-4-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 66,
+      "run_id": "0066-b2-invoices-4-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 67,
+      "run_id": "0067-b2-tickets-2-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 68,
+      "run_id": "0068-b2-calendar-1-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 69,
+      "run_id": "0069-b2-invoices-3-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 70,
+      "run_id": "0070-b2-invoices-2-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 71,
+      "run_id": "0071-b2-tickets-3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 72,
+      "run_id": "0072-b2-calendar-2-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 73,
+      "run_id": "0073-b2-calendar-1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 74,
+      "run_id": "0074-b2-tickets-3-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 75,
+      "run_id": "0075-b2-shop-4-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 76,
+      "run_id": "0076-b2-calendar-4-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 77,
+      "run_id": "0077-b2-shop-4-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 78,
+      "run_id": "0078-b2-invoices-1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 79,
+      "run_id": "0079-b2-tickets-3-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 80,
+      "run_id": "0080-b2-invoices-2-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 81,
+      "run_id": "0081-b2-shop-2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 82,
+      "run_id": "0082-b2-invoices-3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 83,
+      "run_id": "0083-b2-shop-1-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 84,
+      "run_id": "0084-b2-invoices-4-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 85,
+      "run_id": "0085-b2-calendar-3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 86,
+      "run_id": "0086-b2-calendar-2-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 87,
+      "run_id": "0087-b2-invoices-3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 88,
+      "run_id": "0088-b2-tickets-4-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 89,
+      "run_id": "0089-b2-invoices-1-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 90,
+      "run_id": "0090-b2-shop-1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 91,
+      "run_id": "0091-b2-calendar-2-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 92,
+      "run_id": "0092-b2-shop-3-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 93,
+      "run_id": "0093-b2-invoices-4-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 94,
+      "run_id": "0094-b2-calendar-3-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 95,
+      "run_id": "0095-b2-tickets-3-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 96,
+      "run_id": "0096-b2-invoices-2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 97,
+      "run_id": "0097-b2-invoices-4-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 98,
+      "run_id": "0098-b2-tickets-1-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 99,
+      "run_id": "0099-b2-calendar-3-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 100,
+      "run_id": "0100-b2-tickets-3-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 101,
+      "run_id": "0101-b2-calendar-2-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 102,
+      "run_id": "0102-b2-shop-3-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 103,
+      "run_id": "0103-b2-tickets-1-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 104,
+      "run_id": "0104-b2-invoices-4-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 105,
+      "run_id": "0105-b2-invoices-2-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 106,
+      "run_id": "0106-b2-tickets-1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 107,
+      "run_id": "0107-b2-calendar-1-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 108,
+      "run_id": "0108-b2-calendar-4-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 109,
+      "run_id": "0109-b2-calendar-2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 110,
+      "run_id": "0110-b2-invoices-4-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 111,
+      "run_id": "0111-b2-calendar-4-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 112,
+      "run_id": "0112-b2-calendar-3-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 113,
+      "run_id": "0113-b2-invoices-3-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 114,
+      "run_id": "0114-b2-calendar-4-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 115,
+      "run_id": "0115-b2-invoices-4-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 116,
+      "run_id": "0116-b2-shop-1-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 117,
+      "run_id": "0117-b2-shop-1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 118,
+      "run_id": "0118-b2-shop-1-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 119,
+      "run_id": "0119-b2-shop-1-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 120,
+      "run_id": "0120-b2-tickets-3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 121,
+      "run_id": "0121-b2-calendar-4-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 122,
+      "run_id": "0122-b2-tickets-4-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 123,
+      "run_id": "0123-b2-invoices-3-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 124,
+      "run_id": "0124-b2-tickets-2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 125,
+      "run_id": "0125-b2-tickets-3-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 126,
+      "run_id": "0126-b2-shop-2-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 127,
+      "run_id": "0127-b2-shop-1-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 128,
+      "run_id": "0128-b2-tickets-4-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 129,
+      "run_id": "0129-b2-shop-2-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 130,
+      "run_id": "0130-b2-tickets-1-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 131,
+      "run_id": "0131-b2-calendar-1-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 132,
+      "run_id": "0132-b2-tickets-1-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 133,
+      "run_id": "0133-b2-tickets-1-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 134,
+      "run_id": "0134-b2-invoices-2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 135,
+      "run_id": "0135-b2-shop-2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 136,
+      "run_id": "0136-b2-shop-1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 137,
+      "run_id": "0137-b2-invoices-2-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 138,
+      "run_id": "0138-b2-invoices-2-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 139,
+      "run_id": "0139-b2-shop-4-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 140,
+      "run_id": "0140-b2-tickets-2-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 141,
+      "run_id": "0141-b2-invoices-3-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 142,
+      "run_id": "0142-b2-shop-3-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 143,
+      "run_id": "0143-b2-invoices-1-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 144,
+      "run_id": "0144-b2-invoices-1-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 145,
+      "run_id": "0145-b2-calendar-2-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 146,
+      "run_id": "0146-b2-shop-3-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 147,
+      "run_id": "0147-b2-invoices-1-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 148,
+      "run_id": "0148-b2-shop-2-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 149,
+      "run_id": "0149-b2-shop-1-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 150,
+      "run_id": "0150-b2-tickets-4-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 151,
+      "run_id": "0151-b2-shop-4-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 152,
+      "run_id": "0152-b2-shop-4-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 153,
+      "run_id": "0153-b2-tickets-1-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 154,
+      "run_id": "0154-b2-shop-3-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 155,
+      "run_id": "0155-b2-invoices-4-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 156,
+      "run_id": "0156-b2-invoices-1-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 157,
+      "run_id": "0157-b2-invoices-2-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 158,
+      "run_id": "0158-b2-shop-3-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 159,
+      "run_id": "0159-b2-shop-3-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 160,
+      "run_id": "0160-b2-calendar-3-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 161,
+      "run_id": "0161-b2-invoices-2-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 162,
+      "run_id": "0162-b2-tickets-3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 163,
+      "run_id": "0163-b2-invoices-2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 164,
+      "run_id": "0164-b2-shop-4-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 165,
+      "run_id": "0165-b2-calendar-4-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 166,
+      "run_id": "0166-b2-tickets-1-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 167,
+      "run_id": "0167-b2-shop-4-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 168,
+      "run_id": "0168-b2-invoices-3-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 169,
+      "run_id": "0169-b2-invoices-1-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 170,
+      "run_id": "0170-b2-shop-4-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 171,
+      "run_id": "0171-b2-shop-3-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 172,
+      "run_id": "0172-b2-tickets-4-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 173,
+      "run_id": "0173-b2-shop-3-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 174,
+      "run_id": "0174-b2-calendar-3-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 175,
+      "run_id": "0175-b2-shop-3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 176,
+      "run_id": "0176-b2-shop-3-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 177,
+      "run_id": "0177-b2-calendar-1-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 178,
+      "run_id": "0178-b2-invoices-3-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 179,
+      "run_id": "0179-b2-invoices-1-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 180,
+      "run_id": "0180-b2-tickets-1-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 181,
+      "run_id": "0181-b2-tickets-4-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 182,
+      "run_id": "0182-b2-calendar-3-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 183,
+      "run_id": "0183-b2-calendar-3-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 184,
+      "run_id": "0184-b2-tickets-4-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 185,
+      "run_id": "0185-b2-invoices-1-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 186,
+      "run_id": "0186-b2-shop-2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 187,
+      "run_id": "0187-b2-tickets-3-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 188,
+      "run_id": "0188-b2-invoices-1-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 189,
+      "run_id": "0189-b2-calendar-1-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 190,
+      "run_id": "0190-b2-invoices-2-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 191,
+      "run_id": "0191-b2-calendar-4-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 192,
+      "run_id": "0192-b2-tickets-2-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 193,
+      "run_id": "0193-b2-tickets-2-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 194,
+      "run_id": "0194-b2-shop-4-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 195,
+      "run_id": "0195-b2-invoices-4-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-hydrogen-low",
+      "leader": "luna-low",
+      "worker": "hydrogen-low",
+      "index": 196,
+      "run_id": "0196-b2-invoices-3-luna-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 197,
+      "run_id": "0197-b2-tickets-3-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 198,
+      "run_id": "0198-b2-tickets-3-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 199,
+      "run_id": "0199-b2-invoices-4-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 200,
+      "run_id": "0200-b2-invoices-2-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 201,
+      "run_id": "0201-b2-calendar-2-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 202,
+      "run_id": "0202-b2-tickets-3-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 203,
+      "run_id": "0203-b2-tickets-4-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 204,
+      "run_id": "0204-b2-tickets-2-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 205,
+      "run_id": "0205-b2-shop-3-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 206,
+      "run_id": "0206-b2-tickets-2-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 207,
+      "run_id": "0207-b2-invoices-2-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 208,
+      "run_id": "0208-b2-tickets-3-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 209,
+      "run_id": "0209-b2-calendar-1-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 210,
+      "run_id": "0210-b2-invoices-2-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 211,
+      "run_id": "0211-b2-tickets-3-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 212,
+      "run_id": "0212-b2-shop-1-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 213,
+      "run_id": "0213-b2-calendar-2-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 214,
+      "run_id": "0214-b2-shop-4-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 215,
+      "run_id": "0215-b2-tickets-4-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-luna-low",
+      "leader": "opus-low",
+      "worker": "luna-low",
+      "index": 216,
+      "run_id": "0216-b2-calendar-2-opus-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 217,
+      "run_id": "0217-b2-calendar-3-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 218,
+      "run_id": "0218-b2-shop-1-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 219,
+      "run_id": "0219-b2-calendar-4-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 220,
+      "run_id": "0220-b2-shop-2-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 221,
+      "run_id": "0221-b2-calendar-3-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 222,
+      "run_id": "0222-b2-invoices-4-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-shop-1",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 223,
+      "run_id": "0223-b2-shop-1-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 224,
+      "run_id": "0224-b2-calendar-2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 225,
+      "run_id": "0225-b2-calendar-4-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 226,
+      "run_id": "0226-b2-calendar-3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-hydrogen-low",
+      "leader": "haiku-low",
+      "worker": "hydrogen-low",
+      "index": 227,
+      "run_id": "0227-b2-tickets-4-haiku-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 228,
+      "run_id": "0228-b2-calendar-2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 229,
+      "run_id": "0229-b2-tickets-2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 230,
+      "run_id": "0230-b2-tickets-1-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 231,
+      "run_id": "0231-b2-shop-4-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 232,
+      "run_id": "0232-b2-calendar-3-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 233,
+      "run_id": "0233-b2-shop-3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "opus-low-leads-haiku-low",
+      "leader": "opus-low",
+      "worker": "haiku-low",
+      "index": 234,
+      "run_id": "0234-b2-tickets-2-opus-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 235,
+      "run_id": "0235-b2-tickets-4-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-4",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 236,
+      "run_id": "0236-b2-shop-4-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 237,
+      "run_id": "0237-b2-tickets-1-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 238,
+      "run_id": "0238-b2-tickets-4-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "leader": null,
+      "worker": "luna-low",
+      "index": 239,
+      "run_id": "0239-b2-shop-2-solo-luna-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 240,
+      "run_id": "0240-b2-tickets-1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 241,
+      "run_id": "0241-b2-calendar-1-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 242,
+      "run_id": "0242-b2-shop-3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 243,
+      "run_id": "0243-b2-calendar-4-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 244,
+      "run_id": "0244-b2-shop-2-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-shop-2",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 245,
+      "run_id": "0245-b2-shop-2-hydrogen-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-haiku-low",
+      "leader": "hydrogen-low",
+      "worker": "haiku-low",
+      "index": 246,
+      "run_id": "0246-b2-calendar-1-hydrogen-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-luna-low",
+      "leader": "haiku-low",
+      "worker": "luna-low",
+      "index": 247,
+      "run_id": "0247-b2-tickets-2-haiku-low-leads-luna-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 248,
+      "run_id": "0248-b2-calendar-1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-haiku-low",
+      "leader": "luna-low",
+      "worker": "haiku-low",
+      "index": 249,
+      "run_id": "0249-b2-tickets-2-luna-low-leads-haiku-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-opus-low",
+      "leader": "hydrogen-low",
+      "worker": "opus-low",
+      "index": 250,
+      "run_id": "0250-b2-tickets-1-hydrogen-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "repeat": 1,
+      "condition": "opus-low-leads-hydrogen-low",
+      "leader": "opus-low",
+      "worker": "hydrogen-low",
+      "index": 251,
+      "run_id": "0251-b2-tickets-1-opus-low-leads-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 252,
+      "run_id": "0252-b2-invoices-3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "repeat": 1,
+      "condition": "luna-low-leads-opus-low",
+      "leader": "luna-low",
+      "worker": "opus-low",
+      "index": 253,
+      "run_id": "0253-b2-calendar-2-luna-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "repeat": 1,
+      "condition": "haiku-low-leads-opus-low",
+      "leader": "haiku-low",
+      "worker": "opus-low",
+      "index": 254,
+      "run_id": "0254-b2-tickets-2-haiku-low-leads-opus-low-r1"
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "repeat": 1,
+      "condition": "hydrogen-low-leads-luna-low",
+      "leader": "hydrogen-low",
+      "worker": "luna-low",
+      "index": 255,
+      "run_id": "0255-b2-tickets-4-hydrogen-low-leads-luna-low-r1"
+    }
+  ],
+  "source_hash": "c12d902d65f2ac9af4f049cad6ab9cb2333d2ff3fea26ea9e8a83954b327b55a",
+  "suite_hash": "8bc15e6cdaf9c31e35826dcbe792817a682cce00405320557c488fa4b431349d",
+  "ui_worker_sha256": "efcbf3f4ffca2c53e02acfce595dd8f8b4c17144c187f3a79a4e3bcee23d8aa8",
+  "baseline_sha256": "f060f818fc994b023c35c6ecddabf0e018f12a0deabce027fe5c9e96b8f8de7b",
+  "ui2_worker_sha256": "7b5c5c5f3984e9ccf74fee460c31e10ff7c4b7da88cae325aa5855ff361d629e",
+  "task_suites": [
+    "ui-2"
+  ],
+  "armed": false,
+  "modalities": {
+    "coding": "WASI Python",
+    "browser": "guest DOM/semantic",
+    "desktop": "guest native GTK, screenshot pixels and coordinates"
+  },
+  "provider_limits": {
+    "google-subscription": "headless stream is text-only; desktop visual unavailable"
+  },
+  "limitations": "pilot aliases, synthetic application fixtures; Google visual requires a separately verified adapter",
+  "plan_hash": "dfa1c571515eecfd26b64fb1ef98ff0aa4f9f8fa4ba2abc475e12b8fc6b1e8a0"
+}

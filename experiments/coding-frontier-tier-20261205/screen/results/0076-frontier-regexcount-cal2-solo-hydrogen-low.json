@@ -1,0 +1,81 @@
+{
+  "job_id": "0076-frontier-regexcount-cal2-solo-hydrogen-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 43.07800000000134,
+  "grader_seconds": 2.687000000001717,
+  "queue_to_finish_seconds": 46.603388,
+  "known_tokens": 28817,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2809999999990396,
+      "fuel_used": 1171671403,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "syntax-and-semantics": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1205733891,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 50,
+      "passed_cases": 50,
+      "failures": []
+    },
+    "seeded-small-n": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26599999999962165,
+      "fuel_used": 1201808053,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 30,
+      "passed_cases": 30,
+      "failures": []
+    },
+    "huge-n": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2809999999990396,
+      "fuel_used": 1196470311,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 6,
+      "passed_cases": 6,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:00:51.721017+00:00"
+}

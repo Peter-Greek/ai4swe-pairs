@@ -1,0 +1,97 @@
+{
+  "job_id": "0135-implement2-route-r3-opus-low-plans-hydrogen-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 21.687000000005355,
+  "grader_seconds": 3.0310000000026776,
+  "queue_to_finish_seconds": 24.9511,
+  "known_tokens": 14881,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23500000000058208,
+      "fuel_used": 1171119046,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "state-and-coupon": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1172517277,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 5,
+      "passed_cases": 5,
+      "failures": []
+    },
+    "seeded-state-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1185839705,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 42,
+      "passed_cases": 42,
+      "failures": []
+    },
+    "scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2340000000112923,
+      "fuel_used": 1195562815,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    },
+    "holdout-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1237732070,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-04T16:14:49.926620+00:00"
+}

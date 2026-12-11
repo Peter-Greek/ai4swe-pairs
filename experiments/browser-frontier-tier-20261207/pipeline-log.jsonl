@@ -1,0 +1,4 @@
+{"at": "2026-12-07T23:33:40.963601+00:00", "event": "pipeline_start"}
+{"at": "2026-12-08T03:19:33.011146+00:00", "event": "step", "label": "bands", "exit_code": 0, "stdout": "{\n  \"expenses\": [\n    \"excluded\",\n    6,\n    3\n  ],\n  \"allocation\": [\n    \"excluded\",\n    6,\n    3\n  ],\n  \"access\": [\n    \"excluded\",\n    6,\n    3\n  ],\n  \"rota\": [\n    \"excluded\",\n    6,\n    3\n  ],\n  \"claims\": [\n    \"excluded\",\n    5,\n    3\n  ]\n}\n", "stderr": ""}
+{"at": "2026-12-08T03:19:33.016888+00:00", "event": "bands", "medium": [], "hard": [], "families": {"expenses": ["excluded", 6, 3], "allocation": ["excluded", 6, 3], "access": ["excluded", 6, 3], "rota": ["excluded", 6, 3], "claims": ["excluded", 5, 3]}}
+{"at": "2026-12-08T03:19:33.017408+00:00", "event": "pipeline_stop", "reason": "both bands empty: stage 2 does not run"}

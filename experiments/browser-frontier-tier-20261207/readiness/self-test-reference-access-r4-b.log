@@ -1,0 +1,11 @@
+{"synthetic": true, "count": 1, "total": 2, "task": "b3-access-r4", "success": true, "error": null}
+{"synthetic": true, "count": 2, "total": 2, "task": "b3-access-r3", "success": true, "error": null}
+{
+  "synthetic": true,
+  "solver": "reference",
+  "passed": true,
+  "completed": 2,
+  "successes": 2,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\browser-frontier-tier-20261207\\readiness\\self-test-reference-access-r4-b"
+}

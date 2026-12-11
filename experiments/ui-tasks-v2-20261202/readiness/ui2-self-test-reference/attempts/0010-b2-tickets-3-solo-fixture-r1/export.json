@@ -1,0 +1,68 @@
+{
+  "state": {
+    "tickets": {
+      "T-111": {
+        "priority": "P3",
+        "assignee": "Hugo Diaz",
+        "status": "Open"
+      },
+      "T-178": {
+        "priority": "P1",
+        "assignee": "Liam Park",
+        "status": "Pending"
+      },
+      "T-309": {
+        "priority": "P2",
+        "assignee": "Unassigned",
+        "status": "Open"
+      },
+      "T-343": {
+        "priority": "P3",
+        "assignee": "Unassigned",
+        "status": "Closed"
+      },
+      "T-388": {
+        "priority": "P1",
+        "assignee": "Liam Park",
+        "status": "Open"
+      },
+      "T-404": {
+        "priority": "P4",
+        "assignee": "Ivy Chen",
+        "status": "Pending"
+      },
+      "T-586": {
+        "priority": "P3",
+        "assignee": "Grace Lin",
+        "status": "Open"
+      },
+      "T-659": {
+        "priority": "P2",
+        "assignee": "Hugo Diaz",
+        "status": "Pending"
+      },
+      "T-673": {
+        "priority": "P1",
+        "assignee": "Liam Park",
+        "status": "Pending"
+      },
+      "T-725": {
+        "priority": "P2",
+        "assignee": "Unassigned",
+        "status": "Open"
+      },
+      "T-842": {
+        "priority": "P3",
+        "assignee": "Unassigned",
+        "status": "Pending"
+      },
+      "T-930": {
+        "priority": "P3",
+        "assignee": "Unassigned",
+        "status": "Pending"
+      }
+    },
+    "saves": 3
+  },
+  "data_sha256": "73e046aae2f725e19a02b2126e9084f91fc1f606e0b4d30bf9348db506a9eaf6"
+}

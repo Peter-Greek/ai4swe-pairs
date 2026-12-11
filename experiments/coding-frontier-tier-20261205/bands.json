@@ -1,0 +1,55 @@
+{
+  "document_sha256": "3ca36ea9900f8d5afa1d14a1037df3dff278a49e60f18edb66ac3ff1150c31e0",
+  "screen_plan_hash": "9f3e18898b737576ac691e8713489b1e8c6a73deda52f684483a5bbb96b925ee",
+  "families": {
+    "regexcount": {
+      "small_solo_passes": 5,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "kcover": {
+      "small_solo_passes": 9,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "transit": {
+      "small_solo_passes": 7,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "polynorm": {
+      "small_solo_passes": 9,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "sheet": {
+      "small_solo_passes": 1,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 1,
+      "opus_solo_completed": 3,
+      "verdict": "hard"
+    },
+    "cron": {
+      "small_solo_passes": 7,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    }
+  },
+  "bands": {
+    "medium": [],
+    "hard": [
+      "sheet"
+    ]
+  },
+  "assigned_at_utc": "2026-12-06T07:02:34.248197+00:00"
+}

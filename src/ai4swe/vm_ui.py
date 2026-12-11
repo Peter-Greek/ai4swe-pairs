@@ -182,13 +182,24 @@ class VMEnvironment:
             stop_owned(self.run)
 
 
+def visible(value):
+    """Drop controller-only evidence (UI-2 ``_evidence``); UI-1 observations have none and are unchanged."""
+    if isinstance(value, dict):
+        return {k: visible(v) for k, v in value.items() if k != '_evidence'}
+    if isinstance(value, list):
+        return [visible(v) for v in value]
+    return value
+
+
 def observation_message(observation):
     """Image payloads are delivered natively; traces retain only paths and hashes."""
     from .schema import canonical
-    result = {'role': 'user', 'content': canonical(observation)}
+    result = {'role': 'user', 'content': canonical(visible(observation))}
     value = observation.get('result') or observation.get('worker_observation', {}).get('result') or {}
     if not isinstance(value, dict):
         value = {}
+    if isinstance(value.get('_evidence'), dict):
+        value = value['_evidence']
     if value.get('image_input') and value.get('screenshot_path'):
         result['images'] = [value['screenshot_path']]
     return result

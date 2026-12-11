@@ -1,0 +1,44 @@
+{"synthetic": true, "count": 1, "total": 35, "task": "b3-rota-cal1", "success": true, "error": null}
+{"synthetic": true, "count": 2, "total": 35, "task": "b3-allocation-r2", "success": true, "error": null}
+{"synthetic": true, "count": 3, "total": 35, "task": "b3-allocation-cal1", "success": true, "error": null}
+{"synthetic": true, "count": 4, "total": 35, "task": "b3-expenses-cal2", "success": true, "error": null}
+{"synthetic": true, "count": 5, "total": 35, "task": "b3-claims-r3", "success": true, "error": null}
+{"synthetic": true, "count": 6, "total": 35, "task": "b3-expenses-cal1", "success": true, "error": null}
+{"synthetic": true, "count": 7, "total": 35, "task": "b3-allocation-cal2", "success": true, "error": null}
+{"synthetic": true, "count": 8, "total": 35, "task": "b3-access-cal1", "success": true, "error": null}
+{"synthetic": true, "count": 9, "total": 35, "task": "b3-rota-cal3", "success": true, "error": null}
+{"synthetic": true, "count": 10, "total": 35, "task": "b3-claims-r1", "success": true, "error": null}
+{"synthetic": true, "count": 11, "total": 35, "task": "b3-access-r1", "success": true, "error": null}
+{"synthetic": true, "count": 12, "total": 35, "task": "b3-claims-cal2", "success": true, "error": null}
+{"synthetic": true, "count": 13, "total": 35, "task": "b3-expenses-r1", "success": true, "error": null}
+{"synthetic": true, "count": 14, "total": 35, "task": "b3-rota-r2", "success": true, "error": null}
+{"synthetic": true, "count": 15, "total": 35, "task": "b3-expenses-r4", "success": true, "error": null}
+{"synthetic": true, "count": 16, "total": 35, "task": "b3-expenses-r3", "success": true, "error": null}
+{"synthetic": true, "count": 17, "total": 35, "task": "b3-access-cal2", "success": true, "error": null}
+{"synthetic": true, "count": 18, "total": 35, "task": "b3-rota-r4", "success": true, "error": null}
+{"synthetic": true, "count": 19, "total": 35, "task": "b3-access-r3", "success": true, "error": null}
+{"synthetic": true, "count": 20, "total": 35, "task": "b3-rota-r1", "success": true, "error": null}
+{"synthetic": true, "count": 21, "total": 35, "task": "b3-allocation-r3", "success": true, "error": null}
+{"synthetic": true, "count": 22, "total": 35, "task": "b3-expenses-r2", "success": true, "error": null}
+{"synthetic": true, "count": 23, "total": 35, "task": "b3-rota-r3", "success": true, "error": null}
+{"synthetic": true, "count": 24, "total": 35, "task": "b3-claims-cal1", "success": true, "error": null}
+{"synthetic": true, "count": 25, "total": 35, "task": "b3-claims-cal3", "success": true, "error": null}
+{"synthetic": true, "count": 26, "total": 35, "task": "b3-expenses-cal3", "success": true, "error": null}
+{"synthetic": true, "count": 27, "total": 35, "task": "b3-claims-r2", "success": true, "error": null}
+{"synthetic": true, "count": 28, "total": 35, "task": "b3-allocation-r1", "success": true, "error": null}
+{"synthetic": true, "count": 29, "total": 35, "task": "b3-access-cal3", "success": true, "error": null}
+{"synthetic": true, "count": 30, "total": 35, "task": "b3-claims-r4", "success": true, "error": null}
+{"synthetic": true, "count": 31, "total": 35, "task": "b3-allocation-cal3", "success": true, "error": null}
+{"synthetic": true, "count": 32, "total": 35, "task": "b3-access-r2", "success": true, "error": null}
+{"synthetic": true, "count": 33, "total": 35, "task": "b3-access-r4", "success": false, "error": "RuntimeError: UI-2 fixture installation failed: Failed to connect to bus: No such file or directory\n"}
+{"synthetic": true, "count": 34, "total": 35, "task": "b3-rota-cal2", "success": true, "error": null}
+{"synthetic": true, "count": 35, "total": 35, "task": "b3-allocation-r4", "success": true, "error": null}
+{
+  "synthetic": true,
+  "solver": "reference",
+  "passed": false,
+  "completed": 35,
+  "successes": 34,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\browser-frontier-tier-20261207\\readiness\\self-test-reference"
+}

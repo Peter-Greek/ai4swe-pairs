@@ -1,0 +1,98 @@
+{
+  "job_id": "0023-implement2-portfolio-r1-haiku-low-plans-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 35.14100000000326,
+  "grader_seconds": 3.7660000000032596,
+  "queue_to_finish_seconds": 37.776683,
+  "known_tokens": 15275,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.21899999999732245,
+      "fuel_used": 1138901711,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "closure-conflicts-ties": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2190000000045984,
+      "fuel_used": 1140132595,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 7,
+      "passed_cases": 7,
+      "failures": []
+    },
+    "seeded-exact-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1209302460,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 32,
+      "passed_cases": 32,
+      "failures": []
+    },
+    "scale": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0:  0xdf2d3 - python.wasm!_Py_NewReference\n    1:  0xb0e90 - python.wasm!_PyLong_FromSTwoDigits\n    2:  0xb805e - python.wasm!long_neg_method\n    3:  0x4df39 - python.wasm!PyNumber_Negative\n    4: 0x1fcb41 - python.wasm!_PyEval_EvalFrameDefault\n    5: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    6: 0x27d189 - python.wasm!run_eval_code_obj\n    7: 0x27d611 - python.wasm!run_mod\n    8: 0x27c551 - python.wasm!_PyRun_SimpleFile\n    9: 0x27bf1e - python.wasm!_PyRun_AnyFile\n   10: 0x2a69b2 - python.wasm!pymain_run_file\n   11: 0x2a6300 - python.wasm!Py_RunMain\n   12: 0x2a74a6 - python.wasm!pymain_main\n   13: 0x2a7549 - python.wasm!Py_BytesMain\n   14:   0x62aa - python.wasm!main\n   15: 0x4562b2 - python.wasm!__main_void\n   16:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 0.75,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "holdout-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.5310000000026776,
+      "fuel_used": 6317131534,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-04T15:43:44.809242+00:00"
+}

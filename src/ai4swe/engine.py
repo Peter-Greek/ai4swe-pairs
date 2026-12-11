@@ -17,13 +17,18 @@ from pathlib import Path
 
 from . import __version__, prompts
 from .environments import make_environment
-from .providers import Provider, ProviderError
+from .providers import Provider, ProviderError, UsageLimitReached
+from .safety import ProviderPaused
 from .schema import Batch, canonical, digest, plan, write_json
 from .tasks import TASKS, suite_hash
 
 
 class RunStop(Exception):
     pass
+
+
+# VM setup, verification, cleanup and the supervisor grace period, beyond the workflow limit itself.
+WINDOW_START_MARGIN_SECONDS = 120
 
 
 def now():
@@ -310,6 +315,14 @@ def run_one(batch, row, root, provider_factory=Provider, cancel=None):
                 raise RunStop('output_token_overrun')
             guard()
             messages.append({"role": "assistant", "content": reply.text})
+            if reply.protocol_violation:
+                # Charged above, but the action is not executed; ask for a valid action as for malformed JSON.
+                error = ("The reply used an extra native turn (native tools are disabled), so its action was not "
+                         "executed. Return exactly one JSON action as plain text.")
+                log("protocol_error", role=current, error=error, violation=reply.protocol_violation,
+                    native_turns=reply.native_turns)
+                messages.append({"role": "user", "content": canonical({"error": error, "retry": "return a valid action"})})
+                continue
             try:
                 action = coding_protocol.decode(reply.text, current) if structured else parse_action(reply.text)
                 allowed = {"leader": {"delegate", "done"}, "worker": {"tool", "report"}, "solo": {"tool", "done"}}
@@ -363,6 +376,10 @@ def run_one(batch, row, root, provider_factory=Provider, cancel=None):
     except KeyboardInterrupt:
         status = "cancelled"
         token_complete = estimate_complete = actual_complete = False
+    except (UsageLimitReached, ProviderPaused) as exc:
+        # Provider usage limit, not model behavior: excluded from analysis and re-run fresh later.
+        status, error = "infrastructure_interrupted", f"{type(exc).__name__}: {str(exc)[:2000]}"
+        log("infrastructure_interrupted", error=error)
     except Exception as exc:
         status, error = "error", f"{type(exc).__name__}: {str(exc)[:2000]}"
         log("error", error=error)
@@ -439,8 +456,12 @@ def run_batch(batch, root, resume=False, provider_factory=Provider, cancel=None,
             if (not selected_run_ids or len(set(selected_run_ids)) != len(selected_run_ids)
                     or set(selected_run_ids) - {r['run_id'] for r in rows}):
                 raise ValueError('Selected rows must name unique frozen run IDs')
-            rows = [r for r in rows if r['run_id'] in selected_run_ids]
+            # Selected rows run in the given order, so a pre-registered run order can be followed.
+            by_id = {r['run_id']: r for r in rows}
+            rows = [by_id[run_id] for run_id in selected_run_ids]
             write_json(root / 'selection.json', {'selected_run_ids': selected_run_ids})
+        provider_of = {m.id: m.provider for m in batch.models}
+        skipped = []
         for row in rows[:max_trials]:
             if cancel is not None and cancel.is_set():
                 break
@@ -459,6 +480,22 @@ def run_batch(batch, root, resume=False, provider_factory=Provider, cancel=None,
             if run_root.exists():
                 # Preserve uncertain/incomplete attempts; never silently rerun a possibly billed call.
                 raise ValueError(f"incomplete attempt {row['run_id']}; preserve and investigate before retrying")
+            if batch.mode != "synthetic":
+                from .safety import paused_providers, permit_seconds_remaining
+                remaining = permit_seconds_remaining()
+                if remaining is not None and remaining < batch.limits.seconds + WINDOW_START_MARGIN_SECONDS:
+                    # Never start a workflow that the permit window could cut short.
+                    write_json(root / "window-stop.json", {"stopped_before": row["run_id"], "seconds_left": remaining,
+                                                           "needed": batch.limits.seconds + WINDOW_START_MARGIN_SECONDS,
+                                                           "at": now()})
+                    break
+                blocked = sorted({provider_of[m] for m in (row["leader"], row["worker"]) if m}
+                                 & paused_providers().keys())
+                if blocked:
+                    # Paused provider: leave the row unattempted (no folder) so a later run can take it.
+                    skipped.append({"run_id": row["run_id"], "paused_providers": blocked, "at": now()})
+                    write_json(root / "skipped-paused.json", skipped)
+                    continue
             if source_hash() != manifest["source_hash"]:
                 raise ValueError("source changed during batch; preserve results and resume with the frozen source")
             if batch.backend in {"native", "wasi", "vm"}:
@@ -472,7 +509,8 @@ def run_batch(batch, root, resume=False, provider_factory=Provider, cancel=None,
             if result["status"] == "cancelled":
                 break
         write_json(root / "batch-status.json", {"completed": len(results), "planned": len(manifest["rows"]),
-                                                "successes": sum(r["success"] for r in results), "updated_at": now()})
+                                                "successes": sum(r["success"] for r in results),
+                                                "skipped_paused": len(skipped), "updated_at": now()})
     finally:
         lock.unlink(missing_ok=True)
     return results

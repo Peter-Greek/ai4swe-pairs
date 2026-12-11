@@ -1,0 +1,19 @@
+{
+  "state": {
+    "bookings": [
+      {
+        "title": "Hiring panel",
+        "day": "2026-12-07",
+        "start": "13:30",
+        "duration": "60",
+        "room": "R4",
+        "attendees": [
+          "p1",
+          "p3",
+          "p5"
+        ]
+      }
+    ]
+  },
+  "data_sha256": "51ec04607d6bb7efc4edd643f0912d63ec6c352c25c1cc6eba2af0caba3bc9dc"
+}

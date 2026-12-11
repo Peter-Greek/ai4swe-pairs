@@ -1,0 +1,13 @@
+{
+  "run": "%LOCALAPPDATA%\\AI4SWE\\vm\\runs\\5dd99f9a81b54e5eb0837d50ddd1b000",
+  "nonce": "bcc9896d888278d34d71d1afce5325354e9909561543db54",
+  "modality": "browser-semantic",
+  "worker_sha256": "7b5c5c5f3984e9ccf74fee460c31e10ff7c4b7da88cae325aa5855ff361d629e",
+  "geometry": [
+    1920,
+    1080
+  ],
+  "network": "restrict=on; control SSH only; no egress",
+  "suite": "ui-2",
+  "baseline": "f060f818fc994b023c35c6ecddabf0e018f12a0deabce027fe5c9e96b8f8de7b"
+}

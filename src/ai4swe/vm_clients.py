@@ -11,13 +11,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from . import subscriptions
-from .providers import ProviderError
+from .providers import ProviderError, UsageLimitReached
 from .schema import digest, write_json
 from .vm import active, home, ssh
 
 VM_ENV = 'AI4SWE_SUBSCRIPTION_VM'
 QUOTA_ENV = 'AI4SWE_VM_CODEX_QUOTA_CEILING'
 WORKER = '/opt/ai4swe/study-client.py'
+# Since Dec 4, 2026 study Claude calls use the CSCI 680 team-plan profile (guest ~/.claude2).
+CLAUDE_PROFILE = '.claude2'
 
 
 def session():
@@ -47,7 +49,7 @@ def deploy():
 def remote(packet, timeout=40):
     session()
     result = ssh(home(), 'sudo -u research -H /usr/bin/python3 ' + WORKER,
-                 data=json.dumps(packet), timeout=timeout, output_limit=2_000_000, input_limit=2_000_000)
+                 data=json.dumps(packet), timeout=timeout, output_limit=8_000_000, input_limit=2_000_000)
     if result['exit_code']:
         raise ProviderError('Guest client bridge failed: ' + result['stderr'][-500:])
     return json.loads(result['stdout'])
@@ -67,8 +69,9 @@ def identity(model):
             raise ProviderError('Requested Google model/effort absent from native catalog; no fallback')
     elif not (account.get('loggedIn') is True and account.get('authMethod') == 'claude.ai'
               and account.get('apiProvider') == 'firstParty' and account.get('hasExtraUsageEnabled') is False
-              and account.get('billingType') == 'stripe_subscription'):
-        raise ProviderError('VM Claude subscription/disabled extra usage could not be verified')
+              and account.get('billingType') == 'stripe_subscription'
+              and account.get('profile') == CLAUDE_PROFILE and account.get('subscriptionType') == 'team'):
+        raise ProviderError('VM Claude team-plan subscription/disabled extra usage could not be verified')
     return {'provider': model.provider, 'requested_model': model.model, 'effort': model.effort,
             'executable': data['executable'], 'executable_sha256': digest(data['runtime_hashes']),
             'cli_version': data['cli_version'], 'account': account, 'billing': 'subscription-only',
@@ -153,7 +156,8 @@ def complete(model, messages, max_output, timeout):
     write_json(folder / 'request.json', {'messages': messages, 'identity': fresh, 'requested_output_tokens': max_output})
     start = time.monotonic()
     call_limit = permit.get('native_call_seconds', 180)
-    if type(call_limit) is not int or not 1 <= call_limit <= 240:
+    # 480 s for every coding tier; the exploratory Haiku probe (128K output) allows up to 45 minutes.
+    if type(call_limit) is not int or not 1 <= call_limit <= 2700:
         raise ProviderError('Invalid bounded native call limit')
     if permit.get('not_after'):
         remaining = (datetime.fromisoformat(permit['not_after']) - datetime.now(UTC)).total_seconds() - 1
@@ -162,14 +166,25 @@ def complete(model, messages, max_output, timeout):
         timeout = min(timeout, remaining)
     data = remote({'op': 'turn', 'provider': model.provider, 'argv': argv, 'stdin': stdin,
                    'timeout': min(timeout, call_limit), 'max_output': max_output, 'images': images,
-                   'response_schema': schema, 'unit': permit.get('native_unit')}, timeout=min(timeout, call_limit) + 20)
+                   'response_schema': schema, 'unit': permit.get('native_unit'),
+                   **({'thinking': 'off'} if permit.get('thinking') == 'off' else {})},
+                  timeout=min(timeout, call_limit) + 20)
     write_json(folder / 'native.json', data)
     if data['exit_code']:
+        limit = (subscriptions.claude_usage_limit(data['stdout'])
+                 if model.provider == 'claude-subscription' and permit.get('provider_pause_file') else None)
+        if limit is not None:
+            raise UsageLimitReached(f'Claude usage limit reached with zero native usage: {limit}; provider paused',
+                                    provider=model.provider, detail=limit)
         raise ProviderError(f"VM client exited {data['exit_code']}; bounded evidence saved; no retry",
             native_usage=subscriptions.terminal_usage(model.provider, data['stdout'], model.model, model.effort))
+    # A tool-disabled Claude turn that still took 2 native turns is charged but not executed (opt-in per run).
+    tools_disabled = (model.provider == 'claude-subscription' and '--tools' in argv
+                      and argv[argv.index('--tools') + 1] == '')
+    recoverable = permit.get('claude_two_turn_recoverable') is True and schema is None and tools_disabled
     try:
         reply = subscriptions.parse_reply(model.provider, data['stdout'], model.model, model.effort, strict=True,
-                                         response_schema=schema)
+                                         response_schema=schema, recoverable_extra_turn=recoverable)
     except (ProviderError, ValueError, TypeError, KeyError) as exc:
         raise ProviderError(str(exc), native_usage=subscriptions.terminal_usage(
             model.provider, data['stdout'], model.model, model.effort)) from None

@@ -1,0 +1,10 @@
+{"synthetic": true, "count": 1, "total": 1, "task": "b3-access-r4", "success": false, "error": "RuntimeError: UI-2 fixture installation failed: Failed to connect to bus: No such file or directory\n"}
+{
+  "synthetic": true,
+  "solver": "reference",
+  "passed": false,
+  "completed": 1,
+  "successes": 0,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\browser-frontier-tier-20261207\\readiness\\self-test-reference-access-r4"
+}

@@ -1,0 +1,18 @@
+{"synthetic": true, "count": 1, "total": 8, "task": "b2-invoices-cal", "success": false, "error": null}
+{"synthetic": true, "count": 2, "total": 8, "task": "b2-tickets-cal", "success": false, "error": null}
+{"synthetic": true, "count": 3, "total": 8, "task": "d2-ledger-cal", "success": false, "error": null}
+{"synthetic": true, "count": 4, "total": 8, "task": "b2-calendar-cal", "success": false, "error": null}
+{"synthetic": true, "count": 5, "total": 8, "task": "b2-shop-cal", "success": false, "error": null}
+{"synthetic": true, "count": 6, "total": 8, "task": "d2-release-cal", "success": false, "error": null}
+{"synthetic": true, "count": 7, "total": 8, "task": "d2-memo-cal", "success": false, "error": null}
+{"synthetic": true, "count": 8, "total": 8, "task": "d2-export-cal", "success": false, "error": null}
+{
+  "synthetic": true,
+  "solver": "wrong",
+  "passed": true,
+  "completed": 8,
+  "successes": 0,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\ui-tasks-v2-20261202\\readiness\\ui2-self-test-wrong"
+}
+EXIT 0

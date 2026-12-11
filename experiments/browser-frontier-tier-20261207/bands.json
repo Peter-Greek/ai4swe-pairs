@@ -1,0 +1,138 @@
+{
+  "rule": "docs/browser-frontier-preregistration.md, Stage 1 band rule",
+  "document_sha256": "adabe75b2bdaa992e1fe8335cbaf55e36b1f8fda9d6f37673a9fb49316a58f97",
+  "screen_plan_hash": "51d240a0401d61c72d8a7889e3a215fbcd881714ddc063848af6efed83fd3214",
+  "screen_preregistration_sha256": "62eeb85a391a45ac00927f848859f7f4a198be8e1437b5d433220eafc02695d5",
+  "pending_rows": [],
+  "exhausted_rows": [],
+  "families": {
+    "expenses": {
+      "band": "excluded",
+      "reason": "too easy (s >= 3)",
+      "s": 6,
+      "fast_valid": 6,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "allocation": {
+      "band": "excluded",
+      "reason": "too easy (s >= 3)",
+      "s": 6,
+      "fast_valid": 6,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "access": {
+      "band": "excluded",
+      "reason": "too easy (s >= 3)",
+      "s": 6,
+      "fast_valid": 6,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "rota": {
+      "band": "excluded",
+      "reason": "too easy (s >= 3)",
+      "s": 6,
+      "fast_valid": 6,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "claims": {
+      "band": "excluded",
+      "reason": "too easy (s >= 3)",
+      "s": 5,
+      "fast_valid": 6,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          0,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "medium": [],
+  "hard": [],
+  "written_at_utc": "2026-12-08T03:19:33.004380+00:00"
+}

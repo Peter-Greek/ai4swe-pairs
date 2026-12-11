@@ -1,0 +1,32 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 50%]
+........................................................................ [ 58%]
+...............F........................................................ [ 66%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+.......................................................................  [100%]
+================================== FAILURES ===================================
+_____ test_native_watchdog_stops_hung_call_and_preserves_partial_evidence _____
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-239/test_native_watchdog_stops_hun0')
+
+    def test_native_watchdog_stops_hung_call_and_preserves_partial_evidence(tmp_path):
+        batch = replace(demo_batch(1, backend="native", task_ids=["code-clamp"]), limits=Limits(seconds=1.5))
+        row = next(r for r in plan(batch) if r["condition"] == "solo-a")
+        root = tmp_path / "hung"
+        result = supervised_run(batch, row, root, HangingProvider)
+        assert result["status"] == "watchdog_timeout"
+        assert not result["success"]
+        assert result["tokens"] is None
+>       assert result["model_calls"] == 1
+E       assert 0 == 1
+
+tests\test_supervisor.py:35: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_supervisor.py::test_native_watchdog_stops_hung_call_and_preserves_partial_evidence
+1 failed, 862 passed, 146 deselected in 931.11s (0:15:31)

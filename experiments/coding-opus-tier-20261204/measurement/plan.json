@@ -1,0 +1,2260 @@
+{
+  "version": "compact-coding-campaign-2",
+  "data_role": "prospective-measurement",
+  "protocol": "plan-code-v4",
+  "created_at": "2026-12-04T14:59:22.359687+00:00",
+  "source_hash": "f7698f877851dc92f4f8d5ef9dcbda0b9954c12c9e92a82943c04425d7a6658d",
+  "models": [
+    {
+      "id": "luna-low",
+      "provider": "codex-subscription",
+      "model": "gpt-6-luna",
+      "family": "openai-gpt-6",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "haiku-low",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "hydrogen-low",
+      "provider": "google-subscription",
+      "model": "gemini-4-hydrogen",
+      "family": "google-gemini-4",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "opus-low",
+      "provider": "claude-subscription",
+      "model": "claude-opus-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "0000-implement2-ledger-r1-direct-luna-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0001-implement2-route-r1-solo-haiku-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0002-implement2-route-r1-luna-low-plans-haiku-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0003-implement2-route-r1-hydrogen-low-plans-luna-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0004-implement2-packages-r1-direct-haiku-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0005-implement2-packages-r1-solo-opus-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0006-implement2-packages-r1-opus-low-plans-luna-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0007-implement2-route-r1-opus-low-plans-hydrogen-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0008-implement2-ledger-r1-solo-hydrogen-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0009-implement2-portfolio-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0010-implement2-portfolio-r1-opus-low-plans-haiku-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0011-implement2-ledger-r1-luna-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0012-implement2-portfolio-r1-solo-luna-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0013-implement2-packages-r1-haiku-low-plans-luna-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0014-implement2-ledger-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0015-implement2-portfolio-r1-direct-hydrogen-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0016-implement2-route-r1-direct-hydrogen-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0017-implement2-packages-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0018-implement2-ledger-r1-hydrogen-low-plans-luna-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0019-implement2-packages-r1-solo-hydrogen-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0020-implement2-portfolio-r1-direct-haiku-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0021-implement2-ledger-r1-opus-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0022-implement2-portfolio-r1-solo-opus-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0023-implement2-portfolio-r1-haiku-low-plans-luna-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0024-implement2-portfolio-r1-opus-low-plans-luna-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0025-implement2-route-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0026-implement2-route-r1-opus-low-plans-haiku-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0027-implement2-ledger-r1-luna-low-plans-haiku-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0028-implement2-packages-r1-direct-luna-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0029-implement2-packages-r1-luna-low-plans-hydrogen-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0030-implement2-route-r1-solo-luna-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0031-implement2-ledger-r1-solo-haiku-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0032-implement2-ledger-r1-solo-luna-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0033-implement2-route-r1-opus-low-plans-luna-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0034-implement2-ledger-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0035-implement2-portfolio-r1-solo-hydrogen-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0036-implement2-packages-r1-hydrogen-low-plans-luna-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0037-implement2-ledger-r1-opus-low-plans-haiku-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0038-implement2-packages-r1-opus-low-plans-hydrogen-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0039-implement2-portfolio-r1-direct-luna-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0040-implement2-ledger-r1-direct-hydrogen-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0041-implement2-packages-r1-luna-low-plans-haiku-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0042-implement2-packages-r1-solo-haiku-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0043-implement2-route-r1-solo-opus-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0044-implement2-portfolio-r1-luna-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0045-implement2-route-r1-haiku-low-plans-luna-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0046-implement2-portfolio-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0047-implement2-route-r1-direct-haiku-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0048-implement2-portfolio-r1-solo-haiku-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0049-implement2-ledger-r1-haiku-low-plans-luna-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0050-implement2-route-r1-luna-low-plans-hydrogen-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0051-implement2-route-r1-direct-luna-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0052-implement2-packages-r1-direct-hydrogen-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0053-implement2-portfolio-r1-opus-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0054-implement2-ledger-r1-opus-low-plans-luna-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0055-implement2-route-r1-solo-hydrogen-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0056-implement2-route-r1-hydrogen-low-plans-haiku-low",
+      "task": "implement2-route-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0057-implement2-ledger-r1-solo-opus-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0058-implement2-packages-r1-opus-low-plans-haiku-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0059-implement2-portfolio-r1-hydrogen-low-plans-luna-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0060-implement2-portfolio-r1-luna-low-plans-haiku-low",
+      "task": "implement2-portfolio-r1",
+      "repeat": 1,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0061-implement2-ledger-r1-direct-haiku-low",
+      "task": "implement2-ledger-r1",
+      "repeat": 1,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0062-implement2-packages-r1-haiku-low-plans-hydrogen-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0063-implement2-packages-r1-solo-luna-low",
+      "task": "implement2-packages-r1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0064-implement2-portfolio-r2-opus-low-plans-haiku-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0065-implement2-route-r2-solo-haiku-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0066-implement2-portfolio-r2-solo-luna-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0067-implement2-ledger-r2-solo-hydrogen-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0068-implement2-portfolio-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0069-implement2-ledger-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0070-implement2-packages-r2-direct-haiku-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0071-implement2-ledger-r2-luna-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0072-implement2-packages-r2-solo-opus-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0073-implement2-route-r2-opus-low-plans-hydrogen-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0074-implement2-ledger-r2-direct-luna-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0075-implement2-portfolio-r2-direct-hydrogen-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0076-implement2-route-r2-hydrogen-low-plans-luna-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0077-implement2-route-r2-luna-low-plans-haiku-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0078-implement2-packages-r2-haiku-low-plans-luna-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0079-implement2-packages-r2-opus-low-plans-luna-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0080-implement2-route-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0081-implement2-route-r2-opus-low-plans-haiku-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0082-implement2-portfolio-r2-solo-opus-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0083-implement2-ledger-r2-opus-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0084-implement2-portfolio-r2-haiku-low-plans-luna-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0085-implement2-packages-r2-luna-low-plans-hydrogen-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0086-implement2-route-r2-solo-luna-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0087-implement2-packages-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0088-implement2-ledger-r2-solo-haiku-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0089-implement2-portfolio-r2-direct-haiku-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0090-implement2-ledger-r2-luna-low-plans-haiku-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0091-implement2-packages-r2-direct-luna-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0092-implement2-route-r2-direct-hydrogen-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0093-implement2-packages-r2-solo-hydrogen-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0094-implement2-ledger-r2-hydrogen-low-plans-luna-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0095-implement2-portfolio-r2-opus-low-plans-luna-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0096-implement2-route-r2-haiku-low-plans-luna-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0097-implement2-ledger-r2-solo-luna-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0098-implement2-route-r2-solo-opus-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0099-implement2-portfolio-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0100-implement2-packages-r2-luna-low-plans-haiku-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0101-implement2-packages-r2-opus-low-plans-hydrogen-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0102-implement2-packages-r2-solo-haiku-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0103-implement2-portfolio-r2-solo-hydrogen-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0104-implement2-route-r2-opus-low-plans-luna-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0105-implement2-portfolio-r2-direct-luna-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0106-implement2-ledger-r2-opus-low-plans-haiku-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0107-implement2-ledger-r2-direct-hydrogen-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0108-implement2-portfolio-r2-luna-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0109-implement2-ledger-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0110-implement2-packages-r2-hydrogen-low-plans-luna-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0111-implement2-route-r2-direct-haiku-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0112-implement2-portfolio-r2-luna-low-plans-haiku-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0113-implement2-ledger-r2-haiku-low-plans-luna-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0114-implement2-ledger-r2-opus-low-plans-luna-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0115-implement2-packages-r2-solo-luna-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0116-implement2-portfolio-r2-hydrogen-low-plans-luna-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0117-implement2-packages-r2-direct-hydrogen-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0118-implement2-ledger-r2-solo-opus-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0119-implement2-packages-r2-opus-low-plans-haiku-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0120-implement2-portfolio-r2-solo-haiku-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0121-implement2-packages-r2-haiku-low-plans-hydrogen-low",
+      "task": "implement2-packages-r2",
+      "repeat": 2,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0122-implement2-route-r2-hydrogen-low-plans-haiku-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0123-implement2-portfolio-r2-opus-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0124-implement2-route-r2-solo-hydrogen-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0125-implement2-route-r2-direct-luna-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0126-implement2-ledger-r2-direct-haiku-low",
+      "task": "implement2-ledger-r2",
+      "repeat": 2,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0127-implement2-route-r2-luna-low-plans-hydrogen-low",
+      "task": "implement2-route-r2",
+      "repeat": 2,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0128-implement2-ledger-r3-hydrogen-low-plans-haiku-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0129-implement2-ledger-r3-solo-hydrogen-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0130-implement2-packages-r3-direct-haiku-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0131-implement2-portfolio-r3-opus-low-plans-haiku-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0132-implement2-packages-r3-opus-low-plans-luna-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0133-implement2-portfolio-r3-solo-luna-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0134-implement2-portfolio-r3-direct-hydrogen-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0135-implement2-route-r3-opus-low-plans-hydrogen-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0136-implement2-ledger-r3-luna-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0137-implement2-route-r3-solo-haiku-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0138-implement2-route-r3-hydrogen-low-plans-luna-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0139-implement2-route-r3-luna-low-plans-haiku-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0140-implement2-packages-r3-haiku-low-plans-luna-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0141-implement2-packages-r3-solo-opus-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0142-implement2-portfolio-r3-haiku-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0143-implement2-ledger-r3-direct-luna-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0144-implement2-ledger-r3-luna-low-plans-haiku-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0145-implement2-packages-r3-solo-hydrogen-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0146-implement2-route-r3-direct-hydrogen-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0147-implement2-portfolio-r3-haiku-low-plans-luna-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0148-implement2-ledger-r3-hydrogen-low-plans-luna-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0149-implement2-ledger-r3-opus-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0150-implement2-portfolio-r3-opus-low-plans-luna-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0151-implement2-ledger-r3-solo-haiku-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0152-implement2-route-r3-haiku-low-plans-hydrogen-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0153-implement2-route-r3-opus-low-plans-haiku-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0154-implement2-route-r3-solo-luna-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0155-implement2-packages-r3-luna-low-plans-hydrogen-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0156-implement2-portfolio-r3-direct-haiku-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0157-implement2-packages-r3-direct-luna-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0158-implement2-portfolio-r3-solo-opus-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0159-implement2-packages-r3-hydrogen-low-plans-haiku-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0160-implement2-packages-r3-opus-low-plans-hydrogen-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0161-implement2-route-r3-solo-opus-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0162-implement2-portfolio-r3-luna-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0163-implement2-ledger-r3-haiku-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0164-implement2-route-r3-direct-haiku-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0165-implement2-portfolio-r3-hydrogen-low-plans-haiku-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0166-implement2-route-r3-opus-low-plans-luna-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0167-implement2-packages-r3-luna-low-plans-haiku-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0168-implement2-ledger-r3-opus-low-plans-haiku-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0169-implement2-portfolio-r3-solo-hydrogen-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0170-implement2-packages-r3-solo-haiku-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0171-implement2-route-r3-haiku-low-plans-luna-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0172-implement2-packages-r3-hydrogen-low-plans-luna-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0173-implement2-ledger-r3-direct-hydrogen-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0174-implement2-portfolio-r3-direct-luna-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0175-implement2-ledger-r3-solo-luna-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0176-implement2-ledger-r3-solo-opus-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0177-implement2-packages-r3-direct-hydrogen-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0178-implement2-route-r3-solo-hydrogen-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0179-implement2-ledger-r3-opus-low-plans-luna-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0180-implement2-packages-r3-solo-luna-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0181-implement2-packages-r3-opus-low-plans-haiku-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0182-implement2-portfolio-r3-hydrogen-low-plans-luna-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0183-implement2-portfolio-r3-opus-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0184-implement2-portfolio-r3-luna-low-plans-haiku-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0185-implement2-route-r3-direct-luna-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0186-implement2-ledger-r3-haiku-low-plans-luna-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0187-implement2-portfolio-r3-solo-haiku-low",
+      "task": "implement2-portfolio-r3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0188-implement2-ledger-r3-direct-haiku-low",
+      "task": "implement2-ledger-r3",
+      "repeat": 3,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0189-implement2-packages-r3-haiku-low-plans-hydrogen-low",
+      "task": "implement2-packages-r3",
+      "repeat": 3,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0190-implement2-route-r3-luna-low-plans-hydrogen-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0191-implement2-route-r3-hydrogen-low-plans-haiku-low",
+      "task": "implement2-route-r3",
+      "repeat": 3,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0192-implement2-packages-r4-direct-haiku-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0193-implement2-ledger-r4-direct-luna-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0194-implement2-portfolio-r4-direct-hydrogen-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0195-implement2-route-r4-hydrogen-low-plans-luna-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0196-implement2-route-r4-opus-low-plans-hydrogen-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0197-implement2-packages-r4-haiku-low-plans-luna-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0198-implement2-packages-r4-solo-opus-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0199-implement2-portfolio-r4-solo-luna-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0200-implement2-route-r4-luna-low-plans-haiku-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0201-implement2-portfolio-r4-opus-low-plans-haiku-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0202-implement2-ledger-r4-solo-hydrogen-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0203-implement2-packages-r4-opus-low-plans-luna-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0204-implement2-ledger-r4-hydrogen-low-plans-haiku-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0205-implement2-ledger-r4-luna-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0206-implement2-route-r4-solo-haiku-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0207-implement2-portfolio-r4-haiku-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0208-implement2-packages-r4-luna-low-plans-hydrogen-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0209-implement2-portfolio-r4-solo-opus-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0210-implement2-packages-r4-solo-hydrogen-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0211-implement2-route-r4-solo-luna-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0212-implement2-portfolio-r4-opus-low-plans-luna-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0213-implement2-ledger-r4-opus-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0214-implement2-packages-r4-direct-luna-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0215-implement2-ledger-r4-solo-haiku-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0216-implement2-ledger-r4-luna-low-plans-haiku-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0217-implement2-route-r4-opus-low-plans-haiku-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0218-implement2-ledger-r4-hydrogen-low-plans-luna-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0219-implement2-portfolio-r4-haiku-low-plans-luna-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0220-implement2-portfolio-r4-direct-haiku-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0221-implement2-route-r4-direct-hydrogen-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0222-implement2-packages-r4-hydrogen-low-plans-haiku-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0223-implement2-route-r4-haiku-low-plans-hydrogen-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0224-implement2-ledger-r4-direct-hydrogen-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0225-implement2-portfolio-r4-luna-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0226-implement2-portfolio-r4-solo-hydrogen-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0227-implement2-route-r4-haiku-low-plans-luna-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0228-implement2-packages-r4-opus-low-plans-hydrogen-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0229-implement2-portfolio-r4-hydrogen-low-plans-haiku-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0230-implement2-packages-r4-solo-haiku-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0231-implement2-ledger-r4-solo-luna-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0232-implement2-route-r4-direct-haiku-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0233-implement2-packages-r4-hydrogen-low-plans-luna-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0234-implement2-ledger-r4-haiku-low-plans-hydrogen-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0235-implement2-ledger-r4-opus-low-plans-haiku-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0236-implement2-route-r4-opus-low-plans-luna-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0237-implement2-packages-r4-luna-low-plans-haiku-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0238-implement2-route-r4-solo-opus-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0239-implement2-portfolio-r4-direct-luna-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0240-implement2-packages-r4-haiku-low-plans-hydrogen-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0241-implement2-ledger-r4-solo-opus-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0242-implement2-portfolio-r4-luna-low-plans-haiku-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0243-implement2-portfolio-r4-opus-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0244-implement2-ledger-r4-opus-low-plans-luna-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0245-implement2-packages-r4-solo-luna-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0246-implement2-ledger-r4-haiku-low-plans-luna-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0247-implement2-portfolio-r4-hydrogen-low-plans-luna-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0248-implement2-packages-r4-direct-hydrogen-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0249-implement2-route-r4-solo-hydrogen-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0250-implement2-ledger-r4-direct-haiku-low",
+      "task": "implement2-ledger-r4",
+      "repeat": 4,
+      "condition": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0251-implement2-portfolio-r4-solo-haiku-low",
+      "task": "implement2-portfolio-r4",
+      "repeat": 4,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0252-implement2-route-r4-direct-luna-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0253-implement2-route-r4-hydrogen-low-plans-haiku-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0254-implement2-route-r4-luna-low-plans-hydrogen-low",
+      "task": "implement2-route-r4",
+      "repeat": 4,
+      "condition": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0255-implement2-packages-r4-opus-low-plans-haiku-low",
+      "task": "implement2-packages-r4",
+      "repeat": 4,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "direct-luna-low",
+      "planner": "none",
+      "coder": "luna-low"
+    },
+    {
+      "id": "direct-haiku-low",
+      "planner": "none",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "direct-hydrogen-low",
+      "planner": "none",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "luna-low-plans-haiku-low",
+      "planner": "luna-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "luna-low-plans-hydrogen-low",
+      "planner": "luna-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "haiku-low-plans-luna-low",
+      "planner": "haiku-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "haiku-low-plans-hydrogen-low",
+      "planner": "haiku-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "hydrogen-low-plans-luna-low",
+      "planner": "hydrogen-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "hydrogen-low-plans-haiku-low",
+      "planner": "hydrogen-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    }
+  ],
+  "task_hashes": {
+    "implement2-ledger-r1": "7d72915be4ae1d0dce784dc20db024df329c5093a971c19810403347e894273b",
+    "implement2-route-r1": "c49897947a1fe9b824d3ec545cffd37abffbc057fce821a31963ed4b1f65a84f",
+    "implement2-packages-r1": "98cd64ab962237c68903f2870805628e39206bc74e9eb3793171cce84b79e0d5",
+    "implement2-portfolio-r1": "bf2529ddb689b776b61e63142ae69afb999f04febd461593b5ce428f62dd7a6c",
+    "implement2-portfolio-r2": "4b3a01c13abadf3c2dc1b44c7747b8a8ce05346a21202fb3dfd5c130b1a974cb",
+    "implement2-route-r2": "3f14e52721e180badc79994e4b2eeacf3fdb422eb23fc6caeca88dd93d5aea4c",
+    "implement2-ledger-r2": "a25c75b2cff082e71058c787565bac724b724a223e8e9d18f5673080a0608567",
+    "implement2-packages-r2": "df562d511536ccd0a80fdcbfb420572a3aebc8d0f3ddadeec3f1e5b698102b3e",
+    "implement2-ledger-r3": "fab3b3066e3dae07fa1422dab0b96a1811f82fdbcc2ef7dc77d5253775dc9026",
+    "implement2-packages-r3": "ab46d31836bd2e0d1fbb9950da764de3e45ee5eb21533dbb09b1851c211a7c3f",
+    "implement2-portfolio-r3": "8c782d2971c2915842c265f4e61ba673cb80bb591524bc6218481eb27f4eacce",
+    "implement2-route-r3": "c4122903a63ef1471804a82938ec10914fac23cd1ee21ff505a7b3449e05ce88",
+    "implement2-packages-r4": "3b4b3e3d5a71040bce249ec130718db7a52a3e097404081b2ff33a1bd72cc332",
+    "implement2-ledger-r4": "bdd00b1dffd18a8d020762c19bee16d8f4512ab4cc1cdfad7d0bb18cf6a55f49",
+    "implement2-portfolio-r4": "1a2ffadd476952b4e3c7f3ad2ddd4db43106a53a5951e6500adeb202451e5221",
+    "implement2-route-r4": "feb6b1e27ad209dc90b8cb5439d99a20c144a9b937cd4fc8ccab1001106dccb0"
+  },
+  "runtime": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\measurement-b36474e3b3be",
+  "database": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\measurement-b36474e3b3be\\state.sqlite3",
+  "deadline": "2026-12-09T16:00:00+00:00",
+  "initial_start": "2026-12-04T14:59:22.359687+00:00",
+  "initial_end": "2026-12-04T22:59:22.359687+00:00",
+  "daily_window": "03:00-11:00 America/New_York",
+  "repeats": 4,
+  "max_parallel_calls": 2,
+  "max_parallel_per_provider": 1,
+  "max_workflow_tokens": 300000,
+  "max_workflow_active_seconds": 480,
+  "daily_tokens_per_provider": 5000000,
+  "campaign_tokens_per_provider": 8000000,
+  "daily_requests_per_provider": 300,
+  "campaign_requests_per_provider": 300,
+  "quota_ceiling": 80,
+  "quota_poll_seconds": 1800,
+  "billing": "subscription-only",
+  "memory": "off; fresh invocation per stage; own trial plan only",
+  "pipeline": "exactly plan then code; solo uses same model/effort for both; no repair/resampling",
+  "scope": "coding only; full six-by-six plan/code factorial including same-model effort controls; mutable-alias native-CLI experiment",
+  "unknown_policy": "never replay; retain full reservation; verified unit cleanup then 1h cooldown on first transport uncertainty, second requires attention",
+  "armed": false,
+  "tier": "opus",
+  "task_suite": "compact-implement-2",
+  "output": {
+    "plan": 8192,
+    "code": 8192
+  },
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 5000000,
+    "google-subscription": 5000000,
+    "claude-subscription": 4000000
+  },
+  "operator_pause": "a PAUSE-<provider> file in the campaign folder stops new calls for that provider",
+  "plan_hash": "556bdeb2c494dc94be911ecc7a3aeca9e19d7fdd09c34157b6195a6315e88ebd"
+}

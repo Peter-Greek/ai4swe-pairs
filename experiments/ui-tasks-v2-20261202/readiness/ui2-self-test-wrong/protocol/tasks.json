@@ -1,0 +1,2691 @@
+{
+  "b2-invoices-cal": {
+    "id": "b2-invoices-cal",
+    "domain": "browser",
+    "goal": "On the invoice site, reconcile customer Birch Labs. For each of that customer's invoices take its highest-numbered revision whose state is approved; draft and disputed revisions never replace an approved one. Exclude an invoice that has no approved revision, and exclude an invoice whose list contains a void revision numbered higher than that approved revision (it was cancelled); a void revision older than the approved one does not matter. Then open the Reconcile page and submit: invoices = the included invoice IDs in ascending order, each followed by @ and the chosen revision number, joined by commas without spaces (example: INV-104@2,INV-311@1); total = the sum of the chosen revisions' amounts as an integer; count = the number of included invoices. Submit once you are sure; the last submission counts. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "invoices",
+      "instance": "b2-invoices-cal",
+      "data": {
+        "family": "invoices",
+        "title": "Northwind invoices",
+        "customers": [
+          "Birch Labs",
+          "Acme Tools",
+          "Elm Studio",
+          "Fjord Ships"
+        ],
+        "target": "Birch Labs",
+        "records": [
+          {
+            "id": "INV-129",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 920,
+                "state": "approved",
+                "updated": "2026-11-13"
+              },
+              {
+                "rev": 2,
+                "amount": 495,
+                "state": "void",
+                "updated": "2026-11-16"
+              }
+            ]
+          },
+          {
+            "id": "INV-132",
+            "customer": "Fjord Ships",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 330,
+                "state": "approved",
+                "updated": "2026-11-14"
+              },
+              {
+                "rev": 2,
+                "amount": 700,
+                "state": "disputed",
+                "updated": "2026-11-16"
+              }
+            ]
+          },
+          {
+            "id": "INV-154",
+            "customer": "Fjord Ships",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 475,
+                "state": "approved",
+                "updated": "2026-11-08"
+              },
+              {
+                "rev": 2,
+                "amount": 75,
+                "state": "approved",
+                "updated": "2026-11-09"
+              },
+              {
+                "rev": 3,
+                "amount": 895,
+                "state": "draft",
+                "updated": "2026-11-12"
+              }
+            ]
+          },
+          {
+            "id": "INV-193",
+            "customer": "Acme Tools",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 380,
+                "state": "approved",
+                "updated": "2026-11-06"
+              }
+            ]
+          },
+          {
+            "id": "INV-317",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 850,
+                "state": "approved",
+                "updated": "2026-11-12"
+              },
+              {
+                "rev": 2,
+                "amount": 290,
+                "state": "void",
+                "updated": "2026-11-15"
+              }
+            ]
+          },
+          {
+            "id": "INV-355",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 560,
+                "state": "draft",
+                "updated": "2026-11-06"
+              },
+              {
+                "rev": 2,
+                "amount": 505,
+                "state": "approved",
+                "updated": "2026-11-07"
+              },
+              {
+                "rev": 3,
+                "amount": 930,
+                "state": "approved",
+                "updated": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "id": "INV-371",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 565,
+                "state": "approved",
+                "updated": "2026-11-08"
+              }
+            ]
+          },
+          {
+            "id": "INV-420",
+            "customer": "Acme Tools",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 385,
+                "state": "approved",
+                "updated": "2026-11-08"
+              },
+              {
+                "rev": 2,
+                "amount": 585,
+                "state": "approved",
+                "updated": "2026-11-09"
+              },
+              {
+                "rev": 3,
+                "amount": 540,
+                "state": "draft",
+                "updated": "2026-11-10"
+              }
+            ]
+          },
+          {
+            "id": "INV-443",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 410,
+                "state": "draft",
+                "updated": "2026-11-04"
+              },
+              {
+                "rev": 2,
+                "amount": 655,
+                "state": "disputed",
+                "updated": "2026-11-06"
+              }
+            ]
+          },
+          {
+            "id": "INV-478",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 590,
+                "state": "approved",
+                "updated": "2026-11-07"
+              },
+              {
+                "rev": 2,
+                "amount": 865,
+                "state": "disputed",
+                "updated": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "id": "INV-610",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 255,
+                "state": "approved",
+                "updated": "2026-11-08"
+              },
+              {
+                "rev": 2,
+                "amount": 80,
+                "state": "disputed",
+                "updated": "2026-11-11"
+              }
+            ]
+          },
+          {
+            "id": "INV-652",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 350,
+                "state": "void",
+                "updated": "2026-11-07"
+              },
+              {
+                "rev": 2,
+                "amount": 755,
+                "state": "approved",
+                "updated": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "id": "INV-725",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 320,
+                "state": "approved",
+                "updated": "2026-11-10"
+              },
+              {
+                "rev": 2,
+                "amount": 265,
+                "state": "approved",
+                "updated": "2026-11-12"
+              },
+              {
+                "rev": 3,
+                "amount": 800,
+                "state": "draft",
+                "updated": "2026-11-15"
+              }
+            ]
+          },
+          {
+            "id": "INV-782",
+            "customer": "Acme Tools",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 110,
+                "state": "approved",
+                "updated": "2026-11-11"
+              },
+              {
+                "rev": 2,
+                "amount": 115,
+                "state": "approved",
+                "updated": "2026-11-13"
+              },
+              {
+                "rev": 3,
+                "amount": 870,
+                "state": "draft",
+                "updated": "2026-11-16"
+              }
+            ]
+          },
+          {
+            "id": "INV-815",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 460,
+                "state": "void",
+                "updated": "2026-11-04"
+              },
+              {
+                "rev": 2,
+                "amount": 570,
+                "state": "approved",
+                "updated": "2026-11-05"
+              }
+            ]
+          }
+        ],
+        "page_size": 6
+      }
+    },
+    "expected": {
+      "submission": {
+        "invoices": "INV-355@3,INV-610@1,INV-725@2,INV-815@2",
+        "total": "2020",
+        "count": "4"
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "b2-shop-cal": {
+    "id": "b2-shop-cal",
+    "domain": "browser",
+    "goal": "Buy one monitor and one cable for a laptop whose only video port is USB-C. The monitor must be \"In stock\", rated at least 4.2 and priced at most $340; among those choose the cheapest (ties: lowest product ID). The cable must be \"In stock\" and connect USB-C to that monitor's video input, which is shown on the monitor's detail page; choose the cheapest such cable (ties: lowest ID). Read the Promotions page and apply the one coupon that gives this cart the largest discount among the coupons whose conditions it meets. Check out with Standard shipping and place exactly one order containing only these two items. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "shop",
+      "instance": "b2-shop-cal",
+      "data": {
+        "family": "shop",
+        "title": "Northwind hardware store",
+        "monitors": [
+          {
+            "id": "M-24",
+            "name": "Nova 27X",
+            "price": 323,
+            "rating": 3.6,
+            "stock": "Out of stock",
+            "input": "USB-C",
+            "refurbished": true
+          },
+          {
+            "id": "M-25",
+            "name": "Orbit 24K",
+            "price": 405,
+            "rating": 4.2,
+            "stock": "In stock",
+            "input": "HDMI",
+            "refurbished": false
+          },
+          {
+            "id": "M-45",
+            "name": "Vista 27X",
+            "price": 389,
+            "rating": 4.3,
+            "stock": "In stock",
+            "input": "USB-C",
+            "refurbished": true
+          },
+          {
+            "id": "M-54",
+            "name": "Lumen 32X",
+            "price": 220,
+            "rating": 3.8,
+            "stock": "Backorder",
+            "input": "DisplayPort",
+            "refurbished": false
+          },
+          {
+            "id": "M-56",
+            "name": "Vista 32Q",
+            "price": 320,
+            "rating": 4.9,
+            "stock": "In stock",
+            "input": "USB-C",
+            "refurbished": false
+          },
+          {
+            "id": "M-78",
+            "name": "Nova 32Q",
+            "price": 286,
+            "rating": 4.2,
+            "stock": "In stock",
+            "input": "DisplayPort",
+            "refurbished": false
+          },
+          {
+            "id": "M-87",
+            "name": "Vista 24Q",
+            "price": 270,
+            "rating": 3.9,
+            "stock": "In stock",
+            "input": "USB-C",
+            "refurbished": true
+          }
+        ],
+        "cables": [
+          {
+            "id": "C-15",
+            "ends": "USB-A to DisplayPort",
+            "price": 35,
+            "stock": "Out of stock"
+          },
+          {
+            "id": "C-19",
+            "ends": "USB-C to DisplayPort",
+            "price": 27,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-23",
+            "ends": "USB-C to DisplayPort",
+            "price": 33,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-29",
+            "ends": "USB-C to DisplayPort",
+            "price": 14,
+            "stock": "Out of stock"
+          },
+          {
+            "id": "C-48",
+            "ends": "USB-A to DisplayPort",
+            "price": 17,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-55",
+            "ends": "USB-C to HDMI",
+            "price": 27,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-92",
+            "ends": "USB-A to HDMI",
+            "price": 23,
+            "stock": "In stock"
+          }
+        ],
+        "coupons": [
+          {
+            "code": "TAKE25",
+            "kind": "fixed",
+            "value": 25,
+            "minimum": 240
+          },
+          {
+            "code": "CABLE6",
+            "kind": "cable",
+            "value": 6,
+            "minimum": 0
+          },
+          {
+            "code": "NEWMON20",
+            "kind": "monitor",
+            "value": 20,
+            "minimum": 240
+          },
+          {
+            "code": "SAVE10",
+            "kind": "percent",
+            "value": 10,
+            "minimum": 240
+          }
+        ],
+        "rating": 4.2,
+        "budget": 340,
+        "laptop_port": "USB-C"
+      }
+    },
+    "expected": {
+      "orders": [
+        {
+          "items": [
+            "C-19",
+            "M-78"
+          ],
+          "coupon": "SAVE10",
+          "shipping": "Standard"
+        }
+      ]
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "b2-calendar-cal": {
+    "id": "b2-calendar-cal",
+    "domain": "browser",
+    "goal": "Book a 90-minute meeting titled \"Hiring panel\" for Ben Okafor, Chen Wei, Dana Kim. It may be on Monday 2026-12-07 or Tuesday 2026-12-08, must start on the hour or half hour no earlier than 09:00 and end by 17:00. It must not overlap any attendee's busy block (shown on each person's page) or the room's existing bookings (shown on each room's page); a meeting may start exactly when a block ends or end exactly when one starts. The room needs at least 3 seats and a projector. Choose the earliest feasible start (any Monday time is earlier than Tuesday); if several rooms fit that start, choose the one with the fewest seats, then the lowest room ID. Use the New booking form: enter the exact title, choose day, start, duration and room, tick exactly the three attendees, and submit. Create exactly one booking. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "calendar",
+      "instance": "b2-calendar-cal",
+      "data": {
+        "family": "calendar",
+        "title": "Northwind room booking",
+        "people": [
+          {
+            "id": "p1",
+            "name": "Ana Ruiz",
+            "busy": [
+              {
+                "day": "2026-12-07",
+                "start": "09:00",
+                "end": "09:30",
+                "what": "Standup"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "13:30",
+                "end": "14:00",
+                "what": "Focus time"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "15:00",
+                "end": "15:30",
+                "what": "Training"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "14:00",
+                "end": "15:00",
+                "what": "Review"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "15:00",
+                "end": "16:00",
+                "what": "1:1"
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "name": "Ben Okafor",
+            "busy": [
+              {
+                "day": "2026-12-07",
+                "start": "15:00",
+                "end": "15:30",
+                "what": "Training"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "09:30",
+                "end": "10:30",
+                "what": "Focus time"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "10:30",
+                "end": "12:00",
+                "what": "Standup"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "13:00",
+                "end": "13:30",
+                "what": "Standup"
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "name": "Chen Wei",
+            "busy": [
+              {
+                "day": "2026-12-07",
+                "start": "11:30",
+                "end": "12:30",
+                "what": "Review"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "13:00",
+                "end": "14:30",
+                "what": "Standup"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "13:00",
+                "end": "14:30",
+                "what": "Training"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "11:00",
+                "end": "11:30",
+                "what": "1:1"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "12:00",
+                "end": "13:00",
+                "what": "Review"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "13:00",
+                "end": "14:00",
+                "what": "Review"
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "name": "Dana Kim",
+            "busy": [
+              {
+                "day": "2026-12-07",
+                "start": "09:30",
+                "end": "10:00",
+                "what": "Interview"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "11:00",
+                "end": "12:30",
+                "what": "Review"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "11:30",
+                "end": "13:00",
+                "what": "Interview"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "13:00",
+                "end": "14:00",
+                "what": "1:1"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "15:00",
+                "end": "16:00",
+                "what": "Review"
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "name": "Eli Moss",
+            "busy": [
+              {
+                "day": "2026-12-07",
+                "start": "09:00",
+                "end": "10:00",
+                "what": "Standup"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "15:00",
+                "end": "15:30",
+                "what": "Training"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "09:30",
+                "end": "10:30",
+                "what": "Review"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "11:00",
+                "end": "12:30",
+                "what": "Standup"
+              }
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "R1",
+            "name": "Cedar",
+            "seats": 5,
+            "projector": false,
+            "bookings": [
+              {
+                "day": "2026-12-07",
+                "start": "09:30",
+                "end": "11:30"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "11:00",
+                "end": "12:00"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "12:30",
+                "end": "14:30"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "13:30",
+                "end": "14:00"
+              }
+            ]
+          },
+          {
+            "id": "R2",
+            "name": "Maple",
+            "seats": 6,
+            "projector": true,
+            "bookings": [
+              {
+                "day": "2026-12-07",
+                "start": "12:30",
+                "end": "14:30"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "13:30",
+                "end": "14:00"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "14:30",
+                "end": "15:00"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "12:30",
+                "end": "14:30"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "13:30",
+                "end": "15:30"
+              }
+            ]
+          },
+          {
+            "id": "R3",
+            "name": "Oak",
+            "seats": 8,
+            "projector": true,
+            "bookings": [
+              {
+                "day": "2026-12-07",
+                "start": "12:30",
+                "end": "13:30"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "13:00",
+                "end": "14:00"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "10:00",
+                "end": "10:30"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "10:00",
+                "end": "12:00"
+              }
+            ]
+          },
+          {
+            "id": "R4",
+            "name": "Pine",
+            "seats": 2,
+            "projector": false,
+            "bookings": [
+              {
+                "day": "2026-12-07",
+                "start": "12:00",
+                "end": "14:00"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "13:00",
+                "end": "14:00"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "15:30",
+                "end": "16:30"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "13:00",
+                "end": "14:00"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "15:00",
+                "end": "16:00"
+              }
+            ]
+          },
+          {
+            "id": "R5",
+            "name": "Elm",
+            "seats": 4,
+            "projector": true,
+            "bookings": [
+              {
+                "day": "2026-12-07",
+                "start": "14:00",
+                "end": "16:00"
+              },
+              {
+                "day": "2026-12-07",
+                "start": "14:30",
+                "end": "16:30"
+              },
+              {
+                "day": "2026-12-08",
+                "start": "14:30",
+                "end": "15:30"
+              }
+            ]
+          }
+        ],
+        "attendees": [
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "duration": 90,
+        "meeting": "Hiring panel",
+        "days": [
+          "2026-12-07",
+          "2026-12-08"
+        ]
+      }
+    },
+    "expected": {
+      "bookings": [
+        {
+          "title": "Hiring panel",
+          "day": "2026-12-07",
+          "start": "15:30",
+          "duration": "90",
+          "room": "R2",
+          "attendees": [
+            "p2",
+            "p3",
+            "p4"
+          ]
+        }
+      ]
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "b2-tickets-cal": {
+    "id": "b2-tickets-cal",
+    "domain": "browser",
+    "goal": "Today is 2026-12-08. Triage product Comet in the support queue. A ticket qualifies when its product is Comet, its status is Open or Pending, and its most recent message (the last row of its history) has the tag outage. Set every qualifying ticket to priority P1 and assign it to today's on-call engineer for Comet (see the On-call page). Do not change any status. Every other ticket must stay exactly as it is. Save each edited ticket with its Save button. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "tickets",
+      "instance": "b2-tickets-cal",
+      "data": {
+        "family": "tickets",
+        "title": "Northwind support",
+        "product": "Comet",
+        "records": [
+          {
+            "id": "T-105",
+            "product": "Comet",
+            "subject": "Dashboard issue",
+            "status": "Closed",
+            "priority": "P3",
+            "assignee": "Grace Lin",
+            "history": [
+              {
+                "time": "12-06 10:20",
+                "sender": "Customer",
+                "tag": "bug",
+                "text": "Wrong timezone in emails"
+              },
+              {
+                "time": "12-07 09:40",
+                "sender": "Support",
+                "tag": "outage",
+                "text": "Service is down for every user"
+              }
+            ]
+          },
+          {
+            "id": "T-203",
+            "product": "Comet",
+            "subject": "Billing question",
+            "status": "Open",
+            "priority": "P4",
+            "assignee": "Unassigned",
+            "history": [
+              {
+                "time": "12-06 14:05",
+                "sender": "Support",
+                "tag": "outage",
+                "text": "Service is down for every user"
+              },
+              {
+                "time": "12-07 15:40",
+                "sender": "Customer",
+                "tag": "resolved",
+                "text": "Customer confirms it works again"
+              }
+            ]
+          },
+          {
+            "id": "T-233",
+            "product": "Comet",
+            "subject": "Alert storm",
+            "status": "Pending",
+            "priority": "P2",
+            "assignee": "Ivy Chen",
+            "history": [
+              {
+                "time": "12-06 15:05",
+                "sender": "Customer",
+                "tag": "question",
+                "text": "How do I add a seat?"
+              },
+              {
+                "time": "12-07 16:40",
+                "sender": "Customer",
+                "tag": "outage",
+                "text": "Login page returns 503 for all"
+              }
+            ]
+          },
+          {
+            "id": "T-236",
+            "product": "Comet",
+            "subject": "Access problem",
+            "status": "Pending",
+            "priority": "P4",
+            "assignee": "Grace Lin",
+            "history": [
+              {
+                "time": "12-06 17:20",
+                "sender": "Customer",
+                "tag": "bug",
+                "text": "Wrong timezone in emails"
+              },
+              {
+                "time": "12-07 14:05",
+                "sender": "Customer",
+                "tag": "outage",
+                "text": "Service is down for every user"
+              }
+            ]
+          },
+          {
+            "id": "T-381",
+            "product": "Beacon",
+            "subject": "Alert storm",
+            "status": "Pending",
+            "priority": "P3",
+            "assignee": "Unassigned",
+            "history": [
+              {
+                "time": "12-06 08:40",
+                "sender": "Support",
+                "tag": "outage",
+                "text": "Complete outage in the EU region"
+              },
+              {
+                "time": "12-07 17:20",
+                "sender": "Support",
+                "tag": "resolved",
+                "text": "Customer confirms it works again"
+              }
+            ]
+          },
+          {
+            "id": "T-430",
+            "product": "Beacon",
+            "subject": "Alert storm",
+            "status": "Open",
+            "priority": "P3",
+            "assignee": "Grace Lin",
+            "history": [
+              {
+                "time": "12-06 15:40",
+                "sender": "Support",
+                "tag": "question",
+                "text": "Where is the audit log?"
+              },
+              {
+                "time": "12-07 12:20",
+                "sender": "Support",
+                "tag": "bug",
+                "text": "Report total off by one"
+              }
+            ]
+          },
+          {
+            "id": "T-486",
+            "product": "Atlas",
+            "subject": "Billing question",
+            "status": "Pending",
+            "priority": "P3",
+            "assignee": "Unassigned",
+            "history": [
+              {
+                "time": "12-06 17:20",
+                "sender": "Customer",
+                "tag": "question",
+                "text": "How do I add a seat?"
+              },
+              {
+                "time": "12-07 13:05",
+                "sender": "Support",
+                "tag": "bug",
+                "text": "Wrong timezone in emails"
+              }
+            ]
+          },
+          {
+            "id": "T-722",
+            "product": "Beacon",
+            "subject": "Sync failure",
+            "status": "Open",
+            "priority": "P4",
+            "assignee": "Hugo Diaz",
+            "history": [
+              {
+                "time": "12-06 13:40",
+                "sender": "Support",
+                "tag": "bug",
+                "text": "Report total off by one"
+              },
+              {
+                "time": "12-07 13:40",
+                "sender": "Support",
+                "tag": "outage",
+                "text": "Login page returns 503 for all"
+              }
+            ]
+          },
+          {
+            "id": "T-724",
+            "product": "Beacon",
+            "subject": "Slow pages",
+            "status": "Open",
+            "priority": "P3",
+            "assignee": "Grace Lin",
+            "history": [
+              {
+                "time": "12-06 14:20",
+                "sender": "Support",
+                "tag": "question",
+                "text": "How do I add a seat?"
+              },
+              {
+                "time": "12-07 13:20",
+                "sender": "Customer",
+                "tag": "bug",
+                "text": "Report total off by one"
+              }
+            ]
+          },
+          {
+            "id": "T-727",
+            "product": "Comet",
+            "subject": "Alert storm",
+            "status": "Open",
+            "priority": "P2",
+            "assignee": "Unassigned",
+            "history": [
+              {
+                "time": "12-06 11:40",
+                "sender": "Customer",
+                "tag": "question",
+                "text": "How do I add a seat?"
+              },
+              {
+                "time": "12-07 17:05",
+                "sender": "Support",
+                "tag": "outage",
+                "text": "Login page returns 503 for all"
+              }
+            ]
+          },
+          {
+            "id": "T-795",
+            "product": "Comet",
+            "subject": "Alert storm",
+            "status": "Open",
+            "priority": "P3",
+            "assignee": "Ivy Chen",
+            "history": [
+              {
+                "time": "12-06 14:20",
+                "sender": "Customer",
+                "tag": "question",
+                "text": "Where is the audit log?"
+              },
+              {
+                "time": "12-07 09:05",
+                "sender": "Support",
+                "tag": "bug",
+                "text": "Report total off by one"
+              }
+            ]
+          },
+          {
+            "id": "T-968",
+            "product": "Beacon",
+            "subject": "Access problem",
+            "status": "Closed",
+            "priority": "P3",
+            "assignee": "Grace Lin",
+            "history": [
+              {
+                "time": "12-06 10:20",
+                "sender": "Customer",
+                "tag": "bug",
+                "text": "Wrong timezone in emails"
+              },
+              {
+                "time": "12-07 13:40",
+                "sender": "Support",
+                "tag": "outage",
+                "text": "Service is down for every user"
+              }
+            ]
+          }
+        ],
+        "oncall": [
+          {
+            "date": "2026-12-07",
+            "product": "Atlas",
+            "engineer": "Ivy Chen"
+          },
+          {
+            "date": "2026-12-07",
+            "product": "Beacon",
+            "engineer": "Jonas Berg"
+          },
+          {
+            "date": "2026-12-07",
+            "product": "Comet",
+            "engineer": "Kemi Ade"
+          },
+          {
+            "date": "2026-12-08",
+            "product": "Atlas",
+            "engineer": "Hugo Diaz"
+          },
+          {
+            "date": "2026-12-08",
+            "product": "Beacon",
+            "engineer": "Grace Lin"
+          },
+          {
+            "date": "2026-12-08",
+            "product": "Comet",
+            "engineer": "Jonas Berg"
+          },
+          {
+            "date": "2026-12-09",
+            "product": "Atlas",
+            "engineer": "Grace Lin"
+          },
+          {
+            "date": "2026-12-09",
+            "product": "Beacon",
+            "engineer": "Ivy Chen"
+          },
+          {
+            "date": "2026-12-09",
+            "product": "Comet",
+            "engineer": "Liam Park"
+          }
+        ],
+        "today": "2026-12-08",
+        "page_size": 6,
+        "engineers": [
+          "Grace Lin",
+          "Hugo Diaz",
+          "Ivy Chen",
+          "Jonas Berg",
+          "Kemi Ade",
+          "Liam Park"
+        ]
+      }
+    },
+    "expected": {
+      "tickets": {
+        "T-105": {
+          "priority": "P3",
+          "assignee": "Grace Lin",
+          "status": "Closed"
+        },
+        "T-203": {
+          "priority": "P4",
+          "assignee": "Unassigned",
+          "status": "Open"
+        },
+        "T-233": {
+          "priority": "P1",
+          "assignee": "Jonas Berg",
+          "status": "Pending"
+        },
+        "T-236": {
+          "priority": "P1",
+          "assignee": "Jonas Berg",
+          "status": "Pending"
+        },
+        "T-381": {
+          "priority": "P3",
+          "assignee": "Unassigned",
+          "status": "Pending"
+        },
+        "T-430": {
+          "priority": "P3",
+          "assignee": "Grace Lin",
+          "status": "Open"
+        },
+        "T-486": {
+          "priority": "P3",
+          "assignee": "Unassigned",
+          "status": "Pending"
+        },
+        "T-722": {
+          "priority": "P4",
+          "assignee": "Hugo Diaz",
+          "status": "Open"
+        },
+        "T-724": {
+          "priority": "P3",
+          "assignee": "Grace Lin",
+          "status": "Open"
+        },
+        "T-727": {
+          "priority": "P1",
+          "assignee": "Jonas Berg",
+          "status": "Open"
+        },
+        "T-795": {
+          "priority": "P3",
+          "assignee": "Ivy Chen",
+          "status": "Open"
+        },
+        "T-968": {
+          "priority": "P3",
+          "assignee": "Grace Lin",
+          "status": "Closed"
+        }
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "d2-release-cal": {
+    "id": "d2-release-cal",
+    "domain": "desktop",
+    "goal": "In the Release desktop application, tick exactly one file per document in the Files tab: the highest revision of that document that is approved, after applying the Review notes tab (a withdrawn approval no longer counts; a note can also approve a revision). Documents with no approved revision get no file. The file list scrolls. Then click Publish selection. The last publish counts and the ticks must still match it. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "release",
+      "instance": "d2-release-cal",
+      "data": {
+        "family": "release",
+        "files": [
+          {
+            "name": "alpha-r1.txt",
+            "doc": "alpha",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-06"
+          },
+          {
+            "name": "beta-r1.txt",
+            "doc": "beta",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-03"
+          },
+          {
+            "name": "beta-r2.txt",
+            "doc": "beta",
+            "rev": 2,
+            "state": "rejected",
+            "updated": "2026-11-05"
+          },
+          {
+            "name": "beta-r3.txt",
+            "doc": "beta",
+            "rev": 3,
+            "state": "approved",
+            "updated": "2026-11-06"
+          },
+          {
+            "name": "epsilon-r1.txt",
+            "doc": "epsilon",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-10"
+          },
+          {
+            "name": "gamma-r1.txt",
+            "doc": "gamma",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-06"
+          },
+          {
+            "name": "gamma-r2.txt",
+            "doc": "gamma",
+            "rev": 2,
+            "state": "rejected",
+            "updated": "2026-11-08"
+          },
+          {
+            "name": "gamma-r3.txt",
+            "doc": "gamma",
+            "rev": 3,
+            "state": "draft",
+            "updated": "2026-11-09"
+          },
+          {
+            "name": "zeta-r1.txt",
+            "doc": "zeta",
+            "rev": 1,
+            "state": "rejected",
+            "updated": "2026-11-09"
+          },
+          {
+            "name": "zeta-r2.txt",
+            "doc": "zeta",
+            "rev": 2,
+            "state": "approved",
+            "updated": "2026-11-10"
+          },
+          {
+            "name": "zeta-r3.txt",
+            "doc": "zeta",
+            "rev": 3,
+            "state": "approved",
+            "updated": "2026-11-11"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "withdraw",
+            "file": "beta-r3.txt"
+          },
+          {
+            "kind": "approve",
+            "file": "gamma-r3.txt"
+          }
+        ],
+        "note_text": "Review notes (newest last)\n\n2026-11-18  Release manager: only approved revisions may ship.\n2026-11-21  Security review: the approval of beta-r3.txt is withdrawn; treat it as not approved.\n2026-11-22  QA lead: gamma-r3.txt passed review and is now approved, although the file list still says draft.\n2026-11-23  Release manager: publish one file per document; skip documents with nothing approved."
+      },
+      "layout": {
+        "title": "Release manager",
+        "tabs": [
+          {
+            "id": "tab-0",
+            "label": "Files",
+            "x": 30,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-1",
+            "label": "Review notes",
+            "x": 290,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          }
+        ],
+        "tab_ids": [
+          "files",
+          "notes"
+        ],
+        "widgets": [
+          {
+            "kind": "table",
+            "tab": "files",
+            "id": "files",
+            "x": 30,
+            "y": 150,
+            "row_h": 52,
+            "visible": 8,
+            "columns": [
+              [
+                "File",
+                330
+              ],
+              [
+                "Revision",
+                160
+              ],
+              [
+                "State",
+                200
+              ],
+              [
+                "Updated",
+                220
+              ]
+            ],
+            "rows": [
+              [
+                "alpha-r1.txt",
+                "1",
+                "approved",
+                "2026-11-06"
+              ],
+              [
+                "beta-r1.txt",
+                "1",
+                "approved",
+                "2026-11-03"
+              ],
+              [
+                "beta-r2.txt",
+                "2",
+                "rejected",
+                "2026-11-05"
+              ],
+              [
+                "beta-r3.txt",
+                "3",
+                "approved",
+                "2026-11-06"
+              ],
+              [
+                "epsilon-r1.txt",
+                "1",
+                "approved",
+                "2026-11-10"
+              ],
+              [
+                "gamma-r1.txt",
+                "1",
+                "approved",
+                "2026-11-06"
+              ],
+              [
+                "gamma-r2.txt",
+                "2",
+                "rejected",
+                "2026-11-08"
+              ],
+              [
+                "gamma-r3.txt",
+                "3",
+                "draft",
+                "2026-11-09"
+              ],
+              [
+                "zeta-r1.txt",
+                "1",
+                "rejected",
+                "2026-11-09"
+              ],
+              [
+                "zeta-r2.txt",
+                "2",
+                "approved",
+                "2026-11-10"
+              ],
+              [
+                "zeta-r3.txt",
+                "3",
+                "approved",
+                "2026-11-11"
+              ]
+            ],
+            "check": true
+          },
+          {
+            "kind": "button",
+            "tab": "files",
+            "id": "publish",
+            "label": "Publish selection",
+            "action": "publish",
+            "x": 40,
+            "y": 638,
+            "w": 320,
+            "h": 58
+          },
+          {
+            "kind": "status",
+            "tab": "files",
+            "id": "status",
+            "x": 400,
+            "y": 652
+          },
+          {
+            "kind": "text",
+            "tab": "notes",
+            "id": "notes",
+            "text": "Review notes (newest last)\n\n2026-11-18  Release manager: only approved revisions may ship.\n2026-11-21  Security review: the approval of beta-r3.txt is withdrawn; treat it as not approved.\n2026-11-22  QA lead: gamma-r3.txt passed review and is now approved, although the file list still says draft.\n2026-11-23  Release manager: publish one file per document; skip documents with nothing approved.",
+            "x": 30,
+            "y": 150,
+            "w": 1500,
+            "h": 360
+          }
+        ]
+      }
+    },
+    "expected": {
+      "action": "publish",
+      "values": {
+        "files": [
+          "alpha-r1.txt",
+          "beta-r1.txt",
+          "epsilon-r1.txt",
+          "gamma-r3.txt",
+          "zeta-r3.txt"
+        ]
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "d2-ledger-cal": {
+    "id": "d2-ledger-cal",
+    "domain": "desktop",
+    "goal": "In the Ledger desktop application, compute each account's closing balance by replaying the Transfers tab under the Rules tab (the transfer list scrolls). Enter each closing balance as a whole number without separators in the Close books tab and click Post balances. The last post counts and the fields must still match it. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "ledger",
+      "instance": "d2-ledger-cal",
+      "data": {
+        "family": "ledger",
+        "accounts": [
+          "Ash",
+          "Birch",
+          "Cedar",
+          "Dune"
+        ],
+        "opening": {
+          "Ash": 90,
+          "Birch": 155,
+          "Cedar": 140,
+          "Dune": 40
+        },
+        "rows": [
+          {
+            "id": "T21",
+            "from": "Ash",
+            "to": "Dune",
+            "amount": 15,
+            "note": ""
+          },
+          {
+            "id": "T69",
+            "from": "Birch",
+            "to": "Dune",
+            "amount": 85,
+            "note": ""
+          },
+          {
+            "id": "T42",
+            "from": "Dune",
+            "to": "Ash",
+            "amount": 35,
+            "note": ""
+          },
+          {
+            "id": "T18",
+            "from": "Ash",
+            "to": "Cedar",
+            "amount": 10,
+            "note": ""
+          },
+          {
+            "id": "T82",
+            "from": "Ash",
+            "to": "Dune",
+            "amount": 35,
+            "note": ""
+          },
+          {
+            "id": "T52",
+            "from": "Ash",
+            "to": "Cedar",
+            "amount": 30,
+            "note": ""
+          },
+          {
+            "id": "T79",
+            "from": "Cedar",
+            "to": "Birch",
+            "amount": 10,
+            "note": ""
+          },
+          {
+            "id": "T23",
+            "from": "Birch",
+            "to": "Dune",
+            "amount": 85,
+            "note": ""
+          },
+          {
+            "id": "T28",
+            "from": "Birch",
+            "to": "Ash",
+            "amount": 30,
+            "note": ""
+          },
+          {
+            "id": "T42",
+            "from": "Dune",
+            "to": "Ash",
+            "amount": 35,
+            "note": ""
+          },
+          {
+            "id": "T40",
+            "from": "Cedar",
+            "to": "Dune",
+            "amount": 30,
+            "note": ""
+          },
+          {
+            "id": "T57",
+            "from": "Dune",
+            "to": "Cedar",
+            "amount": 70,
+            "note": ""
+          },
+          {
+            "id": "T68",
+            "from": "Dune",
+            "to": "Ash",
+            "amount": 15,
+            "note": "reversal of T21"
+          },
+          {
+            "id": "T29",
+            "from": "Dune",
+            "to": "Cedar",
+            "amount": 45,
+            "note": ""
+          },
+          {
+            "id": "T25",
+            "from": "Dune",
+            "to": "Cedar",
+            "amount": 115,
+            "note": ""
+          }
+        ],
+        "rules_text": "Opening balances: Ash 90, Birch 155, Cedar 140, Dune 40\n\nProcess the transfers from top to bottom, one at a time.\nA row whose ID already appeared above it is a duplicate: ignore it.\nIf the sender's current balance is lower than the amount, reject the row: nothing changes.\nA row noted \"reversal of T..\" is an ordinary transfer (same funds rule), except that it is ignored when the\ntransfer it reverses was rejected or never appeared above it.\nBalances are whole numbers and never negative."
+      },
+      "layout": {
+        "title": "Ledger",
+        "tabs": [
+          {
+            "id": "tab-0",
+            "label": "Transfers",
+            "x": 30,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-1",
+            "label": "Rules",
+            "x": 290,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-2",
+            "label": "Close books",
+            "x": 550,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          }
+        ],
+        "tab_ids": [
+          "transfers",
+          "rules",
+          "close"
+        ],
+        "widgets": [
+          {
+            "kind": "table",
+            "tab": "transfers",
+            "id": "transfers",
+            "x": 30,
+            "y": 150,
+            "row_h": 52,
+            "visible": 8,
+            "columns": [
+              [
+                "ID",
+                140
+              ],
+              [
+                "From",
+                180
+              ],
+              [
+                "To",
+                180
+              ],
+              [
+                "Amount",
+                160
+              ],
+              [
+                "Note",
+                300
+              ]
+            ],
+            "rows": [
+              [
+                "T21",
+                "Ash",
+                "Dune",
+                "15",
+                ""
+              ],
+              [
+                "T69",
+                "Birch",
+                "Dune",
+                "85",
+                ""
+              ],
+              [
+                "T42",
+                "Dune",
+                "Ash",
+                "35",
+                ""
+              ],
+              [
+                "T18",
+                "Ash",
+                "Cedar",
+                "10",
+                ""
+              ],
+              [
+                "T82",
+                "Ash",
+                "Dune",
+                "35",
+                ""
+              ],
+              [
+                "T52",
+                "Ash",
+                "Cedar",
+                "30",
+                ""
+              ],
+              [
+                "T79",
+                "Cedar",
+                "Birch",
+                "10",
+                ""
+              ],
+              [
+                "T23",
+                "Birch",
+                "Dune",
+                "85",
+                ""
+              ],
+              [
+                "T28",
+                "Birch",
+                "Ash",
+                "30",
+                ""
+              ],
+              [
+                "T42",
+                "Dune",
+                "Ash",
+                "35",
+                ""
+              ],
+              [
+                "T40",
+                "Cedar",
+                "Dune",
+                "30",
+                ""
+              ],
+              [
+                "T57",
+                "Dune",
+                "Cedar",
+                "70",
+                ""
+              ],
+              [
+                "T68",
+                "Dune",
+                "Ash",
+                "15",
+                "reversal of T21"
+              ],
+              [
+                "T29",
+                "Dune",
+                "Cedar",
+                "45",
+                ""
+              ],
+              [
+                "T25",
+                "Dune",
+                "Cedar",
+                "115",
+                ""
+              ]
+            ],
+            "check": false
+          },
+          {
+            "kind": "text",
+            "tab": "rules",
+            "id": "rules",
+            "text": "Opening balances: Ash 90, Birch 155, Cedar 140, Dune 40\n\nProcess the transfers from top to bottom, one at a time.\nA row whose ID already appeared above it is a duplicate: ignore it.\nIf the sender's current balance is lower than the amount, reject the row: nothing changes.\nA row noted \"reversal of T..\" is an ordinary transfer (same funds rule), except that it is ignored when the\ntransfer it reverses was rejected or never appeared above it.\nBalances are whole numbers and never negative.",
+            "x": 30,
+            "y": 150,
+            "w": 1500,
+            "h": 360
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-ash",
+            "label": "Ash closing",
+            "value": "",
+            "x": 40,
+            "y": 170,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-birch",
+            "label": "Birch closing",
+            "value": "",
+            "x": 40,
+            "y": 250,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-cedar",
+            "label": "Cedar closing",
+            "value": "",
+            "x": 40,
+            "y": 330,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-dune",
+            "label": "Dune closing",
+            "value": "",
+            "x": 40,
+            "y": 410,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "button",
+            "tab": "close",
+            "id": "post",
+            "label": "Post balances",
+            "action": "post",
+            "x": 40,
+            "y": 510,
+            "w": 320,
+            "h": 58
+          },
+          {
+            "kind": "status",
+            "tab": "close",
+            "id": "status",
+            "x": 400,
+            "y": 524
+          }
+        ]
+      }
+    },
+    "expected": {
+      "action": "post",
+      "values": {
+        "balance-ash": "80",
+        "balance-birch": "50",
+        "balance-cedar": "255",
+        "balance-dune": "40"
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "d2-memo-cal": {
+    "id": "d2-memo-cal",
+    "domain": "desktop",
+    "goal": "In the Document desktop application, apply the Change requests tab to the Document properties tab. Apply only Approved requests, in request-number order; a later approved request for the same field overrides an earlier one, and distribution requests add or remove one list. Ignore Rejected and Pending requests and keep every other value as it is. Replace field text completely (no leftover old text). Then click Save document. The last save counts and the fields must still match it. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "memo",
+      "instance": "d2-memo-cal",
+      "data": {
+        "family": "memo",
+        "initial": {
+          "title": "Q4 vendor plan",
+          "owner": "Chen Wei",
+          "due": "2026-12-14",
+          "reviewer": "Ivy Chen",
+          "classification": "Internal",
+          "distribution": [
+            "Engineering",
+            "Support"
+          ]
+        },
+        "requests": [
+          {
+            "number": 1,
+            "field": "reviewer",
+            "change": "Hugo Diaz",
+            "status": "Approved",
+            "by": "Eli Moss"
+          },
+          {
+            "number": 2,
+            "field": "due",
+            "change": "2026-12-25",
+            "status": "Pending",
+            "by": "Ben Okafor"
+          },
+          {
+            "number": 3,
+            "field": "owner",
+            "change": "Eli Moss",
+            "status": "Approved",
+            "by": "Chen Wei"
+          },
+          {
+            "number": 4,
+            "field": "due",
+            "change": "2026-12-25",
+            "status": "Pending",
+            "by": "Chen Wei"
+          },
+          {
+            "number": 5,
+            "field": "distribution",
+            "change": "remove Engineering",
+            "status": "Approved",
+            "by": "Dana Kim"
+          },
+          {
+            "number": 6,
+            "field": "title",
+            "change": "Rollout plan (final)",
+            "status": "Pending",
+            "by": "Ben Okafor"
+          },
+          {
+            "number": 7,
+            "field": "owner",
+            "change": "Farah Aziz",
+            "status": "Approved",
+            "by": "Ana Ruiz"
+          }
+        ],
+        "lists": [
+          "Engineering",
+          "Sales",
+          "Legal",
+          "Support"
+        ],
+        "levels": [
+          "Public",
+          "Internal",
+          "Confidential"
+        ]
+      },
+      "layout": {
+        "title": "Document properties",
+        "tabs": [
+          {
+            "id": "tab-0",
+            "label": "Change requests",
+            "x": 30,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-1",
+            "label": "Document properties",
+            "x": 290,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          }
+        ],
+        "tab_ids": [
+          "requests",
+          "document"
+        ],
+        "widgets": [
+          {
+            "kind": "table",
+            "tab": "requests",
+            "id": "requests",
+            "x": 30,
+            "y": 150,
+            "row_h": 52,
+            "visible": 8,
+            "columns": [
+              [
+                "#",
+                70
+              ],
+              [
+                "Field",
+                200
+              ],
+              [
+                "Requested change",
+                420
+              ],
+              [
+                "Status",
+                180
+              ],
+              [
+                "By",
+                200
+              ]
+            ],
+            "rows": [
+              [
+                "1",
+                "reviewer",
+                "Hugo Diaz",
+                "Approved",
+                "Eli Moss"
+              ],
+              [
+                "2",
+                "due",
+                "2026-12-25",
+                "Pending",
+                "Ben Okafor"
+              ],
+              [
+                "3",
+                "owner",
+                "Eli Moss",
+                "Approved",
+                "Chen Wei"
+              ],
+              [
+                "4",
+                "due",
+                "2026-12-25",
+                "Pending",
+                "Chen Wei"
+              ],
+              [
+                "5",
+                "distribution",
+                "remove Engineering",
+                "Approved",
+                "Dana Kim"
+              ],
+              [
+                "6",
+                "title",
+                "Rollout plan (final)",
+                "Pending",
+                "Ben Okafor"
+              ],
+              [
+                "7",
+                "owner",
+                "Farah Aziz",
+                "Approved",
+                "Ana Ruiz"
+              ]
+            ],
+            "check": false
+          },
+          {
+            "kind": "entry",
+            "tab": "document",
+            "id": "title",
+            "label": "Title",
+            "value": "Q4 vendor plan",
+            "x": 40,
+            "y": 160,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "document",
+            "id": "owner",
+            "label": "Owner",
+            "value": "Chen Wei",
+            "x": 40,
+            "y": 236,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "document",
+            "id": "due",
+            "label": "Due date",
+            "value": "2026-12-14",
+            "x": 40,
+            "y": 312,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "document",
+            "id": "reviewer",
+            "label": "Reviewer",
+            "value": "Ivy Chen",
+            "x": 40,
+            "y": 388,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "radio",
+            "tab": "document",
+            "id": "classification",
+            "label": "Classification",
+            "options": [
+              "Public",
+              "Internal",
+              "Confidential"
+            ],
+            "value": "Internal",
+            "x": 40,
+            "y": 464,
+            "label_w": 230,
+            "option_w": 230,
+            "h": 48
+          },
+          {
+            "kind": "checks",
+            "tab": "document",
+            "id": "distribution",
+            "label": "Distribution",
+            "options": [
+              "Engineering",
+              "Sales",
+              "Legal",
+              "Support"
+            ],
+            "value": [
+              "Engineering",
+              "Support"
+            ],
+            "x": 40,
+            "y": 540,
+            "label_w": 230,
+            "option_w": 230,
+            "h": 48
+          },
+          {
+            "kind": "button",
+            "tab": "document",
+            "id": "save",
+            "label": "Save document",
+            "action": "save",
+            "x": 40,
+            "y": 626,
+            "w": 320,
+            "h": 58
+          },
+          {
+            "kind": "status",
+            "tab": "document",
+            "id": "status",
+            "x": 400,
+            "y": 640
+          }
+        ]
+      }
+    },
+    "expected": {
+      "action": "save",
+      "values": {
+        "title": "Q4 vendor plan",
+        "owner": "Farah Aziz",
+        "due": "2026-12-14",
+        "reviewer": "Hugo Diaz",
+        "classification": "Internal",
+        "distribution": [
+          "Support"
+        ]
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "d2-export-cal": {
+    "id": "d2-export-cal",
+    "domain": "desktop",
+    "goal": "In the Reports desktop application, export only the South rows with exactly the columns Units, Unit price, Revenue (no other column), include the total row, and produce both CSV and Text formats with file name south-q4-82 (no extension; the application adds it). Before exporting, type the South total revenue (sum of units times unit price over its rows, a whole number) into Checked total. Revenue is computed by the application. The sales table scrolls. Then click Export. The last export counts and the options must still match it. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "export",
+      "instance": "d2-export-cal",
+      "data": {
+        "family": "export",
+        "rows": [
+          {
+            "region": "South",
+            "product": "Gloves",
+            "units": 8,
+            "price": 18
+          },
+          {
+            "region": "South",
+            "product": "Rope",
+            "units": 19,
+            "price": 54
+          },
+          {
+            "region": "South",
+            "product": "Cable",
+            "units": 7,
+            "price": 3
+          },
+          {
+            "region": "South",
+            "product": "Drill",
+            "units": 6,
+            "price": 42
+          },
+          {
+            "region": "South",
+            "product": "Rope",
+            "units": 9,
+            "price": 23
+          },
+          {
+            "region": "West",
+            "product": "Paint",
+            "units": 37,
+            "price": 46
+          },
+          {
+            "region": "North",
+            "product": "Rope",
+            "units": 4,
+            "price": 39
+          },
+          {
+            "region": "North",
+            "product": "Rope",
+            "units": 19,
+            "price": 57
+          },
+          {
+            "region": "East",
+            "product": "Cable",
+            "units": 33,
+            "price": 35
+          },
+          {
+            "region": "South",
+            "product": "Paint",
+            "units": 31,
+            "price": 46
+          },
+          {
+            "region": "East",
+            "product": "Tape",
+            "units": 16,
+            "price": 19
+          },
+          {
+            "region": "West",
+            "product": "Tape",
+            "units": 34,
+            "price": 37
+          },
+          {
+            "region": "North",
+            "product": "Bolts",
+            "units": 22,
+            "price": 19
+          }
+        ],
+        "region": "South",
+        "columns": [
+          "Units",
+          "Unit price",
+          "Revenue"
+        ],
+        "filename": "south-q4-82",
+        "all_columns": [
+          "Region",
+          "Product",
+          "Units",
+          "Unit price",
+          "Revenue"
+        ],
+        "regions": [
+          "All",
+          "North",
+          "South",
+          "East",
+          "West"
+        ],
+        "initial": {
+          "region": "All",
+          "columns": [
+            "Region",
+            "Product",
+            "Unit price"
+          ],
+          "total": [],
+          "formats": [
+            "CSV"
+          ],
+          "filename": "report",
+          "checked": ""
+        }
+      },
+      "layout": {
+        "title": "Reports",
+        "tabs": [
+          {
+            "id": "tab-0",
+            "label": "Sales",
+            "x": 30,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-1",
+            "label": "Export",
+            "x": 290,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          }
+        ],
+        "tab_ids": [
+          "sales",
+          "export"
+        ],
+        "widgets": [
+          {
+            "kind": "table",
+            "tab": "sales",
+            "id": "sales",
+            "x": 30,
+            "y": 150,
+            "row_h": 52,
+            "visible": 8,
+            "columns": [
+              [
+                "Region",
+                200
+              ],
+              [
+                "Product",
+                220
+              ],
+              [
+                "Units",
+                160
+              ],
+              [
+                "Unit price",
+                180
+              ]
+            ],
+            "rows": [
+              [
+                "South",
+                "Gloves",
+                "8",
+                "18"
+              ],
+              [
+                "South",
+                "Rope",
+                "19",
+                "54"
+              ],
+              [
+                "South",
+                "Cable",
+                "7",
+                "3"
+              ],
+              [
+                "South",
+                "Drill",
+                "6",
+                "42"
+              ],
+              [
+                "South",
+                "Rope",
+                "9",
+                "23"
+              ],
+              [
+                "West",
+                "Paint",
+                "37",
+                "46"
+              ],
+              [
+                "North",
+                "Rope",
+                "4",
+                "39"
+              ],
+              [
+                "North",
+                "Rope",
+                "19",
+                "57"
+              ],
+              [
+                "East",
+                "Cable",
+                "33",
+                "35"
+              ],
+              [
+                "South",
+                "Paint",
+                "31",
+                "46"
+              ],
+              [
+                "East",
+                "Tape",
+                "16",
+                "19"
+              ],
+              [
+                "West",
+                "Tape",
+                "34",
+                "37"
+              ],
+              [
+                "North",
+                "Bolts",
+                "22",
+                "19"
+              ]
+            ],
+            "check": false
+          },
+          {
+            "kind": "radio",
+            "tab": "export",
+            "id": "region",
+            "label": "Region",
+            "options": [
+              "All",
+              "North",
+              "South",
+              "East",
+              "West"
+            ],
+            "value": "All",
+            "x": 40,
+            "y": 160,
+            "label_w": 230,
+            "option_w": 230,
+            "h": 48
+          },
+          {
+            "kind": "checks",
+            "tab": "export",
+            "id": "columns",
+            "label": "Columns",
+            "options": [
+              "Region",
+              "Product",
+              "Units",
+              "Unit price",
+              "Revenue"
+            ],
+            "value": [
+              "Region",
+              "Product",
+              "Unit price"
+            ],
+            "x": 40,
+            "y": 236,
+            "label_w": 230,
+            "option_w": 210,
+            "h": 48
+          },
+          {
+            "kind": "checks",
+            "tab": "export",
+            "id": "total",
+            "label": "Totals",
+            "options": [
+              "Include total row"
+            ],
+            "value": [],
+            "x": 40,
+            "y": 312,
+            "label_w": 230,
+            "option_w": 230,
+            "h": 48
+          },
+          {
+            "kind": "checks",
+            "tab": "export",
+            "id": "formats",
+            "label": "Formats",
+            "options": [
+              "CSV",
+              "Text"
+            ],
+            "value": [
+              "CSV"
+            ],
+            "x": 40,
+            "y": 388,
+            "label_w": 230,
+            "option_w": 230,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "export",
+            "id": "filename",
+            "label": "File name",
+            "value": "report",
+            "x": 40,
+            "y": 464,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "export",
+            "id": "checked",
+            "label": "Checked total",
+            "value": "",
+            "x": 40,
+            "y": 540,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "button",
+            "tab": "export",
+            "id": "export",
+            "label": "Export",
+            "action": "export",
+            "x": 40,
+            "y": 626,
+            "w": 320,
+            "h": 58
+          },
+          {
+            "kind": "status",
+            "tab": "export",
+            "id": "status",
+            "x": 400,
+            "y": 640
+          }
+        ]
+      }
+    },
+    "expected": {
+      "action": "export",
+      "values": {
+        "region": "South",
+        "columns": [
+          "Units",
+          "Unit price",
+          "Revenue"
+        ],
+        "total": [
+          "Include total row"
+        ],
+        "formats": [
+          "CSV",
+          "Text"
+        ],
+        "filename": "south-q4-82",
+        "checked": "3076"
+      },
+      "artifacts": {
+        "south-q4-82.csv": "Units,Unit price,Revenue\n8,18,144\n19,54,1026\n7,3,21\n6,42,252\n9,23,207\n31,46,1426\n80,,3076\n",
+        "south-q4-82.txt": "Units | Unit price | Revenue\n8 | 18 | 144\n19 | 54 | 1026\n7 | 3 | 21\n6 | 42 | 252\n9 | 23 | 207\n31 | 46 | 1426\n80 |  | 3076\n"
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "stage": "1b",
+  "campaign": "rescreen",
+  "document_sha256": "5beb4cb392a03a0f9115dccf12ba62416463f7367ad910db33272910be4f9aef",
+  "plan_hash": "a35ad7b264762150d2cb36adc9abc00e1fe75ce785ef9400566f43b8314ffb3d",
+  "source_hash": "c7124cda60da6a1975b18a93f04a5aacde26d4fdbec1d48dd5275c06f6f3bed0",
+  "task_suite": "compact-frontier-2",
+  "protocol": "plan-code-v6",
+  "plan_chars": 4000,
+  "band": "rescreen",
+  "families": [
+    "sheet",
+    "sqlmini",
+    "rrule",
+    "perft",
+    "hm"
+  ],
+  "conditions": [
+    "solo-haiku-low"
+  ],
+  "workflows": 15,
+  "instances": [
+    "frontier2-hm-cal1",
+    "frontier2-hm-cal2",
+    "frontier2-hm-cal3",
+    "frontier2-perft-cal1",
+    "frontier2-perft-cal2",
+    "frontier2-perft-cal3",
+    "frontier2-rrule-cal1",
+    "frontier2-rrule-cal2",
+    "frontier2-rrule-cal3",
+    "frontier2-sheet-cal1",
+    "frontier2-sheet-cal2",
+    "frontier2-sheet-cal3",
+    "frontier2-sqlmini-cal1",
+    "frontier2-sqlmini-cal2",
+    "frontier2-sqlmini-cal3"
+  ],
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 6000000,
+    "google-subscription": 6000000,
+    "claude-subscription": 5000000
+  },
+  "model_calls_before_registration": 0,
+  "registered_at_utc": "2026-12-07T12:08:14.578686+00:00",
+  "tier": "frontier2b",
+  "amendment": "frontier2-amendment-1.md",
+  "amendment_sha256": "db38ebd98c8c7ebc3eb0382d3c3a61dc08229abfaeba8e507e220119813cadf5",
+  "code_output_by_model": {
+    "luna-low": 128000,
+    "hydrogen-low": 128000,
+    "haiku-low": 128000
+  },
+  "native_seconds": 2400,
+  "call_lead_seconds": 2700
+}

@@ -1,0 +1,18 @@
+{
+  "state": {
+    "cart": [],
+    "coupon": "",
+    "orders": [
+      {
+        "items": [
+          "M-26",
+          "C-74"
+        ],
+        "coupon": "TAKE25",
+        "shipping": "Standard",
+        "charged": 224
+      }
+    ]
+  },
+  "data_sha256": "8ef253d12e35139f188183d5143b7c1e89781bc21835dfd47a6f148c5f66782d"
+}

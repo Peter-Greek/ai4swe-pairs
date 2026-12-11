@@ -12,7 +12,26 @@ in plan order, with everything the models were sent and returned:
 | `compact-implement-calibration-20261128-v2.jsonl.gz` | 6 | 12 | 6 | 6 |
 | `compact-mid-calibration-20261128.jsonl.gz` | 3 | 6 | 3 | 3 |
 
-Measured total: 960 workflows, 1,871 native calls. Repair has 863 calls because one planning
+December coding campaigns, one file per stage (`<campaign>__<stage>.jsonl.gz`, built by
+`tools/export_december.py` with the same record fields):
+
+| file | workflows | native calls | graded modules | plans |
+| --- | ---: | ---: | ---: | ---: |
+| `coding-opus-tier-20261204__measurement.jsonl.gz` | 256 | 464 | 254 | 208 |
+| `coding-opus-tier-20261204__calibration.jsonl.gz` | 14 | 28 | 13 | 14 |
+| `coding-frontier-tier-20261205__screen.jsonl.gz` | 126 | 252 | 111 | 126 |
+| `coding-frontier2-tier-20261206__screen.jsonl.gz` | 105 | 207 | 72 | 102 |
+| `coding-frontier2-tier-20261206__rescreen.jsonl.gz` (Haiku at 128K) | 15 | 30 | 15 | 15 |
+| `coding-frontier2-tier-20261206__measurement-medium.jsonl.gz` | 64 | 116 | 63 | 52 |
+| `haiku-probe-20261207__full.jsonl.gz` (exploratory) | 4 | 8 | 4 | 4 |
+| `haiku-probe-20261207__nothink.jsonl.gz` (exploratory) | 4 | 8 | 4 | 4 |
+
+December stage entries carry `"outcome_file"` (whether the call's `outcome.json` existed). In the frontier 1
+screen it is `false` for the coding calls of three workflows that ended as `interrupted_native_call` (an
+interrupted session, `0024`, `0056` and `0070`); they are infrastructure losses, not failures. Browser campaigns are not in `outputs/`: their requests, actions and replies are in the run transcripts
+(`experiments/<campaign>/**/runs.tar.gz`).
+
+November measured total: 960 workflows, 1,871 native calls. Repair has 863 calls because one planning
 call ended with unknown usage and its workflow never reached the coding stage. The mid tier has
 48 direct workflows (one call, no plan). Workflows without a graded module ended with an
 output-limit, output-format or unknown failure; their `stages` still hold the returned text

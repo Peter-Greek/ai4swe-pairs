@@ -1,0 +1,113 @@
+{
+  "job_id": "0008-frontier2-sqlmini-r1-solo-hydrogen-low",
+  "status": "passed",
+  "success": true,
+  "failure_kind": null,
+  "active_seconds": 113.5789999999979,
+  "grader_seconds": 3.7660000000032596,
+  "queue_to_finish_seconds": 117.283665,
+  "known_tokens": 82190,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": true,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1275202834,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "syntax-and-semantics": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26500000001396984,
+      "fuel_used": 1329299959,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 48,
+      "passed_cases": 48,
+      "failures": []
+    },
+    "seeded-queries": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26500000001396984,
+      "fuel_used": 1394417627,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 36,
+      "passed_cases": 36,
+      "failures": []
+    },
+    "holdout-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2960000000020955,
+      "fuel_used": 1567723451,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    },
+    "holdout-left-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28099999998812564,
+      "fuel_used": 1478588486,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    },
+    "holdout-mixed": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26500000001396984,
+      "fuel_used": 1324617639,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-07T12:52:32.382044+00:00"
+}

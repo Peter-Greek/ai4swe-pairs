@@ -1,0 +1,111 @@
+{
+  "job_id": "0017-frontier2-rrule-cal1-opus-low-plans-hydrogen-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 67.59399999999732,
+  "grader_seconds": 3.360000000000582,
+  "queue_to_finish_seconds": 78.286923,
+  "known_tokens": 28199,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28099999998812564,
+      "fuel_used": 1452353068,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "syntax-and-edges": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2970000000059372,
+      "fuel_used": 1811720125,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 63,
+      "passed_cases": 60,
+      "failures": [
+        {
+          "id": "edge-16"
+        },
+        {
+          "id": "edge-17"
+        },
+        {
+          "id": "edge-19"
+        }
+      ]
+    },
+    "seeded-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28100000000267755,
+      "fuel_used": 1703985234,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 40,
+      "passed_cases": 40,
+      "failures": []
+    },
+    "holdout-far": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.29699999999138527,
+      "fuel_used": 1496066050,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 14,
+      "passed_cases": 13,
+      "failures": [
+        {
+          "id": "far-5"
+        }
+      ]
+    },
+    "holdout-weeks": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.34400000001187436,
+      "fuel_used": 2156781769,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 10,
+      "passed_cases": 10,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T23:09:50.922423+00:00"
+}

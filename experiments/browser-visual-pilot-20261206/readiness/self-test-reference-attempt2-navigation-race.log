@@ -1,0 +1,30 @@
+{"synthetic": true, "count": 1, "total": 20, "task": "b2v-calendar-2", "success": false, "error": "KeyError: 'Ana Ruiz'"}
+{"synthetic": true, "count": 2, "total": 20, "task": "b2v-invoices-2", "success": false, "error": "StopIteration: "}
+{"synthetic": true, "count": 3, "total": 20, "task": "b2v-invoices-1", "success": false, "error": "StopIteration: "}
+{"synthetic": true, "count": 4, "total": 20, "task": "b2v-tickets-2", "success": false, "error": "RuntimeError: generator raised StopIteration"}
+{"synthetic": true, "count": 5, "total": 20, "task": "b2v-shop-cal", "success": false, "error": "IndexError: list index out of range"}
+{"synthetic": true, "count": 6, "total": 20, "task": "b2v-invoices-4", "success": false, "error": "StopIteration: "}
+{"synthetic": true, "count": 7, "total": 20, "task": "b2v-calendar-3", "success": false, "error": "KeyError: 'Ana Ruiz'"}
+{"synthetic": true, "count": 8, "total": 20, "task": "b2v-tickets-1", "success": false, "error": "RuntimeError: generator raised StopIteration"}
+{"synthetic": true, "count": 9, "total": 20, "task": "b2v-invoices-3", "success": false, "error": "StopIteration: "}
+{"synthetic": true, "count": 10, "total": 20, "task": "b2v-shop-4", "success": false, "error": "IndexError: list index out of range"}
+{"synthetic": true, "count": 11, "total": 20, "task": "b2v-tickets-3", "success": false, "error": "RuntimeError: generator raised StopIteration"}
+{"synthetic": true, "count": 12, "total": 20, "task": "b2v-calendar-1", "success": false, "error": "KeyError: 'Ana Ruiz'"}
+{"synthetic": true, "count": 13, "total": 20, "task": "b2v-shop-3", "success": false, "error": "IndexError: list index out of range"}
+{"synthetic": true, "count": 14, "total": 20, "task": "b2v-calendar-cal", "success": false, "error": "KeyError: 'Ben Okafor'"}
+{"synthetic": true, "count": 15, "total": 20, "task": "b2v-shop-2", "success": false, "error": "IndexError: list index out of range"}
+{"synthetic": true, "count": 16, "total": 20, "task": "b2v-calendar-4", "success": false, "error": "KeyError: 'Chen Wei'"}
+{"synthetic": true, "count": 17, "total": 20, "task": "b2v-invoices-cal", "success": false, "error": "StopIteration: "}
+{"synthetic": true, "count": 18, "total": 20, "task": "b2v-shop-1", "success": false, "error": "IndexError: list index out of range"}
+{"synthetic": true, "count": 19, "total": 20, "task": "b2v-tickets-4", "success": false, "error": "RuntimeError: generator raised StopIteration"}
+{"synthetic": true, "count": 20, "total": 20, "task": "b2v-tickets-cal", "success": false, "error": "RuntimeError: generator raised StopIteration"}
+{
+  "synthetic": true,
+  "solver": "reference",
+  "passed": false,
+  "completed": 20,
+  "successes": 0,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\browser-visual-pilot-20261206\\readiness\\self-test-reference"
+}
+EXIT 1

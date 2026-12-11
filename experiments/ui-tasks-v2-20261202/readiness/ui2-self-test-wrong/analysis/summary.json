@@ -1,0 +1,131 @@
+{
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "completed": 8,
+  "planned": 8,
+  "coverage_complete": true,
+  "groups": [
+    {
+      "domain": "browser",
+      "condition": "solo-fixture",
+      "runs": 4,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95_by_task": [
+        0.0,
+        0.0
+      ],
+      "mean_quality": 0.7133928571428572,
+      "total_seconds": 254.61000000000786,
+      "seconds_per_success": null,
+      "total_tokens": 0,
+      "tokens_per_success": null,
+      "actual_usd": null,
+      "actual_usd_per_success": null,
+      "estimated_usd": null,
+      "estimated_usd_per_success": null,
+      "leader_tokens": 0,
+      "coordination_messages": 0,
+      "tool_calls": 71
+    },
+    {
+      "domain": "desktop",
+      "condition": "solo-fixture",
+      "runs": 4,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95_by_task": [
+        0.0,
+        0.0
+      ],
+      "mean_quality": 0.760515873015873,
+      "total_seconds": 223.60899999999674,
+      "seconds_per_success": null,
+      "total_tokens": 0,
+      "tokens_per_success": null,
+      "actual_usd": null,
+      "actual_usd_per_success": null,
+      "estimated_usd": null,
+      "estimated_usd_per_success": null,
+      "leader_tokens": 0,
+      "coordination_messages": 0,
+      "tool_calls": 49
+    }
+  ],
+  "paired_comparisons": [],
+  "task_cells": [
+    {
+      "task_id": "b2-calendar-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-invoices-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-shop-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-tickets-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-export-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-ledger-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-memo-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-release-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 0,
+      "repeats": [
+        1
+      ]
+    }
+  ],
+  "manifest_hash": "a891267748029b76cbecd2246dfe256e9a479493143bd80ce421d226d5ae2d4c"
+}

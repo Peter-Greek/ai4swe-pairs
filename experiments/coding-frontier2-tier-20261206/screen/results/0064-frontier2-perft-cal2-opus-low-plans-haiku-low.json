@@ -1,0 +1,16 @@
+{
+  "job_id": "0064-frontier2-perft-cal2-opus-low-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 290.18700000000536,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 292.571633,
+  "known_tokens": 88637,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-07T00:33:21.556483+00:00"
+}

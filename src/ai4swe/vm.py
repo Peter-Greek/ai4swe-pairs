@@ -418,8 +418,10 @@ def start(root, mode="offline", minutes=60, visible=False, profile=None, acceler
 def ssh(root, command, timeout=30, data=None, output_limit=16000, slot="main", input_limit=200000):
     if type(input_limit) is not int or not 1 <= input_limit <= 2_000_000:
         raise ValueError("Guest input limit must be 1..2,000,000 bytes")
-    if type(output_limit) is not int or not 1 <= output_limit <= 2_000_000:
-        raise ValueError("Guest output limit must be 1..2,000,000 bytes")
+    # Callers pass their own smaller bounds; 8 MB / 3,000 s exist for the exploratory Haiku probe, whose
+    # 128K-token calls return about 4 bytes of thinking signature per token.
+    if type(output_limit) is not int or not 1 <= output_limit <= 8_000_000:
+        raise ValueError("Guest output limit must be 1..8,000,000 bytes")
     state = request(root, "status", slot=slot) if slot != "main" else request(root, "status")
     if state["mode"] == "offline" or not state.get("ssh_port"):
         raise ValueError("Offline trial has no SSH/network listener")
@@ -450,9 +452,10 @@ def ssh(root, command, timeout=30, data=None, output_limit=16000, slot="main", i
                     raise ValueError("Guest provisioning input exceeds bound")
                 process.stdin.write(raw)
                 process.stdin.close()
-            end = time.monotonic() + min(timeout, 300)
+            end = time.monotonic() + min(timeout, 3000)
             while process.poll() is None:
-                if time.monotonic() > end or out_path.stat().st_size + err_path.stat().st_size > 2_000_000:
+                if (time.monotonic() > end
+                        or out_path.stat().st_size + err_path.stat().st_size > max(2_000_000, output_limit)):
                     raise TimeoutError("Guest SSH deadline/output bound reached")
                 time.sleep(.05)
         return {"exit_code": process.returncode,

@@ -1,0 +1,638 @@
+{
+  "id": "frontier-polynorm-cal1",
+  "domain": "coding",
+  "goal": "Implement normalize(expression) in the supplied module. The expression is a polynomial with integer\ncoefficients over the single-letter variables a to z, written with non-negative decimal integer literals\n(leading zeros allowed: 007 is 7), variables, binary + - *, prefix unary - (which may repeat), ^,\nparentheses and spaces. ^ must be followed (spaces allowed) by an integer literal from 0 to 20; it applies to\nthe immediately preceding literal, variable or parenthesized group and binds tighter than unary minus, so\n-x^2 means -(x^2) and (-x)^2 means x^2. x^0 and 0^0 are 1. Chained powers such as x^2^3 are errors. * binds\ntighter than binary + and -, which are left-associative. Implicit multiplication such as 2x, x y or (x)(y) is\nan error.\n\nReturn the expanded polynomial as a string in canonical form:\n- Combine like terms and drop terms whose coefficient is 0. The zero polynomial is \"0\".\n- A monomial lists its variables in alphabetical order joined by \"*\", each written v or v^e for e >= 2,\n  for example \"a*b^2*z\".\n- A term with coefficient 1 is just the monomial and with coefficient -1 it is \"-\" followed by the\n  monomial. Any other coefficient c is written \"c*monomial\", for example \"3*x^2\" or \"-12*a*b\". A constant\n  term is just its integer.\n- Sort terms by total degree, highest first. Terms of equal degree are ordered by their exponents of a, b,\n  ..., z compared in that order, larger exponent first (so a*b comes before b^2, and a^2 before a*b).\n- Join the terms with \" + \" or \" - \" according to the sign of the next term; only the first term carries a\n  leading \"-\" when it is negative. Example: \"x^2 - 2*x*y + 3\".\n\nRaise ValueError for an invalid expression: empty or blank input, an unknown character (including uppercase\nletters), unbalanced parentheses, a missing operand or operator, implicit multiplication, an exponent that\nis not a literal from 0 to 20, or a chained power. Inputs have at most 120 characters, and the expanded\nresult has at most 400 terms and total degree at most 40. Do not use eval, exec, compile, ast or sympy. Use\nonly the Python standard library.\n\nCompute budget: each group of private tests runs in one deterministic WebAssembly CPython interpreter limited to 10 billion WebAssembly instructions, and the largest stated input sizes occur. A group that exceeds the budget fails as a whole. Plain enumeration of every subset or ordering at the largest size does not fit; prune infeasible branches, memoize, or use an algorithm that scales to the stated sizes.\n",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def normalize(expression):\n    raise NotImplementedError('implement the contract')\n"
+  },
+  "public_tests": "[{\"id\": \"expand\", \"args\": [\"(x + 1)^2\"], \"expected\": \"x^2 + 2*x + 1\"}, {\"id\": \"order\", \"args\": [\"y^2 + x*y - 3 + x^2\"], \"expected\": \"x^2 + x*y + y^2 - 3\"}, {\"id\": \"signs\", \"args\": [\"-(a - b)*c\"], \"expected\": \"-a*c + b*c\"}]",
+  "final_tests": {},
+  "suite": "compact-frontier-1",
+  "entrypoint": "normalize",
+  "public_cases": [
+    {
+      "id": "expand",
+      "args": [
+        "(x + 1)^2"
+      ],
+      "expected": "x^2 + 2*x + 1"
+    },
+    {
+      "id": "order",
+      "args": [
+        "y^2 + x*y - 3 + x^2"
+      ],
+      "expected": "x^2 + x*y + y^2 - 3"
+    },
+    {
+      "id": "signs",
+      "args": [
+        "-(a - b)*c"
+      ],
+      "expected": "-a*c + b*c"
+    }
+  ],
+  "private_cases": {
+    "syntax-and-format": [
+      {
+        "id": "edge-0",
+        "args": [
+          "0"
+        ],
+        "expected": "0"
+      },
+      {
+        "id": "edge-1",
+        "args": [
+          "x - x"
+        ],
+        "expected": "0"
+      },
+      {
+        "id": "edge-2",
+        "args": [
+          "-x^2"
+        ],
+        "expected": "-x^2"
+      },
+      {
+        "id": "edge-3",
+        "args": [
+          "(-x)^2"
+        ],
+        "expected": "x^2"
+      },
+      {
+        "id": "edge-4",
+        "args": [
+          "x^0"
+        ],
+        "expected": "1"
+      },
+      {
+        "id": "edge-5",
+        "args": [
+          "0^0"
+        ],
+        "expected": "1"
+      },
+      {
+        "id": "edge-6",
+        "args": [
+          "--x"
+        ],
+        "expected": "x"
+      },
+      {
+        "id": "edge-7",
+        "args": [
+          "-(-(x))"
+        ],
+        "expected": "x"
+      },
+      {
+        "id": "edge-8",
+        "args": [
+          "2*3 + 4"
+        ],
+        "expected": "10"
+      },
+      {
+        "id": "edge-9",
+        "args": [
+          "x*y - y*x"
+        ],
+        "expected": "0"
+      },
+      {
+        "id": "edge-10",
+        "args": [
+          "b^2 + a*b"
+        ],
+        "expected": "a*b + b^2"
+      },
+      {
+        "id": "edge-11",
+        "args": [
+          "a*b + a^2"
+        ],
+        "expected": "a^2 + a*b"
+      },
+      {
+        "id": "edge-12",
+        "args": [
+          "(a + b)^2"
+        ],
+        "expected": "a^2 + 2*a*b + b^2"
+      },
+      {
+        "id": "edge-13",
+        "args": [
+          "(x - 1)*(x + 1)"
+        ],
+        "expected": "x^2 - 1"
+      },
+      {
+        "id": "edge-14",
+        "args": [
+          "-1*x"
+        ],
+        "expected": "-x"
+      },
+      {
+        "id": "edge-15",
+        "args": [
+          "1*x"
+        ],
+        "expected": "x"
+      },
+      {
+        "id": "edge-16",
+        "args": [
+          "x - 2*x"
+        ],
+        "expected": "-x"
+      },
+      {
+        "id": "edge-17",
+        "args": [
+          "3 - 5"
+        ],
+        "expected": "-2"
+      },
+      {
+        "id": "edge-18",
+        "args": [
+          "(x)"
+        ],
+        "expected": "x"
+      },
+      {
+        "id": "edge-19",
+        "args": [
+          "z*a"
+        ],
+        "expected": "a*z"
+      },
+      {
+        "id": "edge-20",
+        "args": [
+          "007*x^02"
+        ],
+        "expected": "7*x^2"
+      },
+      {
+        "id": "edge-21",
+        "args": [
+          "x^20 - x^20 + 1"
+        ],
+        "expected": "1"
+      },
+      {
+        "id": "edge-22",
+        "args": [
+          "(a+b+c)^3 - (a+b+c)^3"
+        ],
+        "expected": "0"
+      },
+      {
+        "id": "edge-23",
+        "args": [
+          "x*x*x"
+        ],
+        "expected": "x^3"
+      },
+      {
+        "id": "edge-24",
+        "args": [
+          "x^ 2"
+        ],
+        "expected": "x^2"
+      },
+      {
+        "id": "edge-25",
+        "args": [
+          "- - 3"
+        ],
+        "expected": "3"
+      },
+      {
+        "id": "edge-26",
+        "args": [
+          "-2^2"
+        ],
+        "expected": "-4"
+      },
+      {
+        "id": "edge-27",
+        "args": [
+          "2*-x"
+        ],
+        "expected": "-2*x"
+      },
+      {
+        "id": "edge-28",
+        "args": [
+          "2--x"
+        ],
+        "expected": "x + 2"
+      },
+      {
+        "id": "edge-29",
+        "args": [
+          "(x^2)^3"
+        ],
+        "expected": "x^6"
+      },
+      {
+        "id": "edge-30",
+        "args": [
+          "z^2 + a*z + a^2*b - b^3"
+        ],
+        "expected": "a^2*b - b^3 + a*z + z^2"
+      },
+      {
+        "id": "edge-31",
+        "args": [
+          "2^3^1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-32",
+        "args": [
+          "x^21"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-33",
+        "args": [
+          "x^-1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-34",
+        "args": [
+          "x^y"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-35",
+        "args": [
+          "x^(2)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-36",
+        "args": [
+          "2x"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-37",
+        "args": [
+          "x y"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-38",
+        "args": [
+          "(x)(y)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-39",
+        "args": [
+          "x +"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-40",
+        "args": [
+          "* x"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-41",
+        "args": [
+          "(x + 1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-42",
+        "args": [
+          "x + 1)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-43",
+        "args": [
+          ""
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-44",
+        "args": [
+          "   "
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-45",
+        "args": [
+          "x & y"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-46",
+        "args": [
+          "X"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-47",
+        "args": [
+          "x^"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-48",
+        "args": [
+          "()"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      }
+    ],
+    "seeded-expressions": [
+      {
+        "id": "seeded-0",
+        "args": [
+          "c"
+        ],
+        "expected": "c"
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          "(-(b*x*x^2-1^2*x^0)*-b+5*x)^1+12*c + x"
+        ],
+        "expected": "b^2*x^3 - b + 12*c + 6*x"
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          "-1*z^2"
+        ],
+        "expected": "-z^2"
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          "-7*(3^1*1*z+-5^3*x*y)+-7*(2^2*5)*3^0"
+        ],
+        "expected": "875*x*y - 21*z - 140"
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          "5*(0*-a - (-b^2*-5)*-(b*b*x - x*1*-b^3-12*-1*12)-a)^3*a"
+        ],
+        "expected": "625*a*b^15*x^3 + 1875*a*b^14*x^3 + 1875*a*b^13*x^3 + 625*a*b^12*x^3 + 270000*a*b^12*x^2 - 375*a^2*b^10*x^2 + 540000*a*b^11*x^2 - 750*a^2*b^9*x^2 + 270000*a*b^10*x^2 - 375*a^2*b^8*x^2 + 38880000*a*b^9*x - 108000*a^2*b^7*x + 38880000*a*b^8*x + 75*a^3*b^5*x - 108000*a^2*b^6*x + 75*a^3*b^4*x + 1866240000*a*b^6 - 7776000*a^2*b^4 + 10800*a^3*b^2 - 5*a^4"
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          "c - 7^2*((-z*c^0*3 - z)*(y*2*c^0)*7-z*c*0)"
+        ],
+        "expected": "2744*y*z + c"
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          "a^0"
+        ],
+        "expected": "1"
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          "-3^0 + 5"
+        ],
+        "expected": "4"
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          "-z*1*0"
+        ],
+        "expected": "0"
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          "-z*b+b^2*-c*c+0^0"
+        ],
+        "expected": "-b^2*c^2 - b*z + 1"
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          "0^0 - z - 1*y"
+        ],
+        "expected": "-y - z + 1"
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          "a - ((a*c+7^2*10 - -c*a^2*10)*(a*a+c*y)*(-y*a*c+y+y)-(y - 2*-y)*1*a)*-10 + a*7"
+        ],
+        "expected": "-100*a^5*c^2*y - 100*a^3*c^3*y^2 - 10*a^4*c^2*y - 10*a^2*c^3*y^2 + 200*a^4*c*y + 200*a^2*c^2*y^2 - 4880*a^3*c*y - 4880*a*c^2*y^2 + 9800*a^2*y + 9800*c*y^2 - 30*a*y + 8*a"
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          "1*-10"
+        ],
+        "expected": "-10"
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          "a + b*y+12"
+        ],
+        "expected": "b*y + a + 12"
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          "c+-(b*(a*3^0 + -a)^0*0)*1^1*(a*a-c*a*10^2-(c*-b*a-b^3*b)*a)+(b*(b*c*c + 3*-b*7)^2)*-c"
+        ],
+        "expected": "-b^3*c^5 + 42*b^3*c^3 - 441*b^3*c + c"
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          "(y*-c + -10^1)*10 + (0^2*(1^2*0-3*y - 12^3)^1*(5*y*y)^0+-(1*c*a - -0*y))^2*12 + c^2*1"
+        ],
+        "expected": "12*a^2*c^2 + c^2 - 10*c*y - 100"
+      },
+      {
+        "id": "seeded-16",
+        "args": [
+          "5*-y*0"
+        ],
+        "expected": "0"
+      },
+      {
+        "id": "seeded-17",
+        "args": [
+          "-7^1*b"
+        ],
+        "expected": "-7*b"
+      },
+      {
+        "id": "seeded-18",
+        "args": [
+          "x*(b*(b^2-x*b+x*b^1*-12^3)*b + x^2)*(12*b*1+(b*x)^2*7*-x^2+(0^3*b+b - x))--((y*x*x + -x^3 - 1*b)*-y*-y)^2 - -3*-b*2"
+        ],
+        "expected": "-7*b^6*x^5 + 12103*b^5*x^6 + x^6*y^4 - 2*x^5*y^5 + x^4*y^6 - 7*b^2*x^7 + 2*b*x^3*y^4 - 2*b*x^2*y^5 + 13*b^5*x - 22478*b^4*x^2 + 1729*b^3*x^3 + b^2*y^4 + 13*b*x^3 - x^4 - 6*b"
+      },
+      {
+        "id": "seeded-19",
+        "args": [
+          "y*1 + 1"
+        ],
+        "expected": "y + 1"
+      },
+      {
+        "id": "seeded-20",
+        "args": [
+          "((c*b^1+-10*10*10)*y^0*7)*10*-1 - (1*0 + b*y^0*1^1+0)^1*10 + -((c*y^2*7 - b)*5^2*b)*1*(-1+0^2+12*b*7^2)"
+        ],
+        "expected": "-102900*b^2*c*y^2 + 175*b*c*y^2 + 14700*b^3 - 25*b^2 - 70*b*c - 10*b + 70000"
+      },
+      {
+        "id": "seeded-21",
+        "args": [
+          "x*a*z+a+1^2*5*(1^0-(-5^0 - 0)*-z^3)^3"
+        ],
+        "expected": "-5*z^9 + 15*z^6 + a*x*z - 15*z^3 + a + 5"
+      },
+      {
+        "id": "seeded-22",
+        "args": [
+          "y^1*y*y^3-((y^0*y*y + a)*3*a+y^2*a)*y"
+        ],
+        "expected": "y^5 - 4*a*y^3 - 3*a^2*y"
+      },
+      {
+        "id": "seeded-23",
+        "args": [
+          "0*7 - 0*0^2"
+        ],
+        "expected": "0"
+      },
+      {
+        "id": "seeded-24",
+        "args": [
+          "c*5*1^1"
+        ],
+        "expected": "5*c"
+      },
+      {
+        "id": "seeded-25",
+        "args": [
+          "-(1*(-z*-z + 12)*(y*z^1*1+1*-1*y^2)^2--3^0-y)*1*1"
+        ],
+        "expected": "-y^4*z^2 + 2*y^3*z^3 - y^2*z^4 - 12*y^4 + 24*y^3*z - 12*y^2*z^2 + y - 1"
+      },
+      {
+        "id": "seeded-26",
+        "args": [
+          "(12*2^2+x^0*10)*-((y^3 - 7*y*2)^1*5^0*-1)^1*1^2"
+        ],
+        "expected": "58*y^3 - 812*y"
+      },
+      {
+        "id": "seeded-27",
+        "args": [
+          "12*x*1^2+((10*3^1*z + y*1^2--x*x*3^3)*10*5^1+y*x^0--x*5*(12^2+z*z^2)^0)*x^2"
+        ],
+        "expected": "1350*x^4 + 5*x^3 + 51*x^2*y + 1500*x^2*z + 12*x"
+      },
+      {
+        "id": "seeded-28",
+        "args": [
+          "(-b*z^0 - -10*y*10^0+b*10*(3*-y*b-b^2))*z-3+b*z"
+        ],
+        "expected": "-10*b^3*z - 30*b^2*y*z + 10*y*z - 3"
+      },
+      {
+        "id": "seeded-29",
+        "args": [
+          "x - x^1-a*(5^2*12^2 + 5^2-1)*-((-10^2*12*x)*(12*c^1*12)^1)"
+        ],
+        "expected": "-626227200*a*c*x"
+      }
+    ],
+    "holdout-scale": [
+      {
+        "id": "scale-0",
+        "args": [
+          "(a + b + c + 1)^11 - (a - b)^10*(c + 2)^2"
+        ],
+        "expected": "-a^10*c^2 + 10*a^9*b*c^2 - 45*a^8*b^2*c^2 + 120*a^7*b^3*c^2 - 210*a^6*b^4*c^2 + 252*a^5*b^5*c^2 - 210*a^4*b^6*c^2 + 120*a^3*b^7*c^2 - 45*a^2*b^8*c^2 + 10*a*b^9*c^2 - b^10*c^2 + a^11 + 11*a^10*b + 7*a^10*c + 55*a^9*b^2 + 150*a^9*b*c + 55*a^9*c^2 + 165*a^8*b^3 + 315*a^8*b^2*c + 495*a^8*b*c^2 + 165*a^8*c^3 + 330*a^7*b^4 + 1800*a^7*b^3*c + 1980*a^7*b^2*c^2 + 1320*a^7*b*c^3 + 330*a^7*c^4 + 462*a^6*b^5 + 1470*a^6*b^4*c + 4620*a^6*b^3*c^2 + 4620*a^6*b^2*c^3 + 2310*a^6*b*c^4 + 462*a^6*c^5 + 462*a^5*b^6 + 3780*a^5*b^5*c + 6930*a^5*b^4*c^2 + 9240*a^5*b^3*c^3 + 6930*a^5*b^2*c^4 + 2772*a^5*b*c^5 + 462*a^5*c^6 + 330*a^4*b^7 + 1470*a^4*b^6*c + 6930*a^4*b^5*c^2 + 11550*a^4*b^4*c^3 + 11550*a^4*b^3*c^4 + 6930*a^4*b^2*c^5 + 2310*a^4*b*c^6 + 330*a^4*c^7 + 165*a^3*b^8 + 1800*a^3*b^7*c + 4620*a^3*b^6*c^2 + 9240*a^3*b^5*c^3 + 11550*a^3*b^4*c^4 + 9240*a^3*b^3*c^5 + 4620*a^3*b^2*c^6 + 1320*a^3*b*c^7 + 165*a^3*c^8 + 55*a^2*b^9 + 315*a^2*b^8*c + 1980*a^2*b^7*c^2 + 4620*a^2*b^6*c^3 + 6930*a^2*b^5*c^4 + 6930*a^2*b^4*c^5 + 4620*a^2*b^3*c^6 + 1980*a^2*b^2*c^7 + 495*a^2*b*c^8 + 55*a^2*c^9 + 11*a*b^10 + 150*a*b^9*c + 495*a*b^8*c^2 + 1320*a*b^7*c^3 + 2310*a*b^6*c^4 + 2772*a*b^5*c^5 + 2310*a*b^4*c^6 + 1320*a*b^3*c^7 + 495*a*b^2*c^8 + 110*a*b*c^9 + 11*a*c^10 + b^11 + 7*b^10*c + 55*b^9*c^2 + 165*b^8*c^3 + 330*b^7*c^4 + 462*b^6*c^5 + 462*b^5*c^6 + 330*b^4*c^7 + 165*b^3*c^8 + 55*b^2*c^9 + 11*b*c^10 + c^11 + 7*a^10 + 150*a^9*b + 110*a^9*c + 315*a^8*b^2 + 990*a^8*b*c + 495*a^8*c^2 + 1800*a^7*b^3 + 3960*a^7*b^2*c + 3960*a^7*b*c^2 + 1320*a^7*c^3 + 1470*a^6*b^4 + 9240*a^6*b^3*c + 13860*a^6*b^2*c^2 + 9240*a^6*b*c^3 + 2310*a^6*c^4 + 3780*a^5*b^5 + 13860*a^5*b^4*c + 27720*a^5*b^3*c^2 + 27720*a^5*b^2*c^3 + 13860*a^5*b*c^4 + 2772*a^5*c^5 + 1470*a^4*b^6 + 13860*a^4*b^5*c + 34650*a^4*b^4*c^2 + 46200*a^4*b^3*c^3 + 34650*a^4*b^2*c^4 + 13860*a^4*b*c^5 + 2310*a^4*c^6 + 1800*a^3*b^7 + 9240*a^3*b^6*c + 27720*a^3*b^5*c^2 + 46200*a^3*b^4*c^3 + 46200*a^3*b^3*c^4 + 27720*a^3*b^2*c^5 + 9240*a^3*b*c^6 + 1320*a^3*c^7 + 315*a^2*b^8 + 3960*a^2*b^7*c + 13860*a^2*b^6*c^2 + 27720*a^2*b^5*c^3 + 34650*a^2*b^4*c^4 + 27720*a^2*b^3*c^5 + 13860*a^2*b^2*c^6 + 3960*a^2*b*c^7 + 495*a^2*c^8 + 150*a*b^9 + 990*a*b^8*c + 3960*a*b^7*c^2 + 9240*a*b^6*c^3 + 13860*a*b^5*c^4 + 13860*a*b^4*c^5 + 9240*a*b^3*c^6 + 3960*a*b^2*c^7 + 990*a*b*c^8 + 110*a*c^9 + 7*b^10 + 110*b^9*c + 495*b^8*c^2 + 1320*b^7*c^3 + 2310*b^6*c^4 + 2772*b^5*c^5 + 2310*b^4*c^6 + 1320*b^3*c^7 + 495*b^2*c^8 + 110*b*c^9 + 11*c^10 + 55*a^9 + 495*a^8*b + 495*a^8*c + 1980*a^7*b^2 + 3960*a^7*b*c + 1980*a^7*c^2 + 4620*a^6*b^3 + 13860*a^6*b^2*c + 13860*a^6*b*c^2 + 4620*a^6*c^3 + 6930*a^5*b^4 + 27720*a^5*b^3*c + 41580*a^5*b^2*c^2 + 27720*a^5*b*c^3 + 6930*a^5*c^4 + 6930*a^4*b^5 + 34650*a^4*b^4*c + 69300*a^4*b^3*c^2 + 69300*a^4*b^2*c^3 + 34650*a^4*b*c^4 + 6930*a^4*c^5 + 4620*a^3*b^6 + 27720*a^3*b^5*c + 69300*a^3*b^4*c^2 + 92400*a^3*b^3*c^3 + 69300*a^3*b^2*c^4 + 27720*a^3*b*c^5 + 4620*a^3*c^6 + 1980*a^2*b^7 + 13860*a^2*b^6*c + 41580*a^2*b^5*c^2 + 69300*a^2*b^4*c^3 + 69300*a^2*b^3*c^4 + 41580*a^2*b^2*c^5 + 13860*a^2*b*c^6 + 1980*a^2*c^7 + 495*a*b^8 + 3960*a*b^7*c + 13860*a*b^6*c^2 + 27720*a*b^5*c^3 + 34650*a*b^4*c^4 + 27720*a*b^3*c^5 + 13860*a*b^2*c^6 + 3960*a*b*c^7 + 495*a*c^8 + 55*b^9 + 495*b^8*c + 1980*b^7*c^2 + 4620*b^6*c^3 + 6930*b^5*c^4 + 6930*b^4*c^5 + 4620*b^3*c^6 + 1980*b^2*c^7 + 495*b*c^8 + 55*c^9 + 165*a^8 + 1320*a^7*b + 1320*a^7*c + 4620*a^6*b^2 + 9240*a^6*b*c + 4620*a^6*c^2 + 9240*a^5*b^3 + 27720*a^5*b^2*c + 27720*a^5*b*c^2 + 9240*a^5*c^3 + 11550*a^4*b^4 + 46200*a^4*b^3*c + 69300*a^4*b^2*c^2 + 46200*a^4*b*c^3 + 11550*a^4*c^4 + 9240*a^3*b^5 + 46200*a^3*b^4*c + 92400*a^3*b^3*c^2 + 92400*a^3*b^2*c^3 + 46200*a^3*b*c^4 + 9240*a^3*c^5 + 4620*a^2*b^6 + 27720*a^2*b^5*c + 69300*a^2*b^4*c^2 + 92400*a^2*b^3*c^3 + 69300*a^2*b^2*c^4 + 27720*a^2*b*c^5 + 4620*a^2*c^6 + 1320*a*b^7 + 9240*a*b^6*c + 27720*a*b^5*c^2 + 46200*a*b^4*c^3 + 46200*a*b^3*c^4 + 27720*a*b^2*c^5 + 9240*a*b*c^6 + 1320*a*c^7 + 165*b^8 + 1320*b^7*c + 4620*b^6*c^2 + 9240*b^5*c^3 + 11550*b^4*c^4 + 9240*b^3*c^5 + 4620*b^2*c^6 + 1320*b*c^7 + 165*c^8 + 330*a^7 + 2310*a^6*b + 2310*a^6*c + 6930*a^5*b^2 + 13860*a^5*b*c + 6930*a^5*c^2 + 11550*a^4*b^3 + 34650*a^4*b^2*c + 34650*a^4*b*c^2 + 11550*a^4*c^3 + 11550*a^3*b^4 + 46200*a^3*b^3*c + 69300*a^3*b^2*c^2 + 46200*a^3*b*c^3 + 11550*a^3*c^4 + 6930*a^2*b^5 + 34650*a^2*b^4*c + 69300*a^2*b^3*c^2 + 69300*a^2*b^2*c^3 + 34650*a^2*b*c^4 + 6930*a^2*c^5 + 2310*a*b^6 + 13860*a*b^5*c + 34650*a*b^4*c^2 + 46200*a*b^3*c^3 + 34650*a*b^2*c^4 + 13860*a*b*c^5 + 2310*a*c^6 + 330*b^7 + 2310*b^6*c + 6930*b^5*c^2 + 11550*b^4*c^3 + 11550*b^3*c^4 + 6930*b^2*c^5 + 2310*b*c^6 + 330*c^7 + 462*a^6 + 2772*a^5*b + 2772*a^5*c + 6930*a^4*b^2 + 13860*a^4*b*c + 6930*a^4*c^2 + 9240*a^3*b^3 + 27720*a^3*b^2*c + 27720*a^3*b*c^2 + 9240*a^3*c^3 + 6930*a^2*b^4 + 27720*a^2*b^3*c + 41580*a^2*b^2*c^2 + 27720*a^2*b*c^3 + 6930*a^2*c^4 + 2772*a*b^5 + 13860*a*b^4*c + 27720*a*b^3*c^2 + 27720*a*b^2*c^3 + 13860*a*b*c^4 + 2772*a*c^5 + 462*b^6 + 2772*b^5*c + 6930*b^4*c^2 + 9240*b^3*c^3 + 6930*b^2*c^4 + 2772*b*c^5 + 462*c^6 + 462*a^5 + 2310*a^4*b + 2310*a^4*c + 4620*a^3*b^2 + 9240*a^3*b*c + 4620*a^3*c^2 + 4620*a^2*b^3 + 13860*a^2*b^2*c + 13860*a^2*b*c^2 + 4620*a^2*c^3 + 2310*a*b^4 + 9240*a*b^3*c + 13860*a*b^2*c^2 + 9240*a*b*c^3 + 2310*a*c^4 + 462*b^5 + 2310*b^4*c + 4620*b^3*c^2 + 4620*b^2*c^3 + 2310*b*c^4 + 462*c^5 + 330*a^4 + 1320*a^3*b + 1320*a^3*c + 1980*a^2*b^2 + 3960*a^2*b*c + 1980*a^2*c^2 + 1320*a*b^3 + 3960*a*b^2*c + 3960*a*b*c^2 + 1320*a*c^3 + 330*b^4 + 1320*b^3*c + 1980*b^2*c^2 + 1320*b*c^3 + 330*c^4 + 165*a^3 + 495*a^2*b + 495*a^2*c + 495*a*b^2 + 990*a*b*c + 495*a*c^2 + 165*b^3 + 495*b^2*c + 495*b*c^2 + 165*c^3 + 55*a^2 + 110*a*b + 110*a*c + 55*b^2 + 110*b*c + 55*c^2 + 11*a + 11*b + 11*c + 1"
+      },
+      {
+        "id": "scale-1",
+        "args": [
+          "((x + y)^4 - (x - y)^4)^5 + (x*y + z)^7"
+        ],
+        "expected": "32768*x^15*y^5 + 163840*x^13*y^7 + 327680*x^11*y^9 + 327680*x^9*y^11 + 163840*x^7*y^13 + 32768*x^5*y^15 + x^7*y^7 + 7*x^6*y^6*z + 21*x^5*y^5*z^2 + 35*x^4*y^4*z^3 + 35*x^3*y^3*z^4 + 21*x^2*y^2*z^5 + 7*x*y*z^6 + z^7"
+      },
+      {
+        "id": "scale-2",
+        "args": [
+          "(p - q + 2*r)^9*(p + q)^3 - (2*p)^12"
+        ],
+        "expected": "-4095*p^12 - 6*p^11*q + 18*p^11*r + 12*p^10*q^2 - 90*p^10*q*r + 144*p^10*r^2 - 2*p^9*q^3 + 126*p^9*q^2*r - 576*p^9*q*r^2 + 672*p^9*r^3 - 27*p^8*q^4 + 90*p^8*q^3*r + 432*p^8*q^2*r^2 - 2016*p^8*q*r^3 + 2016*p^8*r^4 + 36*p^7*q^5 - 396*p^7*q^4*r + 1152*p^7*q^3*r^2 - 4032*p^7*q*r^4 + 4032*p^7*r^5 + 252*p^6*q^5*r - 2016*p^6*q^4*r^2 + 5376*p^6*q^3*r^3 - 4032*p^6*q^2*r^4 - 4032*p^6*q*r^5 + 5376*p^6*r^6 - 36*p^5*q^7 + 252*p^5*q^6*r - 4032*p^5*q^4*r^3 + 12096*p^5*q^3*r^4 - 12096*p^5*q^2*r^5 + 4608*p^5*r^7 + 27*p^4*q^8 - 396*p^4*q^7*r + 2016*p^4*q^6*r^2 - 4032*p^4*q^5*r^3 + 12096*p^4*q^3*r^5 - 16128*p^4*q^2*r^6 + 4608*p^4*q*r^7 + 2304*p^4*r^8 + 2*p^3*q^9 + 90*p^3*q^8*r - 1152*p^3*q^7*r^2 + 5376*p^3*q^6*r^3 - 12096*p^3*q^5*r^4 + 12096*p^3*q^4*r^5 - 9216*p^3*q^2*r^7 + 4608*p^3*q*r^8 + 512*p^3*r^9 - 12*p^2*q^10 + 126*p^2*q^9*r - 432*p^2*q^8*r^2 + 4032*p^2*q^6*r^4 - 12096*p^2*q^5*r^5 + 16128*p^2*q^4*r^6 - 9216*p^2*q^3*r^7 + 1536*p^2*q*r^9 + 6*p*q^11 - 90*p*q^10*r + 576*p*q^9*r^2 - 2016*p*q^8*r^3 + 4032*p*q^7*r^4 - 4032*p*q^6*r^5 + 4608*p*q^4*r^7 - 4608*p*q^3*r^8 + 1536*p*q^2*r^9 - q^12 + 18*q^11*r - 144*q^10*r^2 + 672*q^9*r^3 - 2016*q^8*r^4 + 4032*q^7*r^5 - 5376*q^6*r^6 + 4608*q^5*r^7 - 2304*q^4*r^8 + 512*q^3*r^9"
+      }
+    ]
+  }
+}

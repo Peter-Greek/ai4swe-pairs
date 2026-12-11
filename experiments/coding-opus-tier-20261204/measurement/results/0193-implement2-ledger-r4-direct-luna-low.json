@@ -1,0 +1,205 @@
+{
+  "job_id": "0193-implement2-ledger-r4-direct-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 17.109000000011292,
+  "grader_seconds": 3.1090000000112923,
+  "queue_to_finish_seconds": 17.745705,
+  "known_tokens": 10469,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1130894148,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    },
+    "atomicity-order-idempotency": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1133397886,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 6,
+      "passed_cases": 4,
+      "failures": [
+        {
+          "id": "edge-1"
+        },
+        {
+          "id": "edge-3"
+        }
+      ]
+    },
+    "seeded-replay-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1197747968,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 32,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "seeded-0"
+        },
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-2"
+        },
+        {
+          "id": "seeded-3"
+        },
+        {
+          "id": "seeded-4"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-6"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-13"
+        },
+        {
+          "id": "seeded-14"
+        },
+        {
+          "id": "seeded-15"
+        },
+        {
+          "id": "seeded-16"
+        },
+        {
+          "id": "seeded-17"
+        },
+        {
+          "id": "seeded-18"
+        },
+        {
+          "id": "seeded-19"
+        },
+        {
+          "id": "seeded-20"
+        },
+        {
+          "id": "seeded-21"
+        },
+        {
+          "id": "seeded-22"
+        },
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-24"
+        },
+        {
+          "id": "seeded-25"
+        },
+        {
+          "id": "seeded-26"
+        },
+        {
+          "id": "seeded-27"
+        },
+        {
+          "id": "seeded-28"
+        },
+        {
+          "id": "seeded-29"
+        },
+        {
+          "id": "seeded-30"
+        },
+        {
+          "id": "seeded-31"
+        }
+      ]
+    },
+    "scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1192718702,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    },
+    "holdout-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1317586720,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "holdout-scale"
+        }
+      ]
+    }
+  },
+  "model_calls": 1,
+  "finished_at": "2026-12-04T16:29:11.422967+00:00"
+}

@@ -1,0 +1,612 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CSCI 680 deep analysis of results</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.6in 0.7in 0.6in; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #191919; line-height: 1.38; }
+h1 { font-size: 17pt; margin: 0 0 2pt 0; } h2 { font-size: 12.5pt; margin: 14pt 0 4pt 0; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
+h3 { font-size: 10.5pt; margin: 9pt 0 3pt 0; }
+.sub { color: #666; margin-bottom: 8pt; } p { margin: 4pt 0; } ul { margin: 3pt 0 3pt 16pt; padding: 0; } li { margin: 2pt 0; }
+table { border-collapse: collapse; font-size: 8.6pt; margin: 4pt 0 8pt 0; width: 100%; }
+th { background: #f3f3f3; text-align: left; padding: 3pt 5pt; border-bottom: 1px solid #ccc; }
+td { padding: 2.5pt 5pt; border-bottom: 1px solid #eee; }
+img { width: 100%; margin: 4pt 0 2pt 0; } .cap { color: #666; font-size: 8.5pt; margin-bottom: 8pt; }
+.box { background: #f6f8fb; border-left: 3px solid #257de0; padding: 5pt 8pt; margin: 6pt 0; }
+.pb { page-break-before: always; }
+</style></head><body>
+<h1>CSCI 680: deep analysis of all results so far</h1>
+<div class="sub">Coding tiers T1 to T4 (1216 workflows including 48 reruns) and the Dec 4 browser
+measurement (77 runs). Built Dec 5, 2026 from frozen data only. No new model calls.</div>
+
+<div class="box"><b>Main findings</b><ul>
+<li><b>The tasks are too easy to show a planning effect.</b> Success is 93%, 83%,
+98% and 90% in T1 to T4. 26 of 52 task instances were solved by every configuration.
+Which task instance a trial drew explains more of the outcome than which configuration ran it in T2 to T4.</li>
+<li><b>No reliable planner effect.</b> Across 75 planner/coder cells the mean change from adding another model's plan is
++0.7 pp. 25 cells went up, 20 down and 30 were unchanged. Only 2
+cells have a 95% interval that excludes zero, about what chance alone gives with 75 tests. With the coder held fixed, a plan from
+another model has an odds ratio of 1.05 (95% CI 0.75 to 1.48, p=0.76) against the coder's own plan.</li>
+<li><b>Opus plans did not help on Dec 4.</b> Pooled over the three coders, Opus planning changed success by -4.2 pp
+(95% CI -14.6 to +6.2 pp). The coders already passed 85 to 98% of the tasks alone. Opus solo passed 94% at the lowest
+token cost of any two-stage condition.</li>
+<li><b>"Stronger planners help more" does not hold up.</b> Across cells the planner's advantage over the coder correlates with the
+effect (Spearman 0.41). That correlation comes from the coder's own baseline, which sits in both quantities.
+With the coder held fixed it drops to 0.16
+(p=0.18).</li>
+<li><b>Plans hit the length cap.</b> 50% of all plans were cut at 1,200 characters, including
+100% of Haiku's and 80% of Opus's.
+Longer plans go with higher success for the same coder, though not significantly once the planner is also held fixed.</li>
+<li><b>Most failures pass the public tests and fail hidden ones.</b> That covers 63 of
+109 failures, and 42 of those ran out of the compute budget, meaning the algorithm was too slow.</li>
+<li><b>The noise floor is large.</b> A 16-instance cell has a 95% margin of about &plusmn;20 pp at
+80% success. Single-cell comparisons cannot detect realistic planning effects. The design must pool cells or use harder, more numerous instances.</li>
+</ul></div>
+
+<h2>1. Data and methods</h2>
+<p>Each coding workflow is one planner/coder configuration on one seeded task instance. "Solo" means the model plans and then codes
+by itself, "direct" means it codes with no plan, and "pair" means another configuration writes the plan. T1 and T2 cross Haiku, Hydrogen and Luna at low and
+medium effort (6 x 6 grid); T3 and T4 use low effort, and T4 adds Opus as planner and solo. Grading runs public tests plus hidden check groups in
+WASI CPython with a 10-billion-instruction budget per group. The T3 solo reruns (48 workflows) are used only for the noise floor.</p>
+<ul>
+<li>Planner effect = pair success minus the coder's solo success on the same instances. 95% intervals come from 4,000 bootstrap resamples of task instances (seed 680).</li>
+<li>Logistic models use cluster-robust standard errors by task instance. Rasch-type item and configuration parameters use an L2-regularized
+logistic model (C=1), because many instances were solved by everyone. Pseudo-R2 is McFadden's on those fits.</li>
+<li>Correlations are Spearman correlations computed on ranks taken within each tier, so tier-level differences do not drive them.</li>
+<li>Plan and code texts come from the campaign runtime stores and the grading details from each job's frozen result.</li>
+</ul>
+
+<h2>2. Ceiling effect: the main limit on everything else</h2>
+<table border="0" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Tier</th>
+      <th>Passed</th>
+      <th>Rate</th>
+      <th>Task instances</th>
+      <th>Solved by every configuration</th>
+      <th>Median instance solved by</th>
+      <th>Pseudo-R2 condition / instance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>T1 repair (Nov 24)</td>
+      <td>401/432</td>
+      <td>93%</td>
+      <td>12</td>
+      <td>4</td>
+      <td>96%</td>
+      <td>0.19 / 0.14</td>
+    </tr>
+    <tr>
+      <td>T2 implement (Nov 28)</td>
+      <td>239/288</td>
+      <td>83%</td>
+      <td>8</td>
+      <td>2</td>
+      <td>97%</td>
+      <td>0.10 / 0.38</td>
+    </tr>
+    <tr>
+      <td>T3 mid (Nov 28)</td>
+      <td>189/192</td>
+      <td>98%</td>
+      <td>16</td>
+      <td>14</td>
+      <td>100%</td>
+      <td>0.10 / 0.20</td>
+    </tr>
+    <tr>
+      <td>T4 implement2 + Opus (Dec 4)</td>
+      <td>230/256</td>
+      <td>90%</td>
+      <td>16</td>
+      <td>6</td>
+      <td>94%</td>
+      <td>0.11 / 0.16</td>
+    </tr>
+  </tbody>
+</table>
+<img src="fig-3-item-ceiling.png"><div class="cap">Figure 1. Each dot is one task instance: the share of configurations that solved it.</div>
+<p>Almost all the variation that exists comes from a few hard instances: the portfolio family in T2 (43% solved)
+and T4 (78%), and packages in T1. Instances that everyone solves carry no information about planning.
+This is the strongest argument for the harder frontier tier the professor asked for.</p>
+
+<h2>3. Does planning help?</h2>
+<table border="0" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Tier</th>
+      <th>Direct (no plan)</th>
+      <th>Solo (plans for itself)</th>
+      <th>Pair (another model plans)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>T1 repair (Nov 24)</td>
+      <td>-</td>
+      <td>90%</td>
+      <td>93%</td>
+    </tr>
+    <tr>
+      <td>T2 implement (Nov 28)</td>
+      <td>-</td>
+      <td>83%</td>
+      <td>83%</td>
+    </tr>
+    <tr>
+      <td>T3 mid (Nov 28)</td>
+      <td>100%</td>
+      <td>98%</td>
+      <td>98%</td>
+    </tr>
+    <tr>
+      <td>T4 implement2 + Opus (Dec 4)</td>
+      <td>90%</td>
+      <td>92%</td>
+      <td>89%</td>
+    </tr>
+  </tbody>
+</table>
+<img src="fig-1-planner-effects.png">
+<div class="cap">Figure 2. Planner effect in every cell, as pair success minus the coder's solo success (percentage points).</div>
+<p>The two cells whose intervals exclude zero point in opposite directions:
+T2 hydrogen-medium planning for luna-low: +38 pp; T4 luna-low planning for haiku-low: -25 pp.
+Self-planning against direct coding (T3 and T4) differs by at most 6 pp per model, and none of those differences is significant: T3 haiku-low +0.0 pp; T3 hydrogen-low +0.0 pp; T3 luna-low -6.2 pp; T4 haiku-low +6.2 pp; T4 hydrogen-low +6.2 pp; T4 luna-low -6.2 pp.</p>
+<p>In the main logistic model (n=1168, coder, effort, plan source and tier), medium effort has an odds ratio of
+0.59 (95% CI 0.32 to 1.10, p=0.09) against low effort. Medium effort did not help. Much of that comes from Hydrogen-medium producing no gradable
+code in T1 (output limit), shown in Section 6.</p>
+
+<h3>The Dec 4 Opus tier</h3>
+<table border="0" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Condition</th>
+      <th>Passed</th>
+      <th>Success</th>
+      <th>Mean tokens</th>
+      <th>Tokens per success</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>haiku-low-plans-hydrogen-low</td>
+      <td>16/16</td>
+      <td>100%</td>
+      <td>16,944</td>
+      <td>16,944</td>
+    </tr>
+    <tr>
+      <td>hydrogen-low-plans-luna-low</td>
+      <td>16/16</td>
+      <td>100%</td>
+      <td>26,996</td>
+      <td>26,996</td>
+    </tr>
+    <tr>
+      <td>luna-low-plans-hydrogen-low</td>
+      <td>16/16</td>
+      <td>100%</td>
+      <td>23,195</td>
+      <td>23,195</td>
+    </tr>
+    <tr>
+      <td>solo-hydrogen-low</td>
+      <td>16/16</td>
+      <td>100%</td>
+      <td>30,532</td>
+      <td>30,532</td>
+    </tr>
+    <tr>
+      <td>direct-hydrogen-low</td>
+      <td>15/16</td>
+      <td>94%</td>
+      <td>13,054</td>
+      <td>13,924</td>
+    </tr>
+    <tr>
+      <td>hydrogen-low-plans-haiku-low</td>
+      <td>15/16</td>
+      <td>94%</td>
+      <td>22,384</td>
+      <td>23,876</td>
+    </tr>
+    <tr>
+      <td>opus-low-plans-hydrogen-low</td>
+      <td>15/16</td>
+      <td>94%</td>
+      <td>16,074</td>
+      <td>17,146</td>
+    </tr>
+    <tr>
+      <td>solo-haiku-low</td>
+      <td>15/16</td>
+      <td>94%</td>
+      <td>10,378</td>
+      <td>11,070</td>
+    </tr>
+    <tr>
+      <td>solo-opus-low</td>
+      <td>15/16</td>
+      <td>94%</td>
+      <td>7,158</td>
+      <td>7,635</td>
+    </tr>
+    <tr>
+      <td>direct-haiku-low</td>
+      <td>14/16</td>
+      <td>88%</td>
+      <td>5,916</td>
+      <td>6,761</td>
+    </tr>
+    <tr>
+      <td>direct-luna-low</td>
+      <td>14/16</td>
+      <td>88%</td>
+      <td>10,756</td>
+      <td>12,292</td>
+    </tr>
+    <tr>
+      <td>opus-low-plans-haiku-low</td>
+      <td>14/16</td>
+      <td>88%</td>
+      <td>9,789</td>
+      <td>11,187</td>
+    </tr>
+    <tr>
+      <td>opus-low-plans-luna-low</td>
+      <td>13/16</td>
+      <td>81%</td>
+      <td>14,148</td>
+      <td>17,413</td>
+    </tr>
+    <tr>
+      <td>solo-luna-low</td>
+      <td>13/16</td>
+      <td>81%</td>
+      <td>21,017</td>
+      <td>25,867</td>
+    </tr>
+    <tr>
+      <td>haiku-low-plans-luna-low</td>
+      <td>12/16</td>
+      <td>75%</td>
+      <td>14,841</td>
+      <td>19,788</td>
+    </tr>
+    <tr>
+      <td>luna-low-plans-haiku-low</td>
+      <td>11/16</td>
+      <td>69%</td>
+      <td>19,064</td>
+      <td>27,729</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Is a stronger planner more useful?</h3>
+<img src="fig-2-gap-artifact.png">
+<div class="cap">Figure 3. (a) Across cells, a planner that is stronger than the coder appears to help more. (b) Holding the coder fixed removes most of the link.</div>
+<p>The naive correlation is 0.41 (p=0.0003). The coder's own solo rate enters the ability gap with a minus sign
+and the planner effect with a minus sign, so a weak or unlucky solo baseline inflates both. The coder's solo rate alone correlates
+-0.40 with the effect. Holding the coder fixed, the correlation is
+0.16 (p=0.18).
+The trial-level model gives an odds ratio of 0.86 per +10 pp of planner advantage
+(95% CI 0.73 to 1.02). So far there is no evidence that a stronger
+planner helps more. With coders this close to the ceiling the test has little power, which the frontier tier is designed to fix.</p>
+
+<h2>4. Outputs: plans and code</h2>
+<img src="fig-4-plan-length.png"><div class="cap">Figure 4. Plan length by planner model. The protocol cut plans at 1,200 characters.</div>
+<ul>
+<li>Median plan length is 1198 characters. Haiku always writes past the cap, and Luna's median is
+780. Half of all plans were truncated, so the plan channel was capped exactly where the planners
+had more to say.</li>
+<li>For the same coder, each extra 100 plan characters has an odds ratio of 1.20 (95% CI 1.01 to 1.42, p=0.04).
+Holding the planner fixed as well it is 1.47 (95% CI 0.95 to 2.28, p=0.08). Truncation itself shows no separate
+effect: 1.07 (95% CI 0.61 to 1.87, p=0.82). This supports the 4,000-character limit in the frontier tier.</li>
+<li>Failing code is longer: median 74 lines against 51 for passing code
+(Mann-Whitney p&lt;0.001). Longer solutions tend to be the ones that handle the case analysis wrongly or too slowly.</li>
+</ul>
+<h3>Correlations with success (ranks within tier)</h3>
+<table border="0" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Variable</th>
+      <th>Correlation with success</th>
+      <th>n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>known tokens</td>
+      <td>-0.11</td>
+      <td>1168</td>
+    </tr>
+    <tr>
+      <td>plan tokens</td>
+      <td>-0.01</td>
+      <td>1072</td>
+    </tr>
+    <tr>
+      <td>code tokens</td>
+      <td>-0.14</td>
+      <td>1167</td>
+    </tr>
+    <tr>
+      <td>active seconds</td>
+      <td>-0.22</td>
+      <td>1168</td>
+    </tr>
+    <tr>
+      <td>plan chars</td>
+      <td>+0.11</td>
+      <td>1071</td>
+    </tr>
+    <tr>
+      <td>code lines</td>
+      <td>-0.15</td>
+      <td>1135</td>
+    </tr>
+    <tr>
+      <td>coder solo rate</td>
+      <td>+0.18</td>
+      <td>1168</td>
+    </tr>
+    <tr>
+      <td>planner solo rate</td>
+      <td>+0.08</td>
+      <td>1072</td>
+    </tr>
+  </tbody>
+</table>
+<p>Every cost measure correlates slightly negatively with success: hard instances take more tokens, time and code, and still fail more often.
+More tokens did not buy success: within tiers the Spearman correlation of tokens with success is
+T1 -0.22, T2 -0.11, T3 -0.07, T4 +0.02.
+The planning stage uses a median 48% of a two-stage workflow's tokens.</p>
+
+<h2>5. Cost</h2>
+<img src="fig-5-t4-cost.png"><div class="cap">Figure 5. Dec 4 (T4) conditions: mean tokens against success.</div>
+<p>Direct Haiku is the cheapest condition in T3 and T4. Opus solo is the cheapest two-stage condition and among the most accurate.
+Pairs cost more tokens than direct coding and did not succeed more often, so on these tasks a plan from another model added cost without adding accuracy.</p>
+
+<h2>6. Failures</h2>
+<table border="0" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Tier</th>
+      <th>Coder model</th>
+      <th>fails public tests</th>
+      <th>no gradable code</th>
+      <th>passes public, fails hidden tests</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>T1</td>
+      <td>haiku</td>
+      <td>0</td>
+      <td>5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>T1</td>
+      <td>hydrogen</td>
+      <td>0</td>
+      <td>20</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>T1</td>
+      <td>luna</td>
+      <td>2</td>
+      <td>0</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>T2</td>
+      <td>haiku</td>
+      <td>3</td>
+      <td>1</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>T2</td>
+      <td>hydrogen</td>
+      <td>0</td>
+      <td>5</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>T2</td>
+      <td>luna</td>
+      <td>2</td>
+      <td>0</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <td>T3</td>
+      <td>haiku</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>T3</td>
+      <td>luna</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>T4</td>
+      <td>haiku</td>
+      <td>0</td>
+      <td>2</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>T4</td>
+      <td>hydrogen</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>T4</td>
+      <td>luna</td>
+      <td>2</td>
+      <td>0</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>T4</td>
+      <td>opus</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+<li>63 of 109 failures passed every public test and failed hidden checks. 42 of them
+exceeded the instruction budget (35 in T2, mostly the portfolio family). In T4,
+7 of 24 gradable failures pass with 10x the budget,
+so the rest are logic errors.</li>
+<li>Given a public pass, the hidden-check failure rate is haiku 5.1%, hydrogen 2.2%, luna 9.3%, opus 6.2%.
+By plan source it is none 4.2%, other model 6.0%, self 5.0%, so plans do not reduce edge-case misses.</li>
+<li>33 failures produced no gradable code (25 hit the output limit).
+20 of them were Hydrogen-medium in T1.</li>
+</ul>
+
+<h2>7. Noise floor</h2>
+<table border="0" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Configuration</th>
+      <th>First run</th>
+      <th>Rerun</th>
+      <th>Agreement</th>
+      <th>Discordant instances</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>haiku-low</td>
+      <td>100%</td>
+      <td>100%</td>
+      <td>100%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>hydrogen-low</td>
+      <td>100%</td>
+      <td>100%</td>
+      <td>100%</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>luna-low</td>
+      <td>94%</td>
+      <td>88%</td>
+      <td>94%</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<p>The T3 reruns repeat each low-effort solo configuration on the same 16 instances. They disagree on 1 of 48 instance pairs, so a single run is
+repeatable at this difficulty. Sampling error is the bigger issue: with 16 instances and 80% success, a cell's 95% margin is about
+&plusmn;20 pp. The frontier measurement therefore pools across coders and families, and the families
+are calibrated so that coders pass 25 to 50% (medium) or 5 to 25% (hard).</p>
+
+<h2>8. Browser measurement (Dec 4)</h2>
+<table border="0" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Condition</th>
+      <th>Runs</th>
+      <th>Infra errors</th>
+      <th>Passed</th>
+      <th>Success (excl. infra)</th>
+      <th>Mean tokens</th>
+      <th>Tool calls</th>
+      <th>Leader token share</th>
+      <th>Protocol errors</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>luna-low-leads-haiku-low</td>
+      <td>16</td>
+      <td>0</td>
+      <td>16</td>
+      <td>100%</td>
+      <td>225,422</td>
+      <td>19.2</td>
+      <td>18%</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>luna-low-leads-hydrogen-low</td>
+      <td>16</td>
+      <td>1</td>
+      <td>12</td>
+      <td>80%</td>
+      <td>231,652</td>
+      <td>13.3</td>
+      <td>30%</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>opus-low-leads-haiku-low</td>
+      <td>13</td>
+      <td>1</td>
+      <td>12</td>
+      <td>100%</td>
+      <td>213,833</td>
+      <td>19.9</td>
+      <td>8%</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>solo-haiku-low</td>
+      <td>16</td>
+      <td>0</td>
+      <td>16</td>
+      <td>100%</td>
+      <td>197,219</td>
+      <td>19.8</td>
+      <td>0%</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>solo-hydrogen-low</td>
+      <td>16</td>
+      <td>1</td>
+      <td>15</td>
+      <td>100%</td>
+      <td>247,590</td>
+      <td>16.8</td>
+      <td>0%</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+<li>71 of 77 runs passed (96% excluding 3 infrastructure errors). All three wrong answers
+came from Luna leading Hydrogen. Browser tasks are also at the ceiling, so they cannot separate the conditions.</li>
+<li>Tokens track tool calls (Spearman 0.70). Pairs used about the same tokens as solo runs (ratio
+1.01). The leader's share of tokens ranges from 8% (Opus leading Haiku) to 30% (Luna leading Hydrogen).</li>
+<li>Protocol errors cluster in the Luna-led pairs (14 and 12 against at most 4 elsewhere). Coordination costs turns, not success.</li>
+<li>Fairness: the model never saw pixels. It read page text and element IDs and acted by ID in a real, non-headless Chromium
+(see <code>experiments/browser-modality-audit-20261205/review.md</code>). These results measure semantic browser use on synthetic sites.</li>
+</ul>
+
+<h2>9. What this means for the next experiments</h2>
+<ul>
+<li>Harder tasks are the precondition for testing planning. The frontier tier targets families where a low-effort coder working alone passes 25 to 50% (medium)
+or 5 to 25% (hard), while Opus alone still passes some. That leaves room for an Opus plan to make a difference.</li>
+<li>Keep the 4,000-character plan limit. Half the plans were cut at 1,200 characters.</li>
+<li>Use more instances per family and pool across coders, and pre-register the pooled contrast. Single-cell tests are underpowered.</li>
+<li>Keep the compute-budget regrade as a standard sensitivity check, since budget failures and logic failures mean different things.</li>
+</ul>
+<p class="sub">Files: <code>experiments/results-analysis-20261205/</code> (analyze.py, figures.py, build_report.py, analysis.json and CSV tables).</p>
+</body></html>

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task_id": "b2-calendar-cal",
+  "repeat": 1,
+  "condition": "solo-fixture",
+  "leader": null,
+  "worker": "fixture",
+  "index": 3,
+  "run_id": "0003-b2-calendar-cal-solo-fixture-r1",
+  "domain": "browser",
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "status": "completed",
+  "success": false,
+  "quality": 0.875,
+  "checks": {
+    "data-unchanged": {
+      "passed": true
+    },
+    "exactly-one-booking": {
+      "passed": true
+    },
+    "title": {
+      "passed": true
+    },
+    "day": {
+      "passed": true
+    },
+    "start": {
+      "passed": true
+    },
+    "duration": {
+      "passed": true
+    },
+    "room": {
+      "passed": false
+    },
+    "attendees": {
+      "passed": true
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 64.82800000000134,
+  "verification_seconds": 0.8439999999973224,
+  "agent_seconds": 61.484000000004016,
+  "cleanup_seconds": 2.1560000000026776,
+  "tokens": 0,
+  "known_tokens": 0,
+  "token_usage_complete": true,
+  "model_calls": 20,
+  "tool_calls": 19,
+  "turns": 20,
+  "coordination_messages": 0,
+  "counters": {
+    "solo_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_tokens": 0,
+    "solo_model_seconds": 0
+  },
+  "estimated_usd": null,
+  "actual_usd": null,
+  "peak_harness_and_child_rss_bytes": 1946968064,
+  "peak_ollama_service_rss_bytes": 82546688,
+  "local_monetary_cost": null,
+  "finished_at": "2026-12-03T06:31:33.556084+00:00",
+  "worker_elapsed_seconds": 62.32800000000134,
+  "supervisor_overhead_seconds": 2.5
+}

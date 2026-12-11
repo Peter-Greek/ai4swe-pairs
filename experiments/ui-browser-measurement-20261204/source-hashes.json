@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-04",
+  "note": "source after the Dec 4 measurement controls (zero-usage 429 pause, Claude two-turn relaxation, selection order, window-start guard, probes only for selected models, soft pause)",
+  "previous_source_hash": "18789a1836232dbe41181bb3512a37dce545c4f7abe9e87e73f45cb4f5d2982e",
+  "source_hash": "c12d902d65f2ac9af4f049cad6ab9cb2333d2ff3fea26ea9e8a83954b327b55a",
+  "suite_hash": "8bc15e6cdaf9c31e35826dcbe792817a682cce00405320557c488fa4b431349d",
+  "ui_worker_sha256": "efcbf3f4ffca2c53e02acfce595dd8f8b4c17144c187f3a79a4e3bcee23d8aa8",
+  "ui2_worker_sha256": "7b5c5c5f3984e9ccf74fee460c31e10ff7c4b7da88cae325aa5855ff361d629e",
+  "study_bridge_sha256": "f60fa261a39f42308c66e02f89f36adfdd6f599174c194b4a40ebc26bb4d4b68",
+  "files_sha256": {
+    "src/ai4swe/providers.py": "c9c8df682409cb98495538c680f8ce70076f51c7f80656e97afb89fd1d8706be",
+    "src/ai4swe/safety.py": "4c127cefa860122346808c701e1ba0075a38a169b7b12829f70a4629f9328ae7",
+    "src/ai4swe/subscriptions.py": "f26feb18342e1d9af00d154991e201050658cc42ab376778a4f5f88916eb372f",
+    "src/ai4swe/vm_clients.py": "c814ef62ae4ed2f6f82749d95a595a198c40563c2bae6a3453dc78f3e5d3e9bf",
+    "src/ai4swe/engine.py": "6a83aa78a8198216001b60c754fbc0d9a68a194f2cd2bf8b2216210cc23f454c",
+    "src/ai4swe/suite.py": "8dac82a4ad2beb23b1d7ef148cc7fa56a86e4e509ee7dfdba518cf431ae6a4a7",
+    "src/ai4swe/isolation.py": "1dba2d1b89c4b1465bc13fd87fdcbb34e66290bc82a3ba0d9d3d7d69eaf772e5",
+    "src/ai4swe/assets/vm-study-client.py": "0f5258e59a4d4b77784f7f7037c184a1e2c707c5bb35d9b6e61de6c36400ebd8",
+    "src/ai4swe/assets/vm-ui2-worker.py": "7b5c5c5f3984e9ccf74fee460c31e10ff7c4b7da88cae325aa5855ff361d629e",
+    "src/ai4swe/ui2_tasks.py": "7eb39c89dd40163b6a298dbe3162cbbd2ca41842bbd00f039622931a491f2d27",
+    "src/ai4swe/ui2_oracle.py": "5073a13462021f5940b87b86f5146df59b90cf7640d33757a94a16379ec13a76",
+    "src/ai4swe/vm_ui2.py": "1ffe9f73d6553fd42851c4180537cce2be59f09ae22e1413f3f29c0ee0228b77",
+    "tests/test_ui2_measurement_controls.py": "49828fdd26ec0633f397e189f00b349c5796f5b7ab287c0918d06422f3fc93e1",
+    "tests/fixtures/claude_native/usage-limit-429.json": "9b84197672cea108f863e6757e5b8ea3da227444396d2a88ef4cc73f12227259",
+    "tests/fixtures/claude_native/two-native-turns.json": "28dc670cabc4fd78fc1cc3dacb23bed3fdf2bacecc18c675ae631dd514b8a88a"
+  }
+}

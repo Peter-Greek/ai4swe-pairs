@@ -1,0 +1,139 @@
+{
+  "rule": "docs/browser-frontier-ui4-preregistration.md, Stage 1 band rule",
+  "document_sha256": "20334bb683a7799f685381b5b3f3d483c6b2135d8ef3dca41f66b0d61bd2a056",
+  "screen_plan_hash": "50378d7400732b8dbdc32a44158f63e9ba774015f68dcacc98f08c8a2316e1cc",
+  "screen_preregistration_sha256": "ecd9900668f642dfd89a59229bff15e9713ba005aeabdc8d5d3c6f0c919911d3",
+  "pending_rows": [
+    "0026-b4-allocation-cal2-solo-hydrogen-low-r1",
+    "0018-b4-access-cal2-solo-hydrogen-low-r1",
+    "0036-b4-rota-cal2-solo-hydrogen-low-r1",
+    "0022-b4-claims-cal2-solo-hydrogen-low-r1",
+    "0024-b4-expenses-cal3-solo-hydrogen-low-r1",
+    "0035-b4-allocation-cal3-solo-hydrogen-low-r1",
+    "0031-b4-access-cal3-solo-hydrogen-low-r1",
+    "0044-b4-rota-cal3-solo-hydrogen-low-r1",
+    "0023-b4-claims-cal3-solo-hydrogen-low-r1"
+  ],
+  "exhausted_rows": [],
+  "families": {
+    "expenses": {
+      "band": "excluded",
+      "reason": "too easy (s >= 3)",
+      "s": 5,
+      "fast_valid": 5,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1,
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "allocation": {
+      "band": "excluded",
+      "reason": "incomplete: 4/6 fast and 3/3 Opus solos valid",
+      "s": 4,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "access": {
+      "band": "excluded",
+      "reason": "incomplete: 4/6 fast and 3/3 Opus solos valid",
+      "s": 3,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          0
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "rota": {
+      "band": "excluded",
+      "reason": "incomplete: 4/6 fast and 3/3 Opus solos valid",
+      "s": 3,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          0
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "claims": {
+      "band": "excluded",
+      "reason": "incomplete: 4/6 fast and 3/3 Opus solos valid",
+      "s": 4,
+      "fast_valid": 4,
+      "o": 3,
+      "opus_valid": 3,
+      "by_condition": {
+        "solo-hydrogen-low": [
+          1
+        ],
+        "solo-haiku-low": [
+          1,
+          1,
+          1
+        ],
+        "solo-opus-low": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "medium": [],
+  "hard": [],
+  "written_at_utc": "2026-12-08T18:31:01.853804+00:00"
+}

@@ -1,0 +1,737 @@
+{
+  "inputs": {
+    "T1": {
+      "label": "T1 repair (Nov 24)",
+      "folder": "compact-measurement-20261124-v2",
+      "store": "compact-measurement-20261124-v2-c53134a015f8",
+      "trials": 432
+    },
+    "T2": {
+      "label": "T2 implement (Nov 28)",
+      "folder": "compact-implement-measurement-20261128-v2",
+      "store": "compact-implement-measurement-20261128-v2-286878fd649c",
+      "trials": 288
+    },
+    "T3": {
+      "label": "T3 mid (Nov 28)",
+      "folder": "compact-mid-measurement-20261128",
+      "store": "compact-mid-measurement-20261128-b03215040d26",
+      "trials": 240
+    },
+    "T4": {
+      "label": "T4 implement2 + Opus (Dec 4)",
+      "folder": "coding-opus-tier-20261204/measurement",
+      "store": "measurement-b36474e3b3be",
+      "trials": 256
+    }
+  },
+  "overall": {
+    "T1": {
+      "passed": 401,
+      "n": 432,
+      "rate": 0.9282
+    },
+    "T2": {
+      "passed": 239,
+      "n": 288,
+      "rate": 0.8299
+    },
+    "T3": {
+      "passed": 189,
+      "n": 192,
+      "rate": 0.9844
+    },
+    "T4": {
+      "passed": 230,
+      "n": 256,
+      "rate": 0.8984
+    }
+  },
+  "planner_effects": {
+    "cells": 75,
+    "mean_delta": 0.0072,
+    "positive": 25,
+    "negative": 20,
+    "zero": 30,
+    "ci_excludes_zero": 2,
+    "ci_excludes_zero_cells": [
+      {
+        "tier": "T2",
+        "planner": "hydrogen-medium",
+        "coder": "luna-low",
+        "delta": 0.375
+      },
+      {
+        "tier": "T4",
+        "planner": "luna-low",
+        "coder": "haiku-low",
+        "delta": -0.25
+      }
+    ]
+  },
+  "self_planning_vs_direct": [
+    {
+      "tier": "T3",
+      "coder": "haiku-low",
+      "delta_solo_minus_direct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n": 16
+    },
+    {
+      "tier": "T3",
+      "coder": "hydrogen-low",
+      "delta_solo_minus_direct": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "n": 16
+    },
+    {
+      "tier": "T3",
+      "coder": "luna-low",
+      "delta_solo_minus_direct": -0.0625,
+      "ci": [
+        -0.1875,
+        0.0
+      ],
+      "n": 16
+    },
+    {
+      "tier": "T4",
+      "coder": "haiku-low",
+      "delta_solo_minus_direct": 0.0625,
+      "ci": [
+        0.0,
+        0.1875
+      ],
+      "n": 16
+    },
+    {
+      "tier": "T4",
+      "coder": "hydrogen-low",
+      "delta_solo_minus_direct": 0.0625,
+      "ci": [
+        0.0,
+        0.1875
+      ],
+      "n": 16
+    },
+    {
+      "tier": "T4",
+      "coder": "luna-low",
+      "delta_solo_minus_direct": -0.0625,
+      "ci": [
+        -0.3125,
+        0.1875
+      ],
+      "n": 16
+    }
+  ],
+  "opus_planner_pooled": {
+    "delta": -0.0417,
+    "ci": [
+      -0.1458,
+      0.0625
+    ],
+    "opus_solo_rate": 0.9375
+  },
+  "gap_vs_effect": {
+    "cells": 75,
+    "spearman_gap_delta": 0.4093,
+    "p": 0.0003,
+    "spearman_headroom_delta": 0.3953,
+    "p_headroom": 0.0004,
+    "ols_HC3": {
+      "Intercept": {
+        "coef": -0.0085,
+        "ci": [
+          -0.0535,
+          0.0366
+        ],
+        "p": 0.7128
+      },
+      "gap": {
+        "coef": 0.2785,
+        "ci": [
+          -0.023,
+          0.5801
+        ],
+        "p": 0.0703
+      },
+      "headroom": {
+        "coef": 0.1318,
+        "ci": [
+          -0.3419,
+          0.6055
+        ],
+        "p": 0.5856
+      }
+    },
+    "r2": 0.2033,
+    "mean_delta_stronger_planner": 0.0551,
+    "n_stronger": 31,
+    "mean_delta_weaker_planner": -0.0484,
+    "n_weaker": 31,
+    "mean_delta_equal": 0.0256,
+    "n_equal": 13,
+    "within_coder_spearman_planner_ability_vs_delta": {
+      "rho": 0.1577,
+      "p": 0.1767,
+      "cells": 75
+    },
+    "spearman_coder_solo_rate_vs_delta": {
+      "rho": -0.3953,
+      "p": 0.0004
+    }
+  },
+  "logit_main": {
+    "n": 1168,
+    "terms": {
+      "Intercept": {
+        "odds_ratio": 19.0,
+        "ci": [
+          9.2866,
+          38.8729
+        ],
+        "p": 0.0
+      },
+      "C(coder_model)[T.hydrogen]": {
+        "odds_ratio": 0.9336,
+        "ci": [
+          0.4891,
+          1.7823
+        ],
+        "p": 0.8351
+      },
+      "C(coder_model)[T.luna]": {
+        "odds_ratio": 0.7316,
+        "ci": [
+          0.4669,
+          1.1463
+        ],
+        "p": 0.1726
+      },
+      "C(coder_model)[T.opus]": {
+        "odds_ratio": 1.6438,
+        "ci": [
+          0.1742,
+          15.5098
+        ],
+        "p": 0.6643
+      },
+      "C(coder_effort)[T.medium]": {
+        "odds_ratio": 0.59,
+        "ci": [
+          0.3177,
+          1.0957
+        ],
+        "p": 0.0948
+      },
+      "C(plan_source, Treatment('self'))[T.none]": {
+        "odds_ratio": 1.2573,
+        "ci": [
+          0.4025,
+          3.9271
+        ],
+        "p": 0.6936
+      },
+      "C(plan_source, Treatment('self'))[T.other model]": {
+        "odds_ratio": 1.0541,
+        "ci": [
+          0.7492,
+          1.4832
+        ],
+        "p": 0.7623
+      },
+      "C(tier)[T.T2]": {
+        "odds_ratio": 0.3738,
+        "ci": [
+          0.099,
+          1.411
+        ],
+        "p": 0.1465
+      },
+      "C(tier)[T.T3]": {
+        "odds_ratio": 3.5066,
+        "ci": [
+          0.694,
+          17.7182
+        ],
+        "p": 0.129
+      },
+      "C(tier)[T.T4]": {
+        "odds_ratio": 0.4803,
+        "ci": [
+          0.1873,
+          1.2313
+        ],
+        "p": 0.1268
+      }
+    }
+  },
+  "logit_pairs_gap": {
+    "n": 840,
+    "gap_odds_ratio_per_1.0": 0.2285,
+    "gap_odds_ratio_per_0.1": 0.8628,
+    "ci_per_0.1": [
+      0.7317,
+      1.0172
+    ],
+    "p": 0.079
+  },
+  "items": {
+    "T1": {
+      "instances": 12,
+      "solved_by_every_config": 4,
+      "solved_by_none": 0,
+      "informative": 8,
+      "median_p_solved": 0.9583,
+      "hardest": [
+        {
+          "instance": "T1:repair-portfolio-r1",
+          "p_solved": 0.778
+        },
+        {
+          "instance": "T1:repair-packages-r2",
+          "p_solved": 0.861
+        },
+        {
+          "instance": "T1:repair-packages-r3",
+          "p_solved": 0.861
+        }
+      ]
+    },
+    "T2": {
+      "instances": 8,
+      "solved_by_every_config": 2,
+      "solved_by_none": 0,
+      "informative": 6,
+      "median_p_solved": 0.9722,
+      "hardest": [
+        {
+          "instance": "T2:implement-portfolio-r2",
+          "p_solved": 0.417
+        },
+        {
+          "instance": "T2:implement-portfolio-r1",
+          "p_solved": 0.444
+        },
+        {
+          "instance": "T2:implement-packages-r2",
+          "p_solved": 0.861
+        }
+      ]
+    },
+    "T3": {
+      "instances": 16,
+      "solved_by_every_config": 14,
+      "solved_by_none": 0,
+      "informative": 2,
+      "median_p_solved": 1.0,
+      "hardest": [
+        {
+          "instance": "T3:mid-calc-r4",
+          "p_solved": 0.833
+        },
+        {
+          "instance": "T3:mid-calc-r1",
+          "p_solved": 0.917
+        },
+        {
+          "instance": "T3:mid-calc-r2",
+          "p_solved": 1.0
+        }
+      ]
+    },
+    "T4": {
+      "instances": 16,
+      "solved_by_every_config": 6,
+      "solved_by_none": 0,
+      "informative": 10,
+      "median_p_solved": 0.9375,
+      "hardest": [
+        {
+          "instance": "T4:implement2-portfolio-r1",
+          "p_solved": 0.562
+        },
+        {
+          "instance": "T4:implement2-ledger-r4",
+          "p_solved": 0.812
+        },
+        {
+          "instance": "T4:implement2-packages-r3",
+          "p_solved": 0.812
+        }
+      ]
+    }
+  },
+  "pseudo_r2_condition_vs_instance": {
+    "T1": {
+      "condition": 0.1949,
+      "instance": 0.1381,
+      "both": 0.3423
+    },
+    "T2": {
+      "condition": 0.0958,
+      "instance": 0.3833,
+      "both": 0.5097
+    },
+    "T3": {
+      "condition": 0.1011,
+      "instance": 0.1985,
+      "both": 0.3
+    },
+    "T4": {
+      "condition": 0.1104,
+      "instance": 0.1643,
+      "both": 0.2825
+    }
+  },
+  "family_rates": {
+    "T1:ledger": 0.9907,
+    "T1:packages": 0.8889,
+    "T1:portfolio": 0.8426,
+    "T1:route": 0.9907,
+    "T2:ledger": 0.9861,
+    "T2:packages": 0.9167,
+    "T2:portfolio": 0.4306,
+    "T2:route": 0.9861,
+    "T3:calc": 0.9375,
+    "T3:holds": 1.0,
+    "T3:justify": 1.0,
+    "T3:lfu": 1.0,
+    "T4:ledger": 0.9062,
+    "T4:packages": 0.9062,
+    "T4:portfolio": 0.7812,
+    "T4:route": 1.0
+  },
+  "correlations_with_success": {
+    "known_tokens": -0.106,
+    "plan_tokens": -0.012,
+    "code_tokens": -0.138,
+    "active_seconds": -0.224,
+    "plan_chars": 0.109,
+    "code_lines": -0.155,
+    "coder_solo_rate": 0.177,
+    "planner_solo_rate": 0.079
+  },
+  "correlation_n": {
+    "known_tokens": 1168,
+    "plan_tokens": 1072,
+    "code_tokens": 1167,
+    "active_seconds": 1168,
+    "plan_chars": 1071,
+    "code_lines": 1135,
+    "coder_solo_rate": 1168,
+    "planner_solo_rate": 1072
+  },
+  "plans": {
+    "n": 1071,
+    "median_chars": 1198.0,
+    "at_cap_rate": 0.4977,
+    "at_cap_rate_by_planner_model": {
+      "haiku": 1.0,
+      "hydrogen": 0.4375,
+      "luna": 0.0,
+      "opus": 0.7969
+    },
+    "median_chars_by_planner_model": {
+      "haiku": 1200.0,
+      "hydrogen": 1184.0,
+      "luna": 779.5,
+      "opus": 1200.0
+    },
+    "success_at_cap": 0.9287,
+    "success_below_cap": 0.8792,
+    "logit_within_coder": {
+      "plan_k": {
+        "odds_ratio": 1.1971,
+        "ci": [
+          1.0083,
+          1.4213
+        ],
+        "p": 0.0399
+      },
+      "plan_at_cap": {
+        "odds_ratio": 1.0663,
+        "ci": [
+          0.6084,
+          1.8689
+        ],
+        "p": 0.8226
+      }
+    },
+    "logit_within_coder_and_planner": {
+      "plan_k": {
+        "odds_ratio": 1.4745,
+        "ci": [
+          0.954,
+          2.2791
+        ],
+        "p": 0.0805
+      }
+    }
+  },
+  "code": {
+    "median_lines_pass": 51.0,
+    "median_lines_fail": 74.5,
+    "median_lines_by_coder_model": {
+      "haiku": 52.5,
+      "hydrogen": 53.0,
+      "luna": 50.0,
+      "opus": 60.0
+    },
+    "mannwhitney_p": 0.0
+  },
+  "failures": {
+    "total": 109,
+    "by_category": {
+      "passes public, fails hidden tests": 63,
+      "no gradable code": 33,
+      "fails public tests": 13
+    },
+    "budget_fail": 42,
+    "budget_fail_by_tier": {
+      "T1": 0,
+      "T2": 35,
+      "T3": 0,
+      "T4": 7
+    },
+    "budget_fail_by_category": {
+      "fails public tests": 0,
+      "no gradable code": 0,
+      "passes public, fails hidden tests": 42
+    },
+    "no_code_by_coder": [
+      {
+        "tier": "T1",
+        "coder": "haiku-low",
+        "n": 1
+      },
+      {
+        "tier": "T1",
+        "coder": "haiku-medium",
+        "n": 4
+      },
+      {
+        "tier": "T1",
+        "coder": "hydrogen-medium",
+        "n": 20
+      },
+      {
+        "tier": "T2",
+        "coder": "haiku-medium",
+        "n": 1
+      },
+      {
+        "tier": "T2",
+        "coder": "hydrogen-medium",
+        "n": 5
+      },
+      {
+        "tier": "T4",
+        "coder": "haiku-low",
+        "n": 2
+      }
+    ],
+    "no_code_failure_kind": {
+      "output_limit": 25,
+      "output_format": 7,
+      "unknown": 1
+    },
+    "by_tier": {
+      "T1": {
+        "no gradable code": 25,
+        "passes public, fails hidden tests": 4,
+        "fails public tests": 2
+      },
+      "T2": {
+        "passes public, fails hidden tests": 38,
+        "no gradable code": 6,
+        "fails public tests": 5
+      },
+      "T3": {
+        "fails public tests": 3
+      },
+      "T4": {
+        "passes public, fails hidden tests": 21,
+        "fails public tests": 3,
+        "no gradable code": 2
+      }
+    },
+    "hidden_fail_rate_given_public_pass": {
+      "haiku": 0.0512,
+      "hydrogen": 0.0223,
+      "luna": 0.0928,
+      "opus": 0.0625
+    },
+    "hidden_fail_rate_by_plan_source": {
+      "none": 0.0421,
+      "other model": 0.0596,
+      "self": 0.0495
+    },
+    "T4_fuel_x10_regrade": {
+      "failed_workflows": 26,
+      "gradable_candidates": 24,
+      "pass_with_more_fuel": 7
+    }
+  },
+  "noise_floor": {
+    "t3_reruns": [
+      {
+        "coder": "haiku-low",
+        "n": 16,
+        "first": 1.0,
+        "rerun": 1.0,
+        "agreement": 1.0,
+        "kappa": null,
+        "discordant": 0,
+        "mcnemar_p": 1.0
+      },
+      {
+        "coder": "hydrogen-low",
+        "n": 16,
+        "first": 1.0,
+        "rerun": 1.0,
+        "agreement": 1.0,
+        "kappa": null,
+        "discordant": 0,
+        "mcnemar_p": 1.0
+      },
+      {
+        "coder": "luna-low",
+        "n": 16,
+        "first": 0.9375,
+        "rerun": 0.875,
+        "agreement": 0.9375,
+        "kappa": 0.6364,
+        "discordant": 1,
+        "mcnemar_p": 1.0
+      }
+    ],
+    "binomial_half_width_95_at_p0.8_n16": 0.196,
+    "pooled_rerun_disagreement": 0.0208
+  },
+  "cost": {
+    "T1": {
+      "cheapest_per_success": [
+        {
+          "condition": "haiku-medium-plans-haiku-low",
+          "rate": 1.0,
+          "tokens_per_success": 10234.25
+        },
+        {
+          "condition": "haiku-low-plans-haiku-medium",
+          "rate": 1.0,
+          "tokens_per_success": 10362.5
+        },
+        {
+          "condition": "solo-haiku-medium",
+          "rate": 0.917,
+          "tokens_per_success": 10836.727
+        }
+      ]
+    },
+    "T2": {
+      "cheapest_per_success": [
+        {
+          "condition": "haiku-medium-plans-haiku-low",
+          "rate": 1.0,
+          "tokens_per_success": 9708.375
+        },
+        {
+          "condition": "haiku-low-plans-haiku-medium",
+          "rate": 1.0,
+          "tokens_per_success": 10387.125
+        },
+        {
+          "condition": "solo-haiku-low",
+          "rate": 0.875,
+          "tokens_per_success": 10767.0
+        }
+      ]
+    },
+    "T3": {
+      "cheapest_per_success": [
+        {
+          "condition": "direct-haiku-low",
+          "rate": 1.0,
+          "tokens_per_success": 5298.562
+        },
+        {
+          "condition": "solo-haiku-low",
+          "rate": 1.0,
+          "tokens_per_success": 9712.0
+        },
+        {
+          "condition": "direct-luna-low",
+          "rate": 1.0,
+          "tokens_per_success": 10638.625
+        }
+      ]
+    },
+    "T4": {
+      "cheapest_per_success": [
+        {
+          "condition": "direct-haiku-low",
+          "rate": 0.875,
+          "tokens_per_success": 6761.214
+        },
+        {
+          "condition": "solo-opus-low",
+          "rate": 0.938,
+          "tokens_per_success": 7635.067
+        },
+        {
+          "condition": "solo-haiku-low",
+          "rate": 0.938,
+          "tokens_per_success": 11069.533
+        }
+      ]
+    },
+    "plan_token_share_median": 0.475,
+    "tokens_success_spearman_by_tier": {
+      "T1": -0.217,
+      "T2": -0.106,
+      "T3": -0.065,
+      "T4": 0.023
+    }
+  },
+  "browser": {
+    "trials": 77,
+    "infra_errors": 3,
+    "passed": 71,
+    "rate_excl_infra": 0.9595,
+    "wrong_answers": [
+      {
+        "run_id": "0080-b2-invoices-2-luna-low-leads-hydrogen-low-r1",
+        "condition": "luna-low-leads-hydrogen-low",
+        "failure": "wrong answer"
+      },
+      {
+        "run_id": "0196-b2-invoices-3-luna-low-leads-hydrogen-low-r1",
+        "condition": "luna-low-leads-hydrogen-low",
+        "failure": "wrong answer"
+      },
+      {
+        "run_id": "0150-b2-tickets-4-luna-low-leads-hydrogen-low-r1",
+        "condition": "luna-low-leads-hydrogen-low",
+        "failure": "wrong answer"
+      }
+    ],
+    "tokens_vs_tool_calls_spearman": 0.696,
+    "seconds_vs_tool_calls_spearman": 0.55,
+    "success_vs_tokens_spearman": 0.342,
+    "pair_vs_solo_token_ratio": 1.012,
+    "family_rates": {
+      "calendar": 1.0,
+      "invoices": 0.8947,
+      "shop": 1.0,
+      "tickets": 0.9444
+    }
+  }
+}

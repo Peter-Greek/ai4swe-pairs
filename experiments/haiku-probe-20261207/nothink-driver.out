@@ -1,0 +1,7 @@
+{"at": "2026-12-07T11:26:48.973454+00:00", "event": "driver_start", "campaign": "nothink", "end": "2026-12-07 18:56:48.973454+00:00"}
+{"at": "2026-12-07T11:26:51.140905+00:00", "event": "gauge", "label": "nothink-before", "five_hour": 0.01, "seven_day": 0.21, "five_hour_resets_at": 1796660400, "decision": "ok", "error": null}
+{"at": "2026-12-07T11:26:51.606965+00:00", "event": "status", "done": 0, "planned": 4, "passed": 0, "pending": 4, "phase": null, "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-07T11:26:51.606965+00:00", "event": "session_start", "minutes": 448, "log": "nothink-session-01.log"}
+{"at": "2026-12-07T11:39:51.622666+00:00", "event": "session_end", "exit_code": 0}
+{"at": "2026-12-07T11:39:52.030781+00:00", "event": "status", "done": 4, "planned": 4, "passed": 3, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-07T11:39:52.429232+00:00", "event": "driver_end", "reason": "complete", "status": {"done": 4, "planned": 4, "passed": 3, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null]}}}

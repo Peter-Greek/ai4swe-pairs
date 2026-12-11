@@ -1,0 +1,15 @@
+id,task,condition,repeat,planner,coder,state,success,status,active_seconds,queue_to_finish_seconds,known_tokens,usage_complete,public_passed,private_passed,grader_seconds,failure_kind
+0000-implement2-route-cal1-solo-haiku-low,implement2-route-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,True,passed,20.125,22.708999,8361,True,True,True,2.9219999999986612,
+0001-implement2-route-cal1-opus-low-plans-luna-low,implement2-route-cal1,opus-low-plans-luna-low,1,opus-low,luna-low,done,True,passed,22.811999999990803,36.018602,13649,True,True,True,2.9059999999954016,
+0002-implement2-portfolio-cal1-opus-low-plans-haiku-low,implement2-portfolio-cal1,opus-low-plans-haiku-low,1,opus-low,haiku-low,done,False,incorrect,32.625000000007276,35.934654,10127,True,True,False,3.860000000000582,
+0003-implement2-portfolio-cal1-solo-opus-low,implement2-portfolio-cal1,solo-opus-low,1,opus-low,opus-low,done,True,passed,24.48399999999674,28.659764,7727,True,True,True,2.952999999994063,
+0004-implement2-portfolio-cal1-solo-luna-low,implement2-portfolio-cal1,solo-luna-low,1,luna-low,luna-low,done,False,incorrect,36.9230000000025,39.732979,21337,True,True,False,4.281999999999243,
+0005-implement2-route-cal1-opus-low-plans-hydrogen-low,implement2-route-cal1,opus-low-plans-hydrogen-low,1,opus-low,hydrogen-low,done,True,passed,23.125000000007276,26.860094,15070,True,True,True,2.9060000000026776,
+0006-implement2-portfolio-cal1-solo-hydrogen-low,implement2-portfolio-cal1,solo-hydrogen-low,1,hydrogen-low,hydrogen-low,done,True,passed,39.171999999991385,42.75678,26361,True,True,True,2.9059999999954016,
+0007-implement2-portfolio-cal1-opus-low-plans-hydrogen-low,implement2-portfolio-cal1,opus-low-plans-hydrogen-low,1,opus-low,hydrogen-low,done,True,passed,32.220000000001164,38.517963,17507,True,True,True,2.9219999999986612,
+0008-implement2-route-cal1-solo-luna-low,implement2-route-cal1,solo-luna-low,1,luna-low,luna-low,done,True,passed,25.10899999999674,38.537936,20624,True,True,True,3.014999999999418,
+0009-implement2-portfolio-cal1-solo-haiku-low,implement2-portfolio-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,False,output_format,62.921000000002095,66.046855,22628,True,,False,0,output_format
+0010-implement2-route-cal1-opus-low-plans-haiku-low,implement2-route-cal1,opus-low-plans-haiku-low,1,opus-low,haiku-low,done,True,passed,16.358999999989464,18.115596,7117,True,True,True,2.9059999999954016,
+0011-implement2-route-cal1-solo-opus-low,implement2-route-cal1,solo-opus-low,1,opus-low,opus-low,done,True,passed,16.077000000004773,18.625329,6508,True,True,True,2.9060000000026776,
+0012-implement2-portfolio-cal1-opus-low-plans-luna-low,implement2-portfolio-cal1,opus-low-plans-luna-low,1,opus-low,luna-low,done,False,incorrect,40.71800000000076,45.172579,14737,True,True,False,4.10899999999674,
+0013-implement2-route-cal1-solo-hydrogen-low,implement2-route-cal1,solo-hydrogen-low,1,hydrogen-low,hydrogen-low,done,True,passed,27.639999999999418,30.918224,23716,True,True,True,2.9060000000026776,

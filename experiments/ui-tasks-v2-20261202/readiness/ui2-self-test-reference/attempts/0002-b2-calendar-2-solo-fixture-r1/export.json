@@ -1,0 +1,19 @@
+{
+  "state": {
+    "bookings": [
+      {
+        "title": "Budget sync",
+        "day": "2026-12-08",
+        "start": "10:00",
+        "duration": "60",
+        "room": "R4",
+        "attendees": [
+          "p1",
+          "p2",
+          "p5"
+        ]
+      }
+    ]
+  },
+  "data_sha256": "ae7119726f77fe88b40ea8ec3db2810fa386ba565b5b5fdd17945d7f49145ead"
+}

@@ -1,0 +1,16 @@
+{
+  "job_id": "0087-frontier2-perft-cal3-solo-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 294.18799999999464,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 297.125546,
+  "known_tokens": 91201,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-07T01:10:31.656816+00:00"
+}

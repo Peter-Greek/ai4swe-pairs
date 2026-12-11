@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-04T10:51:33.257163+00:00",
+  "inference_calls": 0,
+  "models": {
+    "luna-low": {
+      "verified": true,
+      "requested_model": "gpt-6-luna",
+      "cli_version": "codex-cli 0.169.0",
+      "account": {
+        "auth_type": "chatgpt",
+        "plan": "plus",
+        "quota": {
+          "primary": {
+            "usedPercent": 1,
+            "windowDurationMins": 300,
+            "resetsAt": 1796382269
+          },
+          "secondary": {
+            "usedPercent": 11,
+            "windowDurationMins": 10080,
+            "resetsAt": 1796896296
+          },
+          "credits": {
+            "hasCredits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "spendControlReached": false
+        }
+      },
+      "catalog_lists_model": true
+    },
+    "haiku-low": {
+      "verified": true,
+      "requested_model": "claude-haiku-5-5",
+      "cli_version": "2.1.326 (Claude Code)",
+      "account": {
+        "loggedIn": true,
+        "authMethod": "claude.ai",
+        "apiProvider": "firstParty",
+        "subscriptionType": "team",
+        "hasExtraUsageEnabled": false,
+        "billingType": "stripe_subscription",
+        "seatTier": "team_labs_premium",
+        "profile": ".claude2"
+      }
+    },
+    "hydrogen-low": {
+      "verified": true,
+      "requested_model": "gemini-4-hydrogen",
+      "cli_version": "1.5.9",
+      "account": {
+        "route": "native signed-in account",
+        "use_g1_credits_override": false,
+        "visual_input": false,
+        "fresh_home_auth_only": true
+      },
+      "catalog_lists_model": true
+    },
+    "opus-low": {
+      "verified": true,
+      "requested_model": "claude-opus-5-5",
+      "cli_version": "2.1.326 (Claude Code)",
+      "account": {
+        "loggedIn": true,
+        "authMethod": "claude.ai",
+        "apiProvider": "firstParty",
+        "subscriptionType": "team",
+        "hasExtraUsageEnabled": false,
+        "billingType": "stripe_subscription",
+        "seatTier": "team_labs_premium",
+        "profile": ".claude2"
+      }
+    }
+  },
+  "bridge_sha256": "f60fa261a39f42308c66e02f89f36adfdd6f599174c194b4a40ebc26bb4d4b68",
+  "account_vm_running_after": false
+}

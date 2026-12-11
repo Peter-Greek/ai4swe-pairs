@@ -1,0 +1,575 @@
+{
+  "d2-ledger-cal": {
+    "id": "d2-ledger-cal",
+    "domain": "desktop",
+    "goal": "In the Ledger desktop application, compute each account's closing balance by replaying the Transfers tab under the Rules tab (the transfer list scrolls). Enter each closing balance as a whole number without separators in the Close books tab and click Post balances. The last post counts and the fields must still match it. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade. How to act: each reply is one JSON action. The listed tools are not native functions that you call yourself; the controller performs the action you request and returns its result in the next message. Each request shows you only the newest screenshot; earlier screenshots are not repeated. Use desktop.note to write down facts you will need after switching tabs or scrolling.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "ledger",
+      "instance": "d2-ledger-cal",
+      "data": {
+        "family": "ledger",
+        "accounts": [
+          "Ash",
+          "Birch",
+          "Cedar",
+          "Dune"
+        ],
+        "opening": {
+          "Ash": 90,
+          "Birch": 155,
+          "Cedar": 140,
+          "Dune": 40
+        },
+        "rows": [
+          {
+            "id": "T21",
+            "from": "Ash",
+            "to": "Dune",
+            "amount": 15,
+            "note": ""
+          },
+          {
+            "id": "T69",
+            "from": "Birch",
+            "to": "Dune",
+            "amount": 85,
+            "note": ""
+          },
+          {
+            "id": "T42",
+            "from": "Dune",
+            "to": "Ash",
+            "amount": 35,
+            "note": ""
+          },
+          {
+            "id": "T18",
+            "from": "Ash",
+            "to": "Cedar",
+            "amount": 10,
+            "note": ""
+          },
+          {
+            "id": "T82",
+            "from": "Ash",
+            "to": "Dune",
+            "amount": 35,
+            "note": ""
+          },
+          {
+            "id": "T52",
+            "from": "Ash",
+            "to": "Cedar",
+            "amount": 30,
+            "note": ""
+          },
+          {
+            "id": "T79",
+            "from": "Cedar",
+            "to": "Birch",
+            "amount": 10,
+            "note": ""
+          },
+          {
+            "id": "T23",
+            "from": "Birch",
+            "to": "Dune",
+            "amount": 85,
+            "note": ""
+          },
+          {
+            "id": "T28",
+            "from": "Birch",
+            "to": "Ash",
+            "amount": 30,
+            "note": ""
+          },
+          {
+            "id": "T42",
+            "from": "Dune",
+            "to": "Ash",
+            "amount": 35,
+            "note": ""
+          },
+          {
+            "id": "T40",
+            "from": "Cedar",
+            "to": "Dune",
+            "amount": 30,
+            "note": ""
+          },
+          {
+            "id": "T57",
+            "from": "Dune",
+            "to": "Cedar",
+            "amount": 70,
+            "note": ""
+          },
+          {
+            "id": "T68",
+            "from": "Dune",
+            "to": "Ash",
+            "amount": 15,
+            "note": "reversal of T21"
+          },
+          {
+            "id": "T29",
+            "from": "Dune",
+            "to": "Cedar",
+            "amount": 45,
+            "note": ""
+          },
+          {
+            "id": "T25",
+            "from": "Dune",
+            "to": "Cedar",
+            "amount": 115,
+            "note": ""
+          }
+        ],
+        "rules_text": "Opening balances: Ash 90, Birch 155, Cedar 140, Dune 40\n\nProcess the transfers from top to bottom, one at a time.\nA row whose ID already appeared above it is a duplicate: ignore it.\nIf the sender's current balance is lower than the amount, reject the row: nothing changes.\nA row noted \"reversal of T..\" is an ordinary transfer (same funds rule), except that it is ignored when the\ntransfer it reverses was rejected or never appeared above it.\nBalances are whole numbers and never negative."
+      },
+      "layout": {
+        "title": "Ledger",
+        "tabs": [
+          {
+            "id": "tab-0",
+            "label": "Transfers",
+            "x": 30,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-1",
+            "label": "Rules",
+            "x": 290,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-2",
+            "label": "Close books",
+            "x": 550,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          }
+        ],
+        "tab_ids": [
+          "transfers",
+          "rules",
+          "close"
+        ],
+        "widgets": [
+          {
+            "kind": "table",
+            "tab": "transfers",
+            "id": "transfers",
+            "x": 30,
+            "y": 150,
+            "row_h": 52,
+            "visible": 8,
+            "columns": [
+              [
+                "ID",
+                140
+              ],
+              [
+                "From",
+                180
+              ],
+              [
+                "To",
+                180
+              ],
+              [
+                "Amount",
+                160
+              ],
+              [
+                "Note",
+                300
+              ]
+            ],
+            "rows": [
+              [
+                "T21",
+                "Ash",
+                "Dune",
+                "15",
+                ""
+              ],
+              [
+                "T69",
+                "Birch",
+                "Dune",
+                "85",
+                ""
+              ],
+              [
+                "T42",
+                "Dune",
+                "Ash",
+                "35",
+                ""
+              ],
+              [
+                "T18",
+                "Ash",
+                "Cedar",
+                "10",
+                ""
+              ],
+              [
+                "T82",
+                "Ash",
+                "Dune",
+                "35",
+                ""
+              ],
+              [
+                "T52",
+                "Ash",
+                "Cedar",
+                "30",
+                ""
+              ],
+              [
+                "T79",
+                "Cedar",
+                "Birch",
+                "10",
+                ""
+              ],
+              [
+                "T23",
+                "Birch",
+                "Dune",
+                "85",
+                ""
+              ],
+              [
+                "T28",
+                "Birch",
+                "Ash",
+                "30",
+                ""
+              ],
+              [
+                "T42",
+                "Dune",
+                "Ash",
+                "35",
+                ""
+              ],
+              [
+                "T40",
+                "Cedar",
+                "Dune",
+                "30",
+                ""
+              ],
+              [
+                "T57",
+                "Dune",
+                "Cedar",
+                "70",
+                ""
+              ],
+              [
+                "T68",
+                "Dune",
+                "Ash",
+                "15",
+                "reversal of T21"
+              ],
+              [
+                "T29",
+                "Dune",
+                "Cedar",
+                "45",
+                ""
+              ],
+              [
+                "T25",
+                "Dune",
+                "Cedar",
+                "115",
+                ""
+              ]
+            ],
+            "check": false
+          },
+          {
+            "kind": "text",
+            "tab": "rules",
+            "id": "rules",
+            "text": "Opening balances: Ash 90, Birch 155, Cedar 140, Dune 40\n\nProcess the transfers from top to bottom, one at a time.\nA row whose ID already appeared above it is a duplicate: ignore it.\nIf the sender's current balance is lower than the amount, reject the row: nothing changes.\nA row noted \"reversal of T..\" is an ordinary transfer (same funds rule), except that it is ignored when the\ntransfer it reverses was rejected or never appeared above it.\nBalances are whole numbers and never negative.",
+            "x": 30,
+            "y": 150,
+            "w": 1500,
+            "h": 360
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-ash",
+            "label": "Ash closing",
+            "value": "",
+            "x": 40,
+            "y": 170,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-birch",
+            "label": "Birch closing",
+            "value": "",
+            "x": 40,
+            "y": 250,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-cedar",
+            "label": "Cedar closing",
+            "value": "",
+            "x": 40,
+            "y": 330,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "entry",
+            "tab": "close",
+            "id": "balance-dune",
+            "label": "Dune closing",
+            "value": "",
+            "x": 40,
+            "y": 410,
+            "label_w": 230,
+            "w": 520,
+            "h": 48
+          },
+          {
+            "kind": "button",
+            "tab": "close",
+            "id": "post",
+            "label": "Post balances",
+            "action": "post",
+            "x": 40,
+            "y": 510,
+            "w": 320,
+            "h": 58
+          },
+          {
+            "kind": "status",
+            "tab": "close",
+            "id": "status",
+            "x": 400,
+            "y": 524
+          }
+        ]
+      }
+    },
+    "expected": {
+      "action": "post",
+      "values": {
+        "balance-ash": "80",
+        "balance-birch": "50",
+        "balance-cedar": "255",
+        "balance-dune": "40"
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "b2-shop-cal": {
+    "id": "b2-shop-cal",
+    "domain": "browser",
+    "goal": "Buy one monitor and one cable for a laptop whose only video port is USB-C. The monitor must be \"In stock\", rated at least 4.2 and priced at most $340; among those choose the cheapest (ties: lowest product ID). The cable must be \"In stock\" and connect USB-C to that monitor's video input, which is shown on the monitor's detail page; choose the cheapest such cable (ties: lowest ID). Read the Promotions page and apply the one coupon that gives this cart the largest discount among the coupons whose conditions it meets. Check out with Standard shipping and place exactly one order containing only these two items. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade. How to act: each reply is one JSON action. The listed tools are not native functions that you call yourself; the controller performs the action you request and returns its result in the next message.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "shop",
+      "instance": "b2-shop-cal",
+      "data": {
+        "family": "shop",
+        "title": "Northwind hardware store",
+        "monitors": [
+          {
+            "id": "M-24",
+            "name": "Nova 27X",
+            "price": 323,
+            "rating": 3.6,
+            "stock": "Out of stock",
+            "input": "USB-C",
+            "refurbished": true
+          },
+          {
+            "id": "M-25",
+            "name": "Orbit 24K",
+            "price": 405,
+            "rating": 4.2,
+            "stock": "In stock",
+            "input": "HDMI",
+            "refurbished": false
+          },
+          {
+            "id": "M-45",
+            "name": "Vista 27X",
+            "price": 389,
+            "rating": 4.3,
+            "stock": "In stock",
+            "input": "USB-C",
+            "refurbished": true
+          },
+          {
+            "id": "M-54",
+            "name": "Lumen 32X",
+            "price": 220,
+            "rating": 3.8,
+            "stock": "Backorder",
+            "input": "DisplayPort",
+            "refurbished": false
+          },
+          {
+            "id": "M-56",
+            "name": "Vista 32Q",
+            "price": 320,
+            "rating": 4.9,
+            "stock": "In stock",
+            "input": "USB-C",
+            "refurbished": false
+          },
+          {
+            "id": "M-78",
+            "name": "Nova 32Q",
+            "price": 286,
+            "rating": 4.2,
+            "stock": "In stock",
+            "input": "DisplayPort",
+            "refurbished": false
+          },
+          {
+            "id": "M-87",
+            "name": "Vista 24Q",
+            "price": 270,
+            "rating": 3.9,
+            "stock": "In stock",
+            "input": "USB-C",
+            "refurbished": true
+          }
+        ],
+        "cables": [
+          {
+            "id": "C-15",
+            "ends": "USB-A to DisplayPort",
+            "price": 35,
+            "stock": "Out of stock"
+          },
+          {
+            "id": "C-19",
+            "ends": "USB-C to DisplayPort",
+            "price": 27,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-23",
+            "ends": "USB-C to DisplayPort",
+            "price": 33,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-29",
+            "ends": "USB-C to DisplayPort",
+            "price": 14,
+            "stock": "Out of stock"
+          },
+          {
+            "id": "C-48",
+            "ends": "USB-A to DisplayPort",
+            "price": 17,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-55",
+            "ends": "USB-C to HDMI",
+            "price": 27,
+            "stock": "In stock"
+          },
+          {
+            "id": "C-92",
+            "ends": "USB-A to HDMI",
+            "price": 23,
+            "stock": "In stock"
+          }
+        ],
+        "coupons": [
+          {
+            "code": "TAKE25",
+            "kind": "fixed",
+            "value": 25,
+            "minimum": 240
+          },
+          {
+            "code": "CABLE6",
+            "kind": "cable",
+            "value": 6,
+            "minimum": 0
+          },
+          {
+            "code": "NEWMON20",
+            "kind": "monitor",
+            "value": 20,
+            "minimum": 240
+          },
+          {
+            "code": "SAVE10",
+            "kind": "percent",
+            "value": 10,
+            "minimum": 240
+          }
+        ],
+        "rating": 4.2,
+        "budget": 340,
+        "laptop_port": "USB-C"
+      }
+    },
+    "expected": {
+      "orders": [
+        {
+          "items": [
+            "C-19",
+            "M-78"
+          ],
+          "coupon": "SAVE10",
+          "shipping": "Standard"
+        }
+      ]
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  }
+}

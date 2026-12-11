@@ -1,0 +1,25 @@
+{
+  "values": {
+    "files": [
+      "alpha-r2.txt",
+      "beta-r2.txt",
+      "gamma-r3.txt",
+      "zeta-r2.txt"
+    ]
+  },
+  "events": [
+    {
+      "action": "publish",
+      "values": {
+        "files": [
+          "alpha-r2.txt",
+          "beta-r2.txt",
+          "gamma-r3.txt",
+          "zeta-r2.txt"
+        ]
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "9aa91882a0a9edea20a3a2dbabf61466771fece1eb66488f55f32468e9a1f68f"
+}

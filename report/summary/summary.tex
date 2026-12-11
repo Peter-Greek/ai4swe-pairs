@@ -1,0 +1,245 @@
+% CSCI 680 findings summary, Fall 2026. Numbers: ../study_numbers.py; figures: ../make_figures.py.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}
+\usepackage[margin=0.9in,top=0.8in,bottom=0.8in,headheight=18pt,headsep=16pt]{geometry}
+\usepackage{xcolor,graphicx,array,booktabs,tabularx}
+\usepackage{titlesec,enumitem,microtype,fancyhdr,needspace}
+\usepackage[font=small,labelfont={sf,bf},labelsep=period,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Does a Second AI Model Help? Findings Summary},pdfauthor={Panagiotis Hairatidis},
+  pdfsubject={CSCI 680 term project, Fall 2026}}
+\urlstyle{same}
+\graphicspath{{../figures/}{../assets/}{../../assets/}}
+\definecolor{wmgreen}{HTML}{004E38}
+\definecolor{wmgold}{HTML}{B79257}
+\definecolor{wmink}{HTML}{1A2320}
+\definecolor{wmmuted}{HTML}{5D6C65}
+\definecolor{wmrule}{HTML}{D8DCDB}
+\definecolor{wmpale}{HTML}{F3F6F3}
+\definecolor{goldpale}{HTML}{FAF5EC}
+\color{wmink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{10pt plus 2pt}
+\setlength{\floatsep}{8pt plus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\titleformat{\section}{\needspace{5\baselineskip}\large\sffamily\bfseries\color{wmgreen}}
+  {\textcolor{wmgold}{\thesection}\hspace{0.6em}}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=2pt,parsep=0pt}
+\newcommand{\smalllabel}[1]{{\sffamily\bfseries\footnotesize\color{wmgreen}\MakeUppercase{#1}}}
+\newcommand{\pp}{\,pp}
+\newcommand{\repo}{\href{https://github.com/Peter-Greek/ai4swe-pairs}{github.com/Peter-Greek/ai4swe-pairs}}
+% stat tile: big number, label, note
+\newcommand{\stat}[3]{%
+  \colorbox{wmpale}{\parbox[t][0.7in][t]{\dimexpr0.25\textwidth-2\fboxsep-4pt\relax}{%
+    \vspace{3pt}{\sffamily\bfseries\fontsize{21}{23}\selectfont\color{wmgreen}#1}\par\vspace{3pt}
+    {\sffamily\bfseries\footnotesize #2}\par\vspace{1pt}
+    {\sffamily\scriptsize\color{wmmuted}#3}}}}
+\newcommand{\finding}[2]{\item {\sffamily\bfseries\color{wmgreen}#1}\enspace #2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.5in]{wm-wordmark.png}}
+\fancyhead[R]{\sffamily\footnotesize\color{wmmuted}CSCI 680\quad/\quad Findings summary}
+\fancyfoot[L]{\sffamily\scriptsize\color{wmmuted}Does a second AI model help?\quad\textbullet\quad Fall 2026}
+\fancyfoot[R]{\sffamily\small\color{wmgreen}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{wmrule}\hrule height\headrulewidth}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{{\color{wmrule}\hrule height\footrulewidth\vskip 5pt}}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+
+\begin{document}
+\thispagestyle{firstpage}
+\begin{minipage}[c]{0.5\textwidth}\includegraphics[width=2.3in]{wm-wordmark.png}\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}\raggedleft\sffamily\small\color{wmgreen}
+Department of Computer Science\\[2pt]\footnotesize CSCI 680\enspace\textbullet\enspace AI for Software Engineering
+\end{minipage}
+\par\vspace{8pt}
+{\color{wmgreen}\hrule height 1.1pt}\vspace{2pt}{\color{wmgold}\hrule height 0.5pt}
+\vspace{10pt}
+\smalllabel{Findings summary}\par\vspace{3pt}
+{\fontsize{22}{26}\selectfont\color{wmgreen}Does a Second AI Model Help?\par}
+\vspace{3pt}
+{\large\color{wmmuted}What 1,696 graded attempts say about pairing AI models for coding and web tasks\par}
+\vspace{6pt}
+\textbf{Panagiotis Hairatidis}\hfill December 2026\par
+\vspace{8pt}
+
+\noindent\stat{1,696}{attempts graded}{one task, one setup, one grade}\hfill
+\stat{92M}{tokens counted}{every call, 4 AI models}\hfill
+\stat{7}{plans locked in advance}{rules fixed before any run}\hfill
+\stat{1}{case where a pair won}{one hard SQL task}
+
+\vspace{7pt}
+\setlength{\fboxsep}{8pt}
+\colorbox{goldpale}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+{\sffamily\bfseries\color{wmgreen}The short answer.}\enspace Many AI tools split a job between two models: a
+\emph{leader} that plans or gives directions and a \emph{worker} that writes the code or clicks through the
+website. I tested whether that pairing beats the worker doing the job alone, with the same task, limits and
+automatic grader. In almost every case it did not. Pairs of small models did as well as one model alone, and on
+web forms they did worse. Which model does the hands-on work mattered far more than who planned.}}
+
+\vspace{2pt}
+\section*{\sffamily Key findings}
+\begin{itemize}[itemsep=2pt]
+\finding{A second model did not raise accuracy.}{Over 52 task instances fixed in advance, small-model pairs
+scored the same as the worker alone (0.0 points; likely range $-4.6$ to $+4.7$).}
+\finding{On web forms, pairs were worse}{(8.3 points lower). Most failed pairs had a leader that gave up
+without handing the job to the worker.}
+\finding{Pick the worker, not the planner.}{The coder explained up to 77\% of the differences between model
+combinations; the planner explained 4--17\%.}
+\finding{Planning often doubles the cost.}{On mid-level coding tasks one direct request passed 48 of 48 with
+about half the tokens of plan-then-code.}
+\finding{A strong leader helped once.}{Opus plans added 25 points on one hard SQL task, but small-model plans
+did as well there.}
+\finding{The fast models were hard to beat.}{They still solved two rounds of harder web tasks, leaving no room
+for a leader to help.}
+\end{itemize}
+
+\vfill
+\noindent\includegraphics[width=\textwidth]{fig1-concept.pdf}\par\vspace{2pt}
+\captionof{figure}{Every comparison: same task, limits and grader, so any difference comes from the second model.}
+
+\newpage
+% ---------------------------------------------------------------------------------------------
+\section{What I tested}
+Four hosted AI models took part: three small, fast models (GPT-6 Luna from OpenAI, Claude Haiku 5.5 from
+Anthropic and Gemini 4 Hydrogen from Google) and one strong model (Claude Opus 5.5), added later as a leader.
+Each model ran through its vendor's own command-line tool inside an isolated virtual machine. Coding answers
+were run in a locked sandbox against hidden tests; web tasks were done on a private practice website and graded
+by checking what was saved. Every token was counted. Over two weeks the study ran ten campaigns, each answering
+a question the previous one left open (Figure~\ref{fig:s-timeline}). Before seven of them I locked the design and
+the decision rules and recorded a fingerprint (SHA-256 hash) of that plan, so the rules could not drift after
+seeing results.
+
+\begin{center}
+\includegraphics[width=\textwidth]{fig3-timeline.pdf}
+\captionof{figure}{The ten campaigns in order, with what each one found. ``Too easy'' means the fast models
+already solved the tasks alone, so a leader had nothing to add.}
+\label{fig:s-timeline}
+\end{center}
+
+\section{The main result: pairs matched, but did not beat, one model}
+Figure~\ref{fig:s-forest} shows every main comparison. Each dot is how much better (right) or worse (left) the
+pair did than its worker alone, and the bar is the range the true value probably falls in. The grey band marks
+differences under 10 points, which I decided in advance were too small to matter. Five of the six estimates sit
+inside or straddle that band. The only clear gain is the hard SQL task, measured on four instances.
+
+\begin{center}
+\includegraphics[width=\textwidth]{fig5-forest.pdf}
+\captionof{figure}{Pair minus solo, in percentage points, with 95\% confidence intervals. Blue rows used the
+strong model (Opus) as leader; grey rows used small models.}
+\label{fig:s-forest}
+\end{center}
+
+\newpage
+% ---------------------------------------------------------------------------------------------
+\section{Why pairs did not help}
+\textbf{There was little room to improve.} On most task sets the fast models alone already passed 83--98\% of
+the time (Figure~\ref{fig:s-headroom}). I then spent four campaigns building harder tasks on purpose, with a
+rule fixed in advance (Figure~\ref{fig:s-method}): a task family counted as hard only if the fast models failed
+more than half the time while Opus still succeeded. Only one coding family, a small SQL engine, met the rule.
+Two rounds of harder web tasks did not: in the second round the work per attempt roughly doubled, and the fast
+models still passed.
+
+\textbf{The worker mattered more than the leader.} In the two full coding grids, each small model was tried in
+every planner and coder combination. The coder explained most of the differences in success, and the planner
+very little (Figure~\ref{fig:s-roles}). One model passed 94\% of the time as a planner but only 72\% as a coder,
+because its long answers were cut off by the output limit.
+
+\begin{center}
+\includegraphics[width=\textwidth]{fig4-frontier-method.pdf}
+\captionof{figure}{How the hard tasks were chosen. A short screen sorted task families with a rule fixed in
+advance; only families in a band would be measured. Three of the four screens found none.}
+\label{fig:s-method}
+\end{center}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\includegraphics[width=\linewidth]{fig6-headroom.pdf}
+\captionof{figure}{How often each model passed alone. Only one campaign pushed the fast models below 50\%.}
+\label{fig:s-headroom}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\includegraphics[width=\linewidth]{fig7-roles.pdf}
+\captionof{figure}{What explains the differences between model combinations: mostly the coder.}
+\label{fig:s-roles}
+\vspace{8pt}
+\includegraphics[width=\linewidth]{fig8-mid-cost.pdf}
+\captionof{figure}{Mid-level coding: one direct request was as accurate as planning first, at about half the
+cost.}
+\label{fig:s-cost}
+\end{minipage}
+
+\newpage
+% ---------------------------------------------------------------------------------------------
+\section{The one case where a pair helped}
+On four new instances of the SQL task, Opus plans raised the small coders' success by 25 points (likely range
+$+8$ to $+33$). Figure~\ref{fig:s-f2} shows why this is not a case for paying for a strong leader: plans written
+by the other small models helped just as much, Haiku passed all four with no plan at all, and Luna failed every
+attempt whatever the plan. Planning helped two of the three coders on this one task.
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{fig9-frontier2.pdf}
+\captionof{figure}{SQL task, one dot per attempt (filled = passed). Plans from another small model did as well
+as Opus plans.}
+\label{fig:s-f2}
+\end{center}
+
+\section{What this means for teams using AI agents}
+\setlength{\fboxsep}{9pt}
+\colorbox{wmpale}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt]
+\item[\textcolor{wmgold}{\textbf{1}}] \textbf{Do not add a second model by default.} It added cost and new
+ways to fail (a leader that refuses or misdirects) without raising accuracy.
+\item[\textcolor{wmgold}{\textbf{2}}] \textbf{Spend the effort on choosing the worker.} Test candidate models
+in the hands-on role; a good planner can be a poor coder.
+\item[\textcolor{wmgold}{\textbf{3}}] \textbf{Set output limits per model and check them.} Answers cut off at
+the limit caused up to half of all failures in a campaign (Figure~\ref{fig:s-fail}), and raising one model's
+limit changed the outcome of a whole campaign.
+\item[\textcolor{wmgold}{\textbf{4}}] \textbf{Try one direct request before a pipeline.} On routine tasks a
+separate planning step doubled the tokens and did not improve results.
+\item[\textcolor{wmgold}{\textbf{5}}] \textbf{Use a planner only for tasks the worker usually fails,} and
+check whether a cheap model's plan is good enough first.
+\end{itemize}}}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{fig10-failures.pdf}
+\captionof{figure}{Why graded coding attempts failed. Answers cut off at the output limit (pink) were a leading
+cause until the limit was raised.}
+\label{fig:s-fail}
+\end{center}
+
+\section{The ten campaigns at a glance}
+A workflow is one attempt at one task under one setup. ``Valid'' leaves out attempts lost to outages or quota
+limits, which were never counted as failures. C = coding, B = web (browser).
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\input{tab-campaigns.tex}
+\end{center}
+
+\section{Limits of this study}
+\begin{itemize}
+\item The tasks are single-file Python problems and a synthetic business website, not large real codebases or
+real websites. The web agent read page text and labelled buttons; it did not see screenshots.
+\item Each model was tested through its vendor's command-line tool, so results describe that tool and model
+together. Vendors can update models behind the same name.
+\item Some comparisons rest on few task instances (4 to 36), so small effects cannot be ruled out, and the one
+positive result could partly be luck.
+\item The harder task families were written with help from a Claude model, the same family as two of the test
+subjects.
+\end{itemize}
+
+\section{Where to find everything}
+The full method, statistics and threats to validity are in the IEEE-format final report. The code, prompts,
+tasks, locked plans, every model answer and the analysis scripts are in the repository \repo. AI disclosure:
+Claude Code with Claude Opus 5.5 helped build the harness and the analysis and helped draft this summary under
+my direction; I checked every number against the stored results.
+
+\end{document}

@@ -1,0 +1,206 @@
+{
+  "job_id": "0011-frontier2-sqlmini-r1-luna-low-plans-hydrogen-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 69.86099999997532,
+  "grader_seconds": 3.765999999974156,
+  "queue_to_finish_seconds": 73.383161,
+  "known_tokens": 38084,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1268057399,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 2,
+      "failures": [
+        {
+          "id": "join-group",
+          "expected": {
+            "id": "join-group",
+            "value": {
+              "columns": [
+                "cat",
+                "n",
+                "revenue"
+              ],
+              "rows": [
+                [
+                  "office",
+                  2,
+                  45
+                ],
+                [
+                  "home",
+                  1,
+                  16
+                ]
+              ]
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "join-group",
+            "value": {
+              "columns": [
+                "i.cat",
+                "n",
+                "revenue"
+              ],
+              "rows": [
+                [
+                  "office",
+                  2,
+                  45
+                ],
+                [
+                  "home",
+                  1,
+                  16
+                ]
+              ]
+            },
+            "exception": null,
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "syntax-and-semantics": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1322354583,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 48,
+      "passed_cases": 45,
+      "failures": [
+        {
+          "id": "edge-13"
+        },
+        {
+          "id": "edge-14"
+        },
+        {
+          "id": "edge-47"
+        }
+      ]
+    },
+    "seeded-queries": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1389990469,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 36,
+      "passed_cases": 30,
+      "failures": [
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-20"
+        },
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-27"
+        },
+        {
+          "id": "seeded-32"
+        }
+      ]
+    },
+    "holdout-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.29699999999138527,
+      "fuel_used": 1634570578,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "join-0"
+        }
+      ]
+    },
+    "holdout-left-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28100000001722947,
+      "fuel_used": 1533143303,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "left-0"
+        }
+      ]
+    },
+    "holdout-mixed": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26500000001396984,
+      "fuel_used": 1329047306,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 2,
+      "passed_cases": 1,
+      "failures": [
+        {
+          "id": "mixed-0"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-07T13:13:06.601055+00:00"
+}

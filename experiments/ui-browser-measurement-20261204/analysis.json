@@ -1,0 +1,608 @@
+{
+  "valid_workflows": 77,
+  "missing": 3,
+  "by_condition": {
+    "solo-hydrogen-low": {
+      "n": 16,
+      "passes": 15,
+      "success": 0.9375,
+      "partial": 0.9866071428571429,
+      "median_calls": 17.5,
+      "median_tokens": 235103.0,
+      "mean_tokens": 235563.875,
+      "median_agent_seconds": 177.8,
+      "leader_token_share": 0.0,
+      "successes_per_1m_tokens": 3.979812269602035,
+      "protocol_errors": 0,
+      "failures": {
+        "transport error": 1
+      },
+      "ceiling_limited_solo": true
+    },
+    "solo-haiku-low": {
+      "n": 16,
+      "passes": 16,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_calls": 21.5,
+      "median_tokens": 206503.0,
+      "mean_tokens": 197218.8125,
+      "median_agent_seconds": 157.25,
+      "leader_token_share": 0.0,
+      "successes_per_1m_tokens": 5.0705101979051825,
+      "protocol_errors": 4,
+      "failures": {},
+      "ceiling_limited_solo": true
+    },
+    "luna-low-leads-hydrogen-low": {
+      "n": 16,
+      "passes": 12,
+      "success": 0.75,
+      "partial": 0.8381696428571429,
+      "median_calls": 18.5,
+      "median_tokens": 238567.5,
+      "mean_tokens": 226419.75,
+      "median_agent_seconds": 192.75,
+      "leader_token_share": 0.14051639708991817,
+      "successes_per_1m_tokens": 3.3124318881193004,
+      "protocol_errors": 12,
+      "failures": {
+        "transport error": 1,
+        "wrong answer": 3
+      },
+      "ceiling_limited_solo": false
+    },
+    "luna-low-leads-haiku-low": {
+      "n": 16,
+      "passes": 16,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_calls": 22.0,
+      "median_tokens": 184246.0,
+      "mean_tokens": 225422.5,
+      "median_agent_seconds": 160.25,
+      "leader_token_share": 0.16398207809779414,
+      "successes_per_1m_tokens": 4.4361144073905665,
+      "protocol_errors": 14,
+      "failures": {},
+      "ceiling_limited_solo": false
+    },
+    "opus-low-leads-haiku-low": {
+      "n": 13,
+      "passes": 12,
+      "success": 0.9230769230769231,
+      "partial": 0.9423076923076923,
+      "median_calls": 24,
+      "median_tokens": 210075,
+      "mean_tokens": 206025.38461538462,
+      "median_agent_seconds": 154.2,
+      "leader_token_share": 0.0775068792867197,
+      "successes_per_1m_tokens": 4.480403833732214,
+      "protocol_errors": 2,
+      "failures": {
+        "transport error": 1
+      },
+      "ceiling_limited_solo": false
+    }
+  },
+  "contrasts": {
+    "PRIMARY pairs vs worker solo (success)": {
+      "mean": -0.08333333333333333,
+      "instances": 16,
+      "ci95": [
+        -0.1875,
+        0.0
+      ],
+      "ci90": [
+        -0.16666666666666666,
+        -0.020833333333333332
+      ],
+      "upper95_one_sided": -0.020833333333333332,
+      "better": 0,
+      "worse": 3,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": false
+    },
+    "pairs vs worker solo (partial credit)": {
+      "mean": -0.06510416666666667,
+      "instances": 16,
+      "ci95": [
+        -0.14322916666666666,
+        0.0
+      ],
+      "ci90": [
+        -0.12760416666666666,
+        -0.015625
+      ],
+      "upper95_one_sided": -0.015625,
+      "better": 0,
+      "worse": 3,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": false
+    },
+    "luna leads hydrogen vs hydrogen solo": {
+      "mean": -0.1875,
+      "instances": 16,
+      "ci95": [
+        -0.375,
+        0.0
+      ],
+      "ci90": [
+        -0.375,
+        -0.0625
+      ],
+      "upper95_one_sided": -0.0625,
+      "better": 0,
+      "worse": 3,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": false
+    },
+    "luna leads haiku vs haiku solo": {
+      "mean": 0.0,
+      "instances": 16,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci90": [
+        0.0,
+        0.0
+      ],
+      "upper95_one_sided": 0.0,
+      "better": 0,
+      "worse": 0,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": true
+    },
+    "opus leads haiku vs haiku solo": {
+      "mean": -0.07692307692307693,
+      "instances": 13,
+      "ci95": [
+        -0.23076923076923078,
+        0.0
+      ],
+      "ci90": [
+        -0.23076923076923078,
+        0.0
+      ],
+      "upper95_one_sided": 0.0,
+      "better": 0,
+      "worse": 1,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": false
+    },
+    "small-model pairs only (3, 4) vs solo": {
+      "mean": -0.09375,
+      "instances": 16,
+      "ci95": [
+        -0.1875,
+        0.0
+      ],
+      "ci90": [
+        -0.1875,
+        -0.03125
+      ],
+      "upper95_one_sided": -0.03125,
+      "better": 0,
+      "worse": 3,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": false
+    },
+    "EXPLORATORY opus leader vs luna leader (haiku worker)": {
+      "mean": -0.07692307692307693,
+      "instances": 13,
+      "ci95": [
+        -0.23076923076923078,
+        0.0
+      ],
+      "ci90": [
+        -0.23076923076923078,
+        0.0
+      ],
+      "upper95_one_sided": 0.0,
+      "better": 0,
+      "worse": 1,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": false
+    },
+    "opus leader vs luna leader (partial)": {
+      "mean": -0.057692307692307696,
+      "instances": 13,
+      "ci95": [
+        -0.17307692307692307,
+        0.0
+      ],
+      "ci90": [
+        -0.17307692307692307,
+        0.0
+      ],
+      "upper95_one_sided": 0.0,
+      "better": 0,
+      "worse": 1,
+      "rejects_pair_better_by_10pp": true,
+      "equivalent_within_10pp": false
+    }
+  },
+  "budget": {
+    "codex": {
+      "requests": 87,
+      "known_tokens": 1119122,
+      "conservative_charge": 1119122,
+      "unknown_calls": 0,
+      "usage_limit_calls": 0,
+      "remaining_requests": 113,
+      "remaining_tokens": 1880878,
+      "at_cap": false
+    },
+    "claude": {
+      "requests": 980,
+      "known_tokens": 8910515,
+      "conservative_charge": 8910515,
+      "unknown_calls": 0,
+      "usage_limit_calls": 0,
+      "remaining_requests": 20,
+      "remaining_tokens": 1089485,
+      "at_cap": false
+    },
+    "google": {
+      "requests": 498,
+      "known_tokens": 6921983,
+      "conservative_charge": 6921983,
+      "unknown_calls": 0,
+      "usage_limit_calls": 0,
+      "remaining_requests": 202,
+      "remaining_tokens": 3078017,
+      "at_cap": false
+    }
+  },
+  "unknown_usage_runs": [],
+  "attempts": {
+    "0000-b2-tickets-2-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0004-b2-calendar-1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0007-b2-calendar-4-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0008-b2-shop-4-opus-low-leads-haiku-low-r1": [
+      "infrastructure"
+    ],
+    "0009-b2-shop-2-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0022-b2-invoices-1-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0027-b2-calendar-3-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0029-b2-invoices-1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0034-b2-invoices-1-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0041-b2-invoices-4-opus-low-leads-haiku-low-r1": [
+      "infrastructure",
+      "infrastructure",
+      "valid"
+    ],
+    "0043-b2-invoices-3-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0045-b2-invoices-2-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0049-b2-calendar-4-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0053-b2-shop-1-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0054-b2-tickets-4-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0055-b2-calendar-1-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0064-b2-invoices-4-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0067-b2-tickets-2-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0069-b2-invoices-3-opus-low-leads-haiku-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0071-b2-tickets-3-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0073-b2-calendar-1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0078-b2-invoices-1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0080-b2-invoices-2-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0081-b2-shop-2-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0082-b2-invoices-3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0085-b2-calendar-3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0086-b2-calendar-2-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0090-b2-shop-1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0091-b2-calendar-2-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0092-b2-shop-3-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0093-b2-invoices-4-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0095-b2-tickets-3-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0102-b2-shop-3-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0106-b2-tickets-1-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0109-b2-calendar-2-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0111-b2-calendar-4-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0117-b2-shop-1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0125-b2-tickets-3-opus-low-leads-haiku-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0127-b2-shop-1-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0131-b2-calendar-1-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0132-b2-tickets-1-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0134-b2-invoices-2-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0135-b2-shop-2-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0144-b2-invoices-1-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0146-b2-shop-3-opus-low-leads-haiku-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0148-b2-shop-2-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0150-b2-tickets-4-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0151-b2-shop-4-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0152-b2-shop-4-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0153-b2-tickets-1-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0155-b2-invoices-4-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0162-b2-tickets-3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0163-b2-invoices-2-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0170-b2-shop-4-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0175-b2-shop-3-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0177-b2-calendar-1-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0180-b2-tickets-1-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0181-b2-tickets-4-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0182-b2-calendar-3-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0183-b2-calendar-3-opus-low-leads-haiku-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0195-b2-invoices-4-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0196-b2-invoices-3-luna-low-leads-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0198-b2-tickets-3-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0200-b2-invoices-2-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0213-b2-calendar-2-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0215-b2-tickets-4-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0219-b2-calendar-4-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0220-b2-shop-2-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0223-b2-shop-1-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0224-b2-calendar-2-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0229-b2-tickets-2-solo-hydrogen-low-r1": [
+      "valid"
+    ],
+    "0232-b2-calendar-3-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0234-b2-tickets-2-opus-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0236-b2-shop-4-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0240-b2-tickets-1-solo-haiku-low-r1": [
+      "valid"
+    ],
+    "0242-b2-shop-3-solo-hydrogen-low-r1": [
+      "infrastructure",
+      "valid"
+    ],
+    "0249-b2-tickets-2-luna-low-leads-haiku-low-r1": [
+      "valid"
+    ],
+    "0252-b2-invoices-3-solo-hydrogen-low-r1": [
+      "valid"
+    ]
+  },
+  "pooled": {
+    "coding 36 + browser, all pairs": {
+      "success": {
+        "mean": 0.0,
+        "ci95": [
+          -0.04580152671755725,
+          0.04669260700389105
+        ],
+        "ci90": [
+          -0.038314176245210725,
+          0.038910505836575876
+        ],
+        "upper95_one_sided": 0.038910505836575876,
+        "pairs": 261,
+        "tasks": 52,
+        "better": 11,
+        "worse": 11,
+        "mean_abs": 0.0842911877394636,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": true,
+        "strata": {
+          "mid": 16,
+          "implement": 8,
+          "repair": 12,
+          "browser": 16
+        }
+      },
+      "partial": {
+        "mean": 0.000655193244576835,
+        "ci95": [
+          -0.025739398794649846,
+          0.03205227435103596
+        ],
+        "ci90": [
+          -0.022286821705426358,
+          0.0261125446740749
+        ],
+        "upper95_one_sided": 0.0261125446740749,
+        "pairs": 261,
+        "tasks": 52,
+        "better": 10,
+        "worse": 14,
+        "mean_abs": 0.04277467630553321,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": true,
+        "strata": {
+          "mid": 16,
+          "implement": 8,
+          "repair": 12,
+          "browser": 16
+        }
+      }
+    },
+    "coding 36 + browser, without Opus": {
+      "success": {
+        "mean": 0.004032258064516129,
+        "ci95": [
+          -0.04435483870967742,
+          0.05241935483870968
+        ],
+        "ci90": [
+          -0.036290322580645164,
+          0.04435483870967742
+        ],
+        "upper95_one_sided": 0.04435483870967742,
+        "pairs": 248,
+        "tasks": 52,
+        "better": 11,
+        "worse": 10,
+        "mean_abs": 0.0846774193548387,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": true,
+        "strata": {
+          "mid": 16,
+          "implement": 8,
+          "repair": 12,
+          "browser": 16
+        }
+      },
+      "partial": {
+        "mean": 0.0037137316001393302,
+        "ci95": [
+          -0.022251180173092053,
+          0.03541645860381504
+        ],
+        "ci90": [
+          -0.018612313139260424,
+          0.02958029561569959
+        ],
+        "upper95_one_sided": 0.02958029561569959,
+        "pairs": 248,
+        "tasks": 52,
+        "better": 10,
+        "worse": 13,
+        "mean_abs": 0.0419927036925168,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": true,
+        "strata": {
+          "mid": 16,
+          "implement": 8,
+          "repair": 12,
+          "browser": 16
+        }
+      }
+    }
+  }
+}

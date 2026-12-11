@@ -1,0 +1,641 @@
+{
+  "finished": 256,
+  "planned": 256,
+  "status": {
+    "passed": 230,
+    "incorrect": 24,
+    "output_format": 2
+  },
+  "by_condition": {
+    "direct-haiku-low": {
+      "n": 16,
+      "success": 0.875,
+      "partial": 0.9331173780487805,
+      "median_tokens": 5875.5,
+      "median_seconds": 18.945500000005268,
+      "successes_per_100k_tokens": 14.790242665624307
+    },
+    "direct-hydrogen-low": {
+      "n": 16,
+      "success": 0.9375,
+      "partial": 0.9457236842105263,
+      "median_tokens": 13035.5,
+      "median_seconds": 18.82850000000326,
+      "successes_per_100k_tokens": 7.181603604207462
+    },
+    "direct-luna-low": {
+      "n": 16,
+      "success": 0.875,
+      "partial": 0.9420230263157895,
+      "median_tokens": 10609.0,
+      "median_seconds": 20.359999999989668,
+      "successes_per_100k_tokens": 8.135278052181997
+    },
+    "haiku-low-plans-hydrogen-low": {
+      "n": 16,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_tokens": 16553.0,
+      "median_seconds": 26.484000000004016,
+      "successes_per_100k_tokens": 5.901924765214056
+    },
+    "haiku-low-plans-luna-low": {
+      "n": 16,
+      "success": 0.75,
+      "partial": 0.9923780487804879,
+      "median_tokens": 14880.0,
+      "median_seconds": 27.617999999994936,
+      "successes_per_100k_tokens": 5.053610383484801
+    },
+    "hydrogen-low-plans-haiku-low": {
+      "n": 16,
+      "success": 0.9375,
+      "partial": 0.9868421052631579,
+      "median_tokens": 20890.0,
+      "median_seconds": 33.1559999999954,
+      "successes_per_100k_tokens": 4.188247776738472
+    },
+    "hydrogen-low-plans-luna-low": {
+      "n": 16,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_tokens": 22917.0,
+      "median_seconds": 32.3279999999977,
+      "successes_per_100k_tokens": 3.704278209814948
+    },
+    "luna-low-plans-haiku-low": {
+      "n": 16,
+      "success": 0.6875,
+      "partial": 0.7641006097560976,
+      "median_tokens": 16238.5,
+      "median_seconds": 26.58650000000489,
+      "successes_per_100k_tokens": 3.606309073801476
+    },
+    "luna-low-plans-hydrogen-low": {
+      "n": 16,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_tokens": 23069.5,
+      "median_seconds": 27.304500000005646,
+      "successes_per_100k_tokens": 4.3112275142539955
+    },
+    "opus-low-plans-haiku-low": {
+      "n": 16,
+      "success": 0.875,
+      "partial": 0.89375,
+      "median_tokens": 9274.5,
+      "median_seconds": 25.546999999991385,
+      "successes_per_100k_tokens": 8.938832843825821
+    },
+    "opus-low-plans-hydrogen-low": {
+      "n": 16,
+      "success": 0.9375,
+      "partial": 0.9984756097560976,
+      "median_tokens": 15822.0,
+      "median_seconds": 25.531999999999243,
+      "successes_per_100k_tokens": 5.832377471469954
+    },
+    "opus-low-plans-luna-low": {
+      "n": 16,
+      "success": 0.8125,
+      "partial": 0.9432365211810013,
+      "median_tokens": 14078.0,
+      "median_seconds": 27.83600000000297,
+      "successes_per_100k_tokens": 5.742734336692097
+    },
+    "solo-haiku-low": {
+      "n": 16,
+      "success": 0.9375,
+      "partial": 0.9984756097560976,
+      "median_tokens": 9773.0,
+      "median_seconds": 24.71150000000489,
+      "successes_per_100k_tokens": 9.033804496425624
+    },
+    "solo-hydrogen-low": {
+      "n": 16,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_tokens": 30406.0,
+      "median_seconds": 32.34399999999005,
+      "successes_per_100k_tokens": 3.2752790128309055
+    },
+    "solo-luna-low": {
+      "n": 16,
+      "success": 0.8125,
+      "partial": 0.9771341463414634,
+      "median_tokens": 20963.5,
+      "median_seconds": 28.819999999992433,
+      "successes_per_100k_tokens": 3.865952555840711
+    },
+    "solo-opus-low": {
+      "n": 16,
+      "success": 0.9375,
+      "partial": 0.9983552631578947,
+      "median_tokens": 7130.5,
+      "median_seconds": 19.797499999993306,
+      "successes_per_100k_tokens": 13.097462584915215
+    }
+  },
+  "by_coder": {
+    "haiku-low": {
+      "n": 80,
+      "success": 0.8625,
+      "partial": 0.9152571405648267,
+      "median_tokens": 12165.5,
+      "median_seconds": 24.718500000006316,
+      "successes_per_100k_tokens": 6.386015182056963
+    },
+    "hydrogen-low": {
+      "n": 80,
+      "success": 0.975,
+      "partial": 0.9888398587933247,
+      "median_tokens": 17356.5,
+      "median_seconds": 25.9684999999954,
+      "successes_per_100k_tokens": 4.884824603483756
+    },
+    "luna-low": {
+      "n": 80,
+      "success": 0.85,
+      "partial": 0.9709543485237484,
+      "median_tokens": 14880.0,
+      "median_seconds": 27.19499999999971,
+      "successes_per_100k_tokens": 4.842894370064076
+    },
+    "opus-low": {
+      "n": 16,
+      "success": 0.9375,
+      "partial": 0.9983552631578947,
+      "median_tokens": 7130.5,
+      "median_seconds": 19.797499999993306,
+      "successes_per_100k_tokens": 13.097462584915215
+    }
+  },
+  "by_family": {
+    "ledger": {
+      "n": 64,
+      "success": 0.90625,
+      "partial": 0.91875,
+      "median_tokens": 14907.0,
+      "median_seconds": 21.101500000004307,
+      "successes_per_100k_tokens": 5.802884033364582
+    },
+    "packages": {
+      "n": 64,
+      "success": 0.90625,
+      "partial": 0.9806743421052632,
+      "median_tokens": 15886.0,
+      "median_seconds": 32.008499999996275,
+      "successes_per_100k_tokens": 5.444199768339914
+    },
+    "portfolio": {
+      "n": 64,
+      "success": 0.78125,
+      "partial": 0.9439786585365854,
+      "median_tokens": 15847.5,
+      "median_seconds": 35.28850000000239,
+      "successes_per_100k_tokens": 4.303303732341393
+    },
+    "route": {
+      "n": 64,
+      "success": 1.0,
+      "partial": 1.0,
+      "median_tokens": 14640.5,
+      "median_seconds": 22.46150000000125,
+      "successes_per_100k_tokens": 6.60367040255562
+    }
+  },
+  "contrasts": {
+    "PRIMARY opus-planned pair vs coder solo/success": {
+      "mean": -0.041666666666666664,
+      "ci95": [
+        -0.14583333333333334,
+        0.0625
+      ],
+      "ci90": [
+        -0.125,
+        0.041666666666666664
+      ],
+      "upper95_one_sided": 0.041666666666666664,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 3,
+      "worse": 5,
+      "mean_abs": 0.16666666666666666,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": false
+    },
+    "PRIMARY opus-planned pair vs coder solo/partial": {
+      "mean": -0.04671587505348738,
+      "ci95": [
+        -0.10039380081300812,
+        0.0003476679503637119
+      ],
+      "ci90": [
+        -0.09028602374839538,
+        -0.008718442447582369
+      ],
+      "upper95_one_sided": -0.008718442447582369,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 3,
+      "worse": 6,
+      "mean_abs": 0.05281343602909713,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": true
+    },
+    "opus planner vs mean small planner (same coder)/success": {
+      "mean": -0.020833333333333332,
+      "ci95": [
+        -0.11458333333333333,
+        0.08333333333333333
+      ],
+      "ci90": [
+        -0.10416666666666667,
+        0.0625
+      ],
+      "upper95_one_sided": 0.0625,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 7,
+      "worse": 6,
+      "mean_abs": 0.16666666666666666,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": false
+    },
+    "opus planner vs mean small planner (same coder)/partial": {
+      "mean": -0.012066083654257593,
+      "ci95": [
+        -0.04662494651262302,
+        0.024310012836970474
+      ],
+      "ci90": [
+        -0.0411241040864356,
+        0.017784552845528455
+      ],
+      "upper95_one_sided": 0.017784552845528455,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 7,
+      "worse": 6,
+      "mean_abs": 0.06065936563970903,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": true
+    },
+    "small cross-model pair vs coder solo/success": {
+      "mean": -0.020833333333333332,
+      "ci95": [
+        -0.07291666666666667,
+        0.041666666666666664
+      ],
+      "ci90": [
+        -0.0625,
+        0.03125
+      ],
+      "upper95_one_sided": 0.03125,
+      "pairs": 96,
+      "tasks": 16,
+      "better": 4,
+      "worse": 6,
+      "mean_abs": 0.10416666666666667,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": true
+    },
+    "small cross-model pair vs coder solo/partial": {
+      "mean": -0.03464979139922978,
+      "ci95": [
+        -0.06437372967479675,
+        -0.009975395806589646
+      ],
+      "ci90": [
+        -0.058847815040650404,
+        -0.012355584082156612
+      ],
+      "upper95_one_sided": -0.012355584082156612,
+      "pairs": 96,
+      "tasks": 16,
+      "better": 6,
+      "worse": 7,
+      "mean_abs": 0.04887743367565254,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": true
+    },
+    "solo vs direct/success": {
+      "mean": 0.020833333333333332,
+      "ci95": [
+        -0.10416666666666667,
+        0.14583333333333334
+      ],
+      "ci90": [
+        -0.08333333333333333,
+        0.125
+      ],
+      "upper95_one_sided": 0.125,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 4,
+      "worse": 3,
+      "mean_abs": 0.14583333333333334,
+      "reject_pair_better_by_margin": false,
+      "equivalent_within_margin": false
+    },
+    "solo vs direct/partial": {
+      "mean": 0.051581889174154905,
+      "ci95": [
+        -0.0030487804878048786,
+        0.11118019897304238
+      ],
+      "ci90": [
+        0.011058515190415062,
+        0.10672068891741548
+      ],
+      "upper95_one_sided": 0.10672068891741548,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 5,
+      "worse": 3,
+      "mean_abs": 0.0668257916131793,
+      "reject_pair_better_by_margin": false,
+      "equivalent_within_margin": false
+    },
+    "opus-planned pair vs direct/success": {
+      "mean": -0.020833333333333332,
+      "ci95": [
+        -0.10416666666666667,
+        0.0625
+      ],
+      "ci90": [
+        -0.10416666666666667,
+        0.0625
+      ],
+      "upper95_one_sided": 0.0625,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 4,
+      "worse": 5,
+      "mean_abs": 0.1875,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": false
+    },
+    "opus-planned pair vs direct/partial": {
+      "mean": 0.004866014120667524,
+      "ci95": [
+        -0.0629653401797176,
+        0.07431469298245615
+      ],
+      "ci90": [
+        -0.050232670089858794,
+        0.06043070710312367
+      ],
+      "upper95_one_sided": 0.06043070710312367,
+      "pairs": 48,
+      "tasks": 16,
+      "better": 5,
+      "worse": 5,
+      "mean_abs": 0.1134614356011981,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": true
+    },
+    "opus solo vs mean coder solo (descriptive)/success": {
+      "mean": 0.020833333333333343,
+      "ci95": [
+        -0.16666666666666666,
+        0.16666666666666669
+      ],
+      "ci90": [
+        -0.125,
+        0.14583333333333334
+      ],
+      "upper95_one_sided": 0.14583333333333334,
+      "pairs": 16,
+      "tasks": 16,
+      "better": 3,
+      "worse": 1,
+      "mean_abs": 0.14583333333333334,
+      "reject_pair_better_by_margin": false,
+      "equivalent_within_margin": false
+    },
+    "opus solo vs mean coder solo (descriptive)/partial": {
+      "mean": 0.006485344458707756,
+      "ci95": [
+        -0.0032894736842105227,
+        0.019308943089430916
+      ],
+      "ci90": [
+        -0.002273213521608891,
+        0.017276422764227653
+      ],
+      "upper95_one_sided": 0.017276422764227653,
+      "pairs": 16,
+      "tasks": 16,
+      "better": 3,
+      "worse": 1,
+      "mean_abs": 0.009774818142918279,
+      "reject_pair_better_by_margin": true,
+      "equivalent_within_margin": true
+    }
+  },
+  "per_coder": {
+    "luna-low": {
+      "PRIMARY opus-planned pair vs coder solo": {
+        "mean": 0.0,
+        "ci95": [
+          -0.25,
+          0.25
+        ],
+        "ci90": [
+          -0.1875,
+          0.1875
+        ],
+        "upper95_one_sided": 0.1875,
+        "pairs": 16,
+        "tasks": 16,
+        "better": 2,
+        "worse": 2,
+        "mean_abs": 0.25,
+        "reject_pair_better_by_margin": false,
+        "equivalent_within_margin": false
+      },
+      "opus planner vs mean small planner (same coder)": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.28125,
+          0.125
+        ],
+        "ci90": [
+          -0.25,
+          0.09375
+        ],
+        "upper95_one_sided": 0.09375,
+        "pairs": 16,
+        "tasks": 16,
+        "better": 3,
+        "worse": 3,
+        "mean_abs": 0.25,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": false
+      },
+      "small cross-model pair vs coder solo": {
+        "mean": 0.0625,
+        "ci95": [
+          -0.0625,
+          0.1875
+        ],
+        "ci90": [
+          -0.03125,
+          0.15625
+        ],
+        "upper95_one_sided": 0.15625,
+        "pairs": 32,
+        "tasks": 16,
+        "better": 3,
+        "worse": 1,
+        "mean_abs": 0.125,
+        "reject_pair_better_by_margin": false,
+        "equivalent_within_margin": false
+      }
+    },
+    "haiku-low": {
+      "PRIMARY opus-planned pair vs coder solo": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.25,
+          0.125
+        ],
+        "ci90": [
+          -0.25,
+          0.125
+        ],
+        "upper95_one_sided": 0.125,
+        "pairs": 16,
+        "tasks": 16,
+        "better": 1,
+        "worse": 2,
+        "mean_abs": 0.1875,
+        "reject_pair_better_by_margin": false,
+        "equivalent_within_margin": false
+      },
+      "opus planner vs mean small planner (same coder)": {
+        "mean": 0.0625,
+        "ci95": [
+          -0.09375,
+          0.21875
+        ],
+        "ci90": [
+          -0.0625,
+          0.1875
+        ],
+        "upper95_one_sided": 0.1875,
+        "pairs": 16,
+        "tasks": 16,
+        "better": 4,
+        "worse": 2,
+        "mean_abs": 0.1875,
+        "reject_pair_better_by_margin": false,
+        "equivalent_within_margin": false
+      },
+      "small cross-model pair vs coder solo": {
+        "mean": -0.125,
+        "ci95": [
+          -0.25,
+          0.0
+        ],
+        "ci90": [
+          -0.25,
+          0.0
+        ],
+        "upper95_one_sided": 0.0,
+        "pairs": 32,
+        "tasks": 16,
+        "better": 1,
+        "worse": 5,
+        "mean_abs": 0.1875,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": false
+      }
+    },
+    "hydrogen-low": {
+      "PRIMARY opus-planned pair vs coder solo": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.1875,
+          0.0
+        ],
+        "ci90": [
+          -0.1875,
+          0.0
+        ],
+        "upper95_one_sided": 0.0,
+        "pairs": 16,
+        "tasks": 16,
+        "better": 0,
+        "worse": 1,
+        "mean_abs": 0.0625,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": false
+      },
+      "opus planner vs mean small planner (same coder)": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.1875,
+          0.0
+        ],
+        "ci90": [
+          -0.1875,
+          0.0
+        ],
+        "upper95_one_sided": 0.0,
+        "pairs": 16,
+        "tasks": 16,
+        "better": 0,
+        "worse": 1,
+        "mean_abs": 0.0625,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": false
+      },
+      "small cross-model pair vs coder solo": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "upper95_one_sided": 0.0,
+        "pairs": 32,
+        "tasks": 16,
+        "better": 0,
+        "worse": 0,
+        "mean_abs": 0.0,
+        "reject_pair_better_by_margin": true,
+        "equivalent_within_margin": true
+      }
+    }
+  },
+  "pooled small cross-model pairs, four coding tiers": {
+    "mean": 0.00641025641025641,
+    "ci95": [
+      -0.03205128205128205,
+      0.04807692307692308
+    ],
+    "ci90": [
+      -0.02564102564102564,
+      0.041666666666666664
+    ],
+    "upper95_one_sided": 0.041666666666666664,
+    "pairs": 312,
+    "tasks": 52,
+    "better": 15,
+    "worse": 13,
+    "mean_abs": 0.08974358974358974,
+    "reject_pair_better_by_margin": true,
+    "equivalent_within_margin": true,
+    "strata": {
+      "opus": 16,
+      "mid": 16,
+      "implement": 8,
+      "repair": 12
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "version": "unified-vm-suite-v1",
+  "source_hash": "02c2ebb96b5af25eb69be5b28c7404d4f1279c89f811243c09906bdf4431c8e5",
+  "armed": false,
+  "task_counts": {
+    "coding": 4,
+    "browser": 4,
+    "desktop": 4
+  },
+  "account_vm_running": true,
+  "routes": {
+    "luna-low": {
+      "account_verified": true,
+      "cli_version": "codex-cli 0.169.0",
+      "model_alias": "gpt-6-luna",
+      "coding": "requires live nonce probe",
+      "browser": "requires live nonce probe",
+      "desktop": "requires native image probe"
+    },
+    "luna-medium": {
+      "account_verified": true,
+      "cli_version": "codex-cli 0.169.0",
+      "model_alias": "gpt-6-luna",
+      "coding": "requires live nonce probe",
+      "browser": "requires live nonce probe",
+      "desktop": "requires native image probe"
+    },
+    "haiku-low": {
+      "account_verified": true,
+      "cli_version": "2.1.326 (Claude Code)",
+      "model_alias": "claude-haiku-5-5",
+      "coding": "requires live nonce probe",
+      "browser": "requires live nonce probe",
+      "desktop": "requires native image probe"
+    },
+    "haiku-medium": {
+      "account_verified": true,
+      "cli_version": "2.1.326 (Claude Code)",
+      "model_alias": "claude-haiku-5-5",
+      "coding": "requires live nonce probe",
+      "browser": "requires live nonce probe",
+      "desktop": "requires native image probe"
+    },
+    "hydrogen-low": {
+      "account_verified": true,
+      "cli_version": "1.5.9",
+      "model_alias": "gemini-4-hydrogen",
+      "coding": "requires live nonce probe",
+      "browser": "requires live nonce probe",
+      "desktop": "unsupported by current text-only headless stream"
+    },
+    "hydrogen-medium": {
+      "account_verified": true,
+      "cli_version": "1.5.9",
+      "model_alias": "gemini-4-hydrogen",
+      "coding": "requires live nonce probe",
+      "browser": "requires live nonce probe",
+      "desktop": "unsupported by current text-only headless stream"
+    }
+  },
+  "host_ui_fallback": false,
+  "google_login": "checked when a Google model is selected",
+  "geometry": [
+    1920,
+    1080
+  ]
+}

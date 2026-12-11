@@ -1,0 +1,74 @@
+[
+  {
+    "condition": "opus-low-plans-luna-low",
+    "baseline_kind": "worker-matched-solo",
+    "baseline": "solo-luna-low",
+    "matched_workflows": 15,
+    "matched_task_families": 13,
+    "success_rate_difference": 0.26666666666666666,
+    "known_usage_matched_workflows": 14,
+    "median_active_seconds_difference": 8.81300000000192,
+    "median_context_tokens_difference": -4991.5,
+    "interpretation": "Descriptive matched differences only; four task families, no independence claim for grader cases or repeated variants."
+  },
+  {
+    "condition": "opus-low-plans-luna-low",
+    "baseline_kind": "effort-matched-own-planner",
+    "baseline": "solo-luna-low",
+    "matched_workflows": 15,
+    "matched_task_families": 13,
+    "success_rate_difference": 0.26666666666666666,
+    "known_usage_matched_workflows": 14,
+    "median_active_seconds_difference": 8.81300000000192,
+    "median_context_tokens_difference": -4991.5,
+    "interpretation": "Descriptive matched differences only; four task families, no independence claim for grader cases or repeated variants."
+  },
+  {
+    "condition": "opus-low-plans-haiku-low",
+    "baseline_kind": "worker-matched-solo",
+    "baseline": "solo-haiku-low",
+    "matched_workflows": 15,
+    "matched_task_families": 13,
+    "success_rate_difference": -0.13333333333333333,
+    "known_usage_matched_workflows": 14,
+    "median_active_seconds_difference": 3.561999999998079,
+    "median_context_tokens_difference": -188.0,
+    "interpretation": "Descriptive matched differences only; four task families, no independence claim for grader cases or repeated variants."
+  },
+  {
+    "condition": "opus-low-plans-haiku-low",
+    "baseline_kind": "effort-matched-own-planner",
+    "baseline": "solo-haiku-low",
+    "matched_workflows": 15,
+    "matched_task_families": 13,
+    "success_rate_difference": -0.13333333333333333,
+    "known_usage_matched_workflows": 14,
+    "median_active_seconds_difference": 3.561999999998079,
+    "median_context_tokens_difference": -188.0,
+    "interpretation": "Descriptive matched differences only; four task families, no independence claim for grader cases or repeated variants."
+  },
+  {
+    "condition": "opus-low-plans-hydrogen-low",
+    "baseline_kind": "worker-matched-solo",
+    "baseline": "solo-hydrogen-low",
+    "matched_workflows": 15,
+    "matched_task_families": 13,
+    "success_rate_difference": 0,
+    "known_usage_matched_workflows": 15,
+    "median_active_seconds_difference": -0.3119999999908032,
+    "median_context_tokens_difference": -8075,
+    "interpretation": "Descriptive matched differences only; four task families, no independence claim for grader cases or repeated variants."
+  },
+  {
+    "condition": "opus-low-plans-hydrogen-low",
+    "baseline_kind": "effort-matched-own-planner",
+    "baseline": "solo-hydrogen-low",
+    "matched_workflows": 15,
+    "matched_task_families": 13,
+    "success_rate_difference": 0,
+    "known_usage_matched_workflows": 15,
+    "median_active_seconds_difference": -0.3119999999908032,
+    "median_context_tokens_difference": -8075,
+    "interpretation": "Descriptive matched differences only; four task families, no independence claim for grader cases or repeated variants."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "job_id": "0067-frontier-sheet-cal2-solo-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 171.68700000000172,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 173.884426,
+  "known_tokens": 59027,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:26:13.850232+00:00"
+}

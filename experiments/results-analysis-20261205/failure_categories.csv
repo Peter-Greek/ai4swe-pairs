@@ -1,0 +1,13 @@
+tier,coder_model,fails public tests,no gradable code,"passes public, fails hidden tests"
+T1,haiku,0,5,1
+T1,hydrogen,0,20,1
+T1,luna,2,0,2
+T2,haiku,3,1,9
+T2,hydrogen,0,5,6
+T2,luna,2,0,23
+T3,haiku,2,0,0
+T3,luna,1,0,0
+T4,haiku,0,2,9
+T4,hydrogen,1,0,1
+T4,luna,2,0,10
+T4,opus,0,0,1

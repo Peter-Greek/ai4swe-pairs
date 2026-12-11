@@ -1,0 +1,99 @@
+{
+  "job_id": "0004-implement2-portfolio-cal1-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 36.9230000000025,
+  "grader_seconds": 4.281999999999243,
+  "queue_to_finish_seconds": 39.732979,
+  "known_tokens": 21337,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23500000000058208,
+      "fuel_used": 1141856023,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "closure-conflicts-ties": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1145323267,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 7,
+      "passed_cases": 7,
+      "failures": []
+    },
+    "seeded-exact-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1224985718,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 32,
+      "passed_cases": 32,
+      "failures": []
+    },
+    "scale": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0:  0xa668f - python.wasm!list_sort_impl\n    1:  0xab998 - python.wasm!list_sort\n    2:  0xd5537 - python.wasm!cfunction_vectorcall_FASTCALL_KEYWORDS\n    3:  0x6e7cf - python.wasm!PyObject_Vectorcall\n    4: 0x1e8796 - python.wasm!builtin_sorted\n    5: 0x1efc87 - python.wasm!_PyEval_EvalFrameDefault\n    6: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    7: 0x27d189 - python.wasm!run_eval_code_obj\n    8: 0x27d611 - python.wasm!run_mod\n    9: 0x27c551 - python.wasm!_PyRun_SimpleFile\n   10: 0x27bf1e - python.wasm!_PyRun_AnyFile\n   11: 0x2a69b2 - python.wasm!pymain_run_file\n   12: 0x2a6300 - python.wasm!Py_RunMain\n   13: 0x2a74a6 - python.wasm!pymain_main\n   14: 0x2a7549 - python.wasm!Py_BytesMain\n   15:   0x62aa - python.wasm!main\n   16: 0x4562b2 - python.wasm!__main_void\n   17:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 0.9069999999992433,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "holdout-scale": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0: 0x23e084 - python.wasm!PyObject_GC_Del\n    1:  0x9d6fe - python.wasm!func_dealloc\n    2:  0xdac2c - python.wasm!_Py_Dealloc\n    3: 0x23b391 - python.wasm!_PyFrame_ClearExceptCode\n    4: 0x1ff01a - python.wasm!_PyEval_FrameClearAndPop\n    5: 0x1fa9f6 - python.wasm!_PyEval_EvalFrameDefault\n    6:  0x8e590 - python.wasm!gen_send_ex\n    7:  0x8e332 - python.wasm!gen_iternext\n    8:  0xa6228 - python.wasm!list_extend_iter_lock_held\n    9:  0xa56eb - python.wasm!_list_extend\n   10:  0xa5473 - python.wasm!_PyList_Extend\n   11:  0x4fcdf - python.wasm!PySequence_List\n   12: 0x1e8736 - python.wasm!builtin_sorted\n   13: 0x1efc87 - python.wasm!_PyEval_EvalFrameDefault\n   14: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n   15: 0x27d189 - python.wasm!run_eval_code_obj\n   16: 0x27d611 - python.wasm!run_mod\n   17: 0x27c551 - python.wasm!_PyRun_SimpleFile\n   18: 0x27bf1e - python.wasm!_PyRun_AnyFile\n   19: 0x2a69b2 - python.wasm!pymain_run_file\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 0.9219999999986612,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-04T15:32:08.241825+00:00"
+}

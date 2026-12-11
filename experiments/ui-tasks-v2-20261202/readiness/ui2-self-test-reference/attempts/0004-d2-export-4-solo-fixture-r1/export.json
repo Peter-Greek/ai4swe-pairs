@@ -1,0 +1,47 @@
+{
+  "values": {
+    "region": "West",
+    "columns": [
+      "Units",
+      "Unit price",
+      "Revenue"
+    ],
+    "total": [
+      "Include total row"
+    ],
+    "formats": [
+      "CSV",
+      "Text"
+    ],
+    "filename": "west-week49-40",
+    "checked": "620"
+  },
+  "events": [
+    {
+      "action": "export",
+      "values": {
+        "region": "West",
+        "columns": [
+          "Units",
+          "Unit price",
+          "Revenue"
+        ],
+        "total": [
+          "Include total row"
+        ],
+        "formats": [
+          "CSV",
+          "Text"
+        ],
+        "filename": "west-week49-40",
+        "checked": "620"
+      },
+      "number": 1,
+      "artifacts": {
+        "west-week49-40.csv": "Units,Unit price,Revenue\n9,32,288\n9,24,216\n2,58,116\n20,,620\n",
+        "west-week49-40.txt": "Units | Unit price | Revenue\n9 | 32 | 288\n9 | 24 | 216\n2 | 58 | 116\n20 |  | 620\n"
+      }
+    }
+  ],
+  "data_sha256": "258383798d8e1887568f291090d0ef2042d986ceaf9fa8859e5adc41b2ab6365"
+}

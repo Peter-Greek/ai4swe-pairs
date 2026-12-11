@@ -1,0 +1,16 @@
+{
+  "job_id": "0035-frontier2-hm-cal2-opus-low-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 305.45299999999406,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 307.921713,
+  "known_tokens": 91408,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T23:43:52.848489+00:00"
+}

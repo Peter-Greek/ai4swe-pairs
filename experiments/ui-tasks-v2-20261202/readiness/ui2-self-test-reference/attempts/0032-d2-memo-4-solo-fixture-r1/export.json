@@ -1,0 +1,29 @@
+{
+  "values": {
+    "title": "Pilot rollout notes",
+    "owner": "Chen Wei",
+    "due": "2026-12-13",
+    "reviewer": "Jonas Berg",
+    "classification": "Public",
+    "distribution": [
+      "Engineering"
+    ]
+  },
+  "events": [
+    {
+      "action": "save",
+      "values": {
+        "title": "Pilot rollout notes",
+        "owner": "Chen Wei",
+        "due": "2026-12-13",
+        "reviewer": "Jonas Berg",
+        "classification": "Public",
+        "distribution": [
+          "Engineering"
+        ]
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "e1735777d852a15843eb93b89c59b47efcd4d5cd8f77da0b62b1316e31261147"
+}

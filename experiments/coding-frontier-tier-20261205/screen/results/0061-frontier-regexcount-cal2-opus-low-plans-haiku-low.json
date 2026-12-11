@@ -1,0 +1,16 @@
+{
+  "job_id": "0061-frontier-regexcount-cal2-opus-low-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 171.93700000000172,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 174.529558,
+  "known_tokens": 52897,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:22:09.112789+00:00"
+}

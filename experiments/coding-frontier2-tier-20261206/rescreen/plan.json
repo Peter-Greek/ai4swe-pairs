@@ -1,0 +1,228 @@
+{
+  "version": "compact-coding-campaign-2",
+  "data_role": "calibration",
+  "protocol": "plan-code-v6",
+  "created_at": "2026-12-07T12:08:07.557097+00:00",
+  "source_hash": "c7124cda60da6a1975b18a93f04a5aacde26d4fdbec1d48dd5275c06f6f3bed0",
+  "models": [
+    {
+      "id": "haiku-low",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 196608,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "0000-frontier2-sheet-cal1-solo-haiku-low",
+      "task": "frontier2-sheet-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0001-frontier2-sqlmini-cal1-solo-haiku-low",
+      "task": "frontier2-sqlmini-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0002-frontier2-rrule-cal1-solo-haiku-low",
+      "task": "frontier2-rrule-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0003-frontier2-perft-cal1-solo-haiku-low",
+      "task": "frontier2-perft-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0004-frontier2-hm-cal1-solo-haiku-low",
+      "task": "frontier2-hm-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0005-frontier2-sheet-cal2-solo-haiku-low",
+      "task": "frontier2-sheet-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0006-frontier2-sqlmini-cal2-solo-haiku-low",
+      "task": "frontier2-sqlmini-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0007-frontier2-rrule-cal2-solo-haiku-low",
+      "task": "frontier2-rrule-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0008-frontier2-perft-cal2-solo-haiku-low",
+      "task": "frontier2-perft-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0009-frontier2-hm-cal2-solo-haiku-low",
+      "task": "frontier2-hm-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0010-frontier2-sheet-cal3-solo-haiku-low",
+      "task": "frontier2-sheet-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0011-frontier2-sqlmini-cal3-solo-haiku-low",
+      "task": "frontier2-sqlmini-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0012-frontier2-rrule-cal3-solo-haiku-low",
+      "task": "frontier2-rrule-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0013-frontier2-perft-cal3-solo-haiku-low",
+      "task": "frontier2-perft-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0014-frontier2-hm-cal3-solo-haiku-low",
+      "task": "frontier2-hm-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    }
+  ],
+  "task_hashes": {
+    "frontier2-sheet-cal1": "cbe4bff34776a2eb99e355cf03f8496ec722325fb701090749c3ac352046326c",
+    "frontier2-sqlmini-cal1": "0ecf1c8e45bff0e64aba89f1df1ec8e74bd3c1e64638fa11eab3aa2de4613fdc",
+    "frontier2-rrule-cal1": "5b356900beb2dd9b0e641690e15df3a547eeccdf6fb6fef4b5c1050dbc09d04e",
+    "frontier2-perft-cal1": "5b118a8ddc9178e0dc171f03abd0c0857c3f3ab59044e906c540f805b6d5d84e",
+    "frontier2-hm-cal1": "4e84756646f6cb85a552b654349de2c9f6a2ba9cc2e0f8d88dc859c03d5c5c12",
+    "frontier2-sheet-cal2": "756c82a72c13f79b36a40015216216c896cc51bb170ff41bed2f45c4db9850ac",
+    "frontier2-sqlmini-cal2": "45e5045a9c71a880101f99f2edc1c247c427e2bec87744a4ab90668a44266522",
+    "frontier2-rrule-cal2": "721ea5d6e7795d498baf84aefd91f64a5f3787025533b14a1ecceb0994824627",
+    "frontier2-perft-cal2": "b1e668baa6c5054d888b212875253baa9fe669e061fdf42c886663756ca756bd",
+    "frontier2-hm-cal2": "ec5bd526af92b2ffabc4aa54f4cd9ff9b2c91f59548637dc631ff4506bf1c4dd",
+    "frontier2-sheet-cal3": "e8aac554504a06ebe293d07d705998a5360f856b83771ccecd0269d31c1463c7",
+    "frontier2-sqlmini-cal3": "1b84d0f7c429dd9870e68654f64d3d1595cec231ce6cc8cc4badedc8158ee7e2",
+    "frontier2-rrule-cal3": "accfdcc298d8241d8f531e20403b289ece9f89804eb5db35e07e87bda8b0fef4",
+    "frontier2-perft-cal3": "b668c0bdb96ac12c134137747725096c7305c9121226089e07fefb2146f2ec8a",
+    "frontier2-hm-cal3": "35902eb260c074b8b4ca857e6d653907aed93a1b46d8fdd3156ab4bc96523dab"
+  },
+  "runtime": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\rescreen-2a84d37b1010",
+  "database": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\rescreen-2a84d37b1010\\state.sqlite3",
+  "deadline": "2026-12-09T17:00:00+00:00",
+  "initial_start": "2026-12-07T12:08:07.557097+00:00",
+  "initial_end": "2026-12-07T20:08:07.557097+00:00",
+  "daily_window": "03:00-11:00 America/New_York",
+  "repeats": 3,
+  "max_parallel_calls": 2,
+  "max_parallel_per_provider": 1,
+  "max_workflow_tokens": 300000,
+  "max_workflow_active_seconds": 3000,
+  "daily_tokens_per_provider": 6000000,
+  "campaign_tokens_per_provider": 8000000,
+  "daily_requests_per_provider": 300,
+  "campaign_requests_per_provider": 300,
+  "quota_ceiling": 80,
+  "quota_poll_seconds": 1800,
+  "billing": "subscription-only",
+  "memory": "off; fresh invocation per stage; own trial plan only",
+  "pipeline": "exactly plan then code; solo uses same model/effort for both; no repair/resampling",
+  "scope": "coding only; full six-by-six plan/code factorial including same-model effort controls; mutable-alias native-CLI experiment",
+  "unknown_policy": "never replay; retain full reservation; verified unit cleanup then 1h cooldown on first transport uncertainty, second requires attention",
+  "armed": false,
+  "tier": "frontier2b",
+  "task_suite": "compact-frontier-2",
+  "output": {
+    "plan": 8192,
+    "code": 16384
+  },
+  "plan_chars": 4000,
+  "families": [
+    "sheet",
+    "sqlmini",
+    "rrule",
+    "perft",
+    "hm"
+  ],
+  "band": "rescreen",
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 6000000,
+    "google-subscription": 6000000,
+    "claude-subscription": 5000000
+  },
+  "operator_pause": "a PAUSE-<provider> file in the campaign folder stops new calls for that provider",
+  "native_seconds": 2400,
+  "amendment": "docs/frontier2-amendment-1.md",
+  "call_lead_seconds": 2700,
+  "code_output_by_model": {
+    "luna-low": 128000,
+    "hydrogen-low": 128000,
+    "haiku-low": 128000
+  },
+  "plan_hash": "a35ad7b264762150d2cb36adc9abc00e1fe75ce785ef9400566f43b8314ffb3d"
+}

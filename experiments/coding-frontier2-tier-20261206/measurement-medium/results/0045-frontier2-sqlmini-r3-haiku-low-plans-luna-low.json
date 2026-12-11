@@ -1,0 +1,113 @@
+{
+  "job_id": "0045-frontier2-sqlmini-r3-haiku-low-plans-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 154.89099999997416,
+  "grader_seconds": 5.077999999979511,
+  "queue_to_finish_seconds": 158.508513,
+  "known_tokens": 26614,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.46900000001187436,
+      "fuel_used": 2782818119,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "syntax-and-semantics": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.46899999998277053,
+      "fuel_used": 2786439461,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 48,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "seeded-queries": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.4840000000258442,
+      "fuel_used": 2789180575,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 36,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "holdout-join": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.48399999999674037,
+      "fuel_used": 2818565573,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "holdout-left-join": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.48399999999674037,
+      "fuel_used": 2812843384,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "holdout-mixed": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.46900000001187436,
+      "fuel_used": 2790427292,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 2,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-07T14:04:03.780945+00:00"
+}

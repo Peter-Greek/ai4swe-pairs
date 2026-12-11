@@ -1,0 +1,419 @@
+{
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "completed": 40,
+  "planned": 40,
+  "coverage_complete": true,
+  "groups": [
+    {
+      "domain": "browser",
+      "condition": "solo-fixture",
+      "runs": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_ci95_by_task": [
+        1.0,
+        1.0
+      ],
+      "mean_quality": 1.0,
+      "total_seconds": 1596.4049999999916,
+      "seconds_per_success": 79.82024999999958,
+      "total_tokens": 0,
+      "tokens_per_success": 0.0,
+      "actual_usd": null,
+      "actual_usd_per_success": null,
+      "estimated_usd": null,
+      "estimated_usd_per_success": null,
+      "leader_tokens": 0,
+      "coordination_messages": 0,
+      "tool_calls": 371
+    },
+    {
+      "domain": "desktop",
+      "condition": "solo-fixture",
+      "runs": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_ci95_by_task": [
+        1.0,
+        1.0
+      ],
+      "mean_quality": 1.0,
+      "total_seconds": 1248.9859999999753,
+      "seconds_per_success": 62.449299999998765,
+      "total_tokens": 0,
+      "tokens_per_success": 0.0,
+      "actual_usd": null,
+      "actual_usd_per_success": null,
+      "estimated_usd": null,
+      "estimated_usd_per_success": null,
+      "leader_tokens": 0,
+      "coordination_messages": 0,
+      "tool_calls": 246
+    }
+  ],
+  "paired_comparisons": [],
+  "task_cells": [
+    {
+      "task_id": "b2-calendar-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-calendar-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-calendar-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-calendar-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-calendar-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-invoices-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-invoices-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-invoices-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-invoices-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-invoices-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-shop-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-shop-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-shop-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-shop-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-shop-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-tickets-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-tickets-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-tickets-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-tickets-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "b2-tickets-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-export-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-export-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-export-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-export-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-export-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-ledger-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-ledger-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-ledger-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-ledger-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-ledger-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-memo-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-memo-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-memo-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-memo-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-memo-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-release-1",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-release-2",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-release-3",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-release-4",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-release-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    }
+  ],
+  "manifest_hash": "f87a3d7e3a2d0d637dc7c0f23a4d8269913f11270b51e55bdb70ba8b113487c4"
+}

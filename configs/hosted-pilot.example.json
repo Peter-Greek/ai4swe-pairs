@@ -1,0 +1,11 @@
+{
+  "name": "hosted-coding-pilot",
+  "mode": "pilot",
+  "backend": "native",
+  "repeats": 1,
+  "task_ids": ["code-clamp"],
+  "models": [
+    {"id": "sol", "provider": "openai", "model": "gpt-6.1-sol", "family": "gpt-6.1-sol", "base_url": "https://api.openai.com/v1", "key_env": "OPENAI_API_KEY", "context": 32768},
+    {"id": "opus", "provider": "anthropic", "model": "claude-opus-5-5", "family": "claude-opus", "base_url": "https://api.anthropic.com/v1", "key_env": "ANTHROPIC_API_KEY", "context": 32768}
+  ]
+}

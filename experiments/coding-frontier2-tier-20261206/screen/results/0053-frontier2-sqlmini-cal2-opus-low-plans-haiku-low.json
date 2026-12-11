@@ -1,0 +1,16 @@
+{
+  "job_id": "0053-frontier2-sqlmini-cal2-opus-low-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 316.36000000001513,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 319.07298,
+  "known_tokens": 98423,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-07T00:15:51.505748+00:00"
+}

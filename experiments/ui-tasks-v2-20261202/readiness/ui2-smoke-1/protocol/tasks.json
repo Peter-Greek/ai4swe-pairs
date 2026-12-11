@@ -1,0 +1,603 @@
+{
+  "b2-invoices-cal": {
+    "id": "b2-invoices-cal",
+    "domain": "browser",
+    "goal": "On the invoice site, reconcile customer Birch Labs. For each of that customer's invoices take its highest-numbered revision whose state is approved; draft and disputed revisions never replace an approved one. Exclude an invoice that has no approved revision, and exclude an invoice whose list contains a void revision numbered higher than that approved revision (it was cancelled); a void revision older than the approved one does not matter. Then open the Reconcile page and submit: invoices = the included invoice IDs in ascending order, each followed by @ and the chosen revision number, joined by commas without spaces (example: INV-104@2,INV-311@1); total = the sum of the chosen revisions' amounts as an integer; count = the number of included invoices. Submit once you are sure; the last submission counts. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "invoices",
+      "instance": "b2-invoices-cal",
+      "data": {
+        "family": "invoices",
+        "title": "Northwind invoices",
+        "customers": [
+          "Birch Labs",
+          "Acme Tools",
+          "Elm Studio",
+          "Fjord Ships"
+        ],
+        "target": "Birch Labs",
+        "records": [
+          {
+            "id": "INV-129",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 920,
+                "state": "approved",
+                "updated": "2026-11-13"
+              },
+              {
+                "rev": 2,
+                "amount": 495,
+                "state": "void",
+                "updated": "2026-11-16"
+              }
+            ]
+          },
+          {
+            "id": "INV-132",
+            "customer": "Fjord Ships",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 330,
+                "state": "approved",
+                "updated": "2026-11-14"
+              },
+              {
+                "rev": 2,
+                "amount": 700,
+                "state": "disputed",
+                "updated": "2026-11-16"
+              }
+            ]
+          },
+          {
+            "id": "INV-154",
+            "customer": "Fjord Ships",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 475,
+                "state": "approved",
+                "updated": "2026-11-08"
+              },
+              {
+                "rev": 2,
+                "amount": 75,
+                "state": "approved",
+                "updated": "2026-11-09"
+              },
+              {
+                "rev": 3,
+                "amount": 895,
+                "state": "draft",
+                "updated": "2026-11-12"
+              }
+            ]
+          },
+          {
+            "id": "INV-193",
+            "customer": "Acme Tools",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 380,
+                "state": "approved",
+                "updated": "2026-11-06"
+              }
+            ]
+          },
+          {
+            "id": "INV-317",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 850,
+                "state": "approved",
+                "updated": "2026-11-12"
+              },
+              {
+                "rev": 2,
+                "amount": 290,
+                "state": "void",
+                "updated": "2026-11-15"
+              }
+            ]
+          },
+          {
+            "id": "INV-355",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 560,
+                "state": "draft",
+                "updated": "2026-11-06"
+              },
+              {
+                "rev": 2,
+                "amount": 505,
+                "state": "approved",
+                "updated": "2026-11-07"
+              },
+              {
+                "rev": 3,
+                "amount": 930,
+                "state": "approved",
+                "updated": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "id": "INV-371",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 565,
+                "state": "approved",
+                "updated": "2026-11-08"
+              }
+            ]
+          },
+          {
+            "id": "INV-420",
+            "customer": "Acme Tools",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 385,
+                "state": "approved",
+                "updated": "2026-11-08"
+              },
+              {
+                "rev": 2,
+                "amount": 585,
+                "state": "approved",
+                "updated": "2026-11-09"
+              },
+              {
+                "rev": 3,
+                "amount": 540,
+                "state": "draft",
+                "updated": "2026-11-10"
+              }
+            ]
+          },
+          {
+            "id": "INV-443",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 410,
+                "state": "draft",
+                "updated": "2026-11-04"
+              },
+              {
+                "rev": 2,
+                "amount": 655,
+                "state": "disputed",
+                "updated": "2026-11-06"
+              }
+            ]
+          },
+          {
+            "id": "INV-478",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 590,
+                "state": "approved",
+                "updated": "2026-11-07"
+              },
+              {
+                "rev": 2,
+                "amount": 865,
+                "state": "disputed",
+                "updated": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "id": "INV-610",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 255,
+                "state": "approved",
+                "updated": "2026-11-08"
+              },
+              {
+                "rev": 2,
+                "amount": 80,
+                "state": "disputed",
+                "updated": "2026-11-11"
+              }
+            ]
+          },
+          {
+            "id": "INV-652",
+            "customer": "Elm Studio",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 350,
+                "state": "void",
+                "updated": "2026-11-07"
+              },
+              {
+                "rev": 2,
+                "amount": 755,
+                "state": "approved",
+                "updated": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "id": "INV-725",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 320,
+                "state": "approved",
+                "updated": "2026-11-10"
+              },
+              {
+                "rev": 2,
+                "amount": 265,
+                "state": "approved",
+                "updated": "2026-11-12"
+              },
+              {
+                "rev": 3,
+                "amount": 800,
+                "state": "draft",
+                "updated": "2026-11-15"
+              }
+            ]
+          },
+          {
+            "id": "INV-782",
+            "customer": "Acme Tools",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 110,
+                "state": "approved",
+                "updated": "2026-11-11"
+              },
+              {
+                "rev": 2,
+                "amount": 115,
+                "state": "approved",
+                "updated": "2026-11-13"
+              },
+              {
+                "rev": 3,
+                "amount": 870,
+                "state": "draft",
+                "updated": "2026-11-16"
+              }
+            ]
+          },
+          {
+            "id": "INV-815",
+            "customer": "Birch Labs",
+            "revisions": [
+              {
+                "rev": 1,
+                "amount": 460,
+                "state": "void",
+                "updated": "2026-11-04"
+              },
+              {
+                "rev": 2,
+                "amount": 570,
+                "state": "approved",
+                "updated": "2026-11-05"
+              }
+            ]
+          }
+        ],
+        "page_size": 6
+      }
+    },
+    "expected": {
+      "submission": {
+        "invoices": "INV-355@3,INV-610@1,INV-725@2,INV-815@2",
+        "total": "2020",
+        "count": "4"
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  },
+  "d2-release-cal": {
+    "id": "d2-release-cal",
+    "domain": "desktop",
+    "goal": "In the Release desktop application, tick exactly one file per document in the Files tab: the highest revision of that document that is approved, after applying the Review notes tab (a withdrawn approval no longer counts; a note can also approve a revision). Documents with no approved revision get no file. The file list scrolls. Then click Publish selection. The last publish counts and the ticks must still match it. Use only the provided tools on this synthetic application. All data is synthetic. Never use terminals, developer tools or external sites. The controller grades the saved state after you finish; a confirmation message on screen is not a grade.",
+    "initial": {
+      "suite": "ui-2",
+      "family": "release",
+      "instance": "d2-release-cal",
+      "data": {
+        "family": "release",
+        "files": [
+          {
+            "name": "alpha-r1.txt",
+            "doc": "alpha",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-06"
+          },
+          {
+            "name": "beta-r1.txt",
+            "doc": "beta",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-03"
+          },
+          {
+            "name": "beta-r2.txt",
+            "doc": "beta",
+            "rev": 2,
+            "state": "rejected",
+            "updated": "2026-11-05"
+          },
+          {
+            "name": "beta-r3.txt",
+            "doc": "beta",
+            "rev": 3,
+            "state": "approved",
+            "updated": "2026-11-06"
+          },
+          {
+            "name": "epsilon-r1.txt",
+            "doc": "epsilon",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-10"
+          },
+          {
+            "name": "gamma-r1.txt",
+            "doc": "gamma",
+            "rev": 1,
+            "state": "approved",
+            "updated": "2026-11-06"
+          },
+          {
+            "name": "gamma-r2.txt",
+            "doc": "gamma",
+            "rev": 2,
+            "state": "rejected",
+            "updated": "2026-11-08"
+          },
+          {
+            "name": "gamma-r3.txt",
+            "doc": "gamma",
+            "rev": 3,
+            "state": "draft",
+            "updated": "2026-11-09"
+          },
+          {
+            "name": "zeta-r1.txt",
+            "doc": "zeta",
+            "rev": 1,
+            "state": "rejected",
+            "updated": "2026-11-09"
+          },
+          {
+            "name": "zeta-r2.txt",
+            "doc": "zeta",
+            "rev": 2,
+            "state": "approved",
+            "updated": "2026-11-10"
+          },
+          {
+            "name": "zeta-r3.txt",
+            "doc": "zeta",
+            "rev": 3,
+            "state": "approved",
+            "updated": "2026-11-11"
+          }
+        ],
+        "notes": [
+          {
+            "kind": "withdraw",
+            "file": "beta-r3.txt"
+          },
+          {
+            "kind": "approve",
+            "file": "gamma-r3.txt"
+          }
+        ],
+        "note_text": "Review notes (newest last)\n\n2026-11-18  Release manager: only approved revisions may ship.\n2026-11-21  Security review: the approval of beta-r3.txt is withdrawn; treat it as not approved.\n2026-11-22  QA lead: gamma-r3.txt passed review and is now approved, although the file list still says draft.\n2026-11-23  Release manager: publish one file per document; skip documents with nothing approved."
+      },
+      "layout": {
+        "title": "Release manager",
+        "tabs": [
+          {
+            "id": "tab-0",
+            "label": "Files",
+            "x": 30,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          },
+          {
+            "id": "tab-1",
+            "label": "Review notes",
+            "x": 290,
+            "y": 65,
+            "w": 240,
+            "h": 52
+          }
+        ],
+        "tab_ids": [
+          "files",
+          "notes"
+        ],
+        "widgets": [
+          {
+            "kind": "table",
+            "tab": "files",
+            "id": "files",
+            "x": 30,
+            "y": 150,
+            "row_h": 52,
+            "visible": 8,
+            "columns": [
+              [
+                "File",
+                330
+              ],
+              [
+                "Revision",
+                160
+              ],
+              [
+                "State",
+                200
+              ],
+              [
+                "Updated",
+                220
+              ]
+            ],
+            "rows": [
+              [
+                "alpha-r1.txt",
+                "1",
+                "approved",
+                "2026-11-06"
+              ],
+              [
+                "beta-r1.txt",
+                "1",
+                "approved",
+                "2026-11-03"
+              ],
+              [
+                "beta-r2.txt",
+                "2",
+                "rejected",
+                "2026-11-05"
+              ],
+              [
+                "beta-r3.txt",
+                "3",
+                "approved",
+                "2026-11-06"
+              ],
+              [
+                "epsilon-r1.txt",
+                "1",
+                "approved",
+                "2026-11-10"
+              ],
+              [
+                "gamma-r1.txt",
+                "1",
+                "approved",
+                "2026-11-06"
+              ],
+              [
+                "gamma-r2.txt",
+                "2",
+                "rejected",
+                "2026-11-08"
+              ],
+              [
+                "gamma-r3.txt",
+                "3",
+                "draft",
+                "2026-11-09"
+              ],
+              [
+                "zeta-r1.txt",
+                "1",
+                "rejected",
+                "2026-11-09"
+              ],
+              [
+                "zeta-r2.txt",
+                "2",
+                "approved",
+                "2026-11-10"
+              ],
+              [
+                "zeta-r3.txt",
+                "3",
+                "approved",
+                "2026-11-11"
+              ]
+            ],
+            "check": true
+          },
+          {
+            "kind": "button",
+            "tab": "files",
+            "id": "publish",
+            "label": "Publish selection",
+            "action": "publish",
+            "x": 40,
+            "y": 638,
+            "w": 320,
+            "h": 58
+          },
+          {
+            "kind": "status",
+            "tab": "files",
+            "id": "status",
+            "x": 400,
+            "y": 652
+          },
+          {
+            "kind": "text",
+            "tab": "notes",
+            "id": "notes",
+            "text": "Review notes (newest last)\n\n2026-11-18  Release manager: only approved revisions may ship.\n2026-11-21  Security review: the approval of beta-r3.txt is withdrawn; treat it as not approved.\n2026-11-22  QA lead: gamma-r3.txt passed review and is now approved, although the file list still says draft.\n2026-11-23  Release manager: publish one file per document; skip documents with nothing approved.",
+            "x": 30,
+            "y": 150,
+            "w": 1500,
+            "h": 360
+          }
+        ]
+      }
+    },
+    "expected": {
+      "action": "publish",
+      "values": {
+        "files": [
+          "alpha-r1.txt",
+          "beta-r1.txt",
+          "epsilon-r1.txt",
+          "gamma-r3.txt",
+          "zeta-r3.txt"
+        ]
+      }
+    },
+    "fields": [],
+    "files": {},
+    "public_tests": "",
+    "final_tests": {},
+    "suite": "ui-2",
+    "entrypoint": "",
+    "public_cases": [],
+    "private_cases": {}
+  }
+}

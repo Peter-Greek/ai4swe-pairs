@@ -1,0 +1,146 @@
+{
+  "job_id": "0099-frontier2-hm-cal3-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 87.37599999998929,
+  "grader_seconds": 3.7189999999973224,
+  "queue_to_finish_seconds": 90.286967,
+  "known_tokens": 25754,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1187222094,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "syntax-and-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1234156374,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 56,
+      "passed_cases": 51,
+      "failures": [
+        {
+          "id": "edge-2"
+        },
+        {
+          "id": "edge-8"
+        },
+        {
+          "id": "edge-9"
+        },
+        {
+          "id": "edge-16"
+        },
+        {
+          "id": "edge-18"
+        }
+      ]
+    },
+    "seeded-programs": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1302494560,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 40,
+      "passed_cases": 38,
+      "failures": [
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-37"
+        }
+      ]
+    },
+    "holdout-wide": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2970000000059372,
+      "fuel_used": 1764377993,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    },
+    "holdout-chains": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1282368809,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "chain-0"
+        },
+        {
+          "id": "chain-1"
+        },
+        {
+          "id": "chain-2"
+        }
+      ]
+    },
+    "holdout-big-types": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1201654376,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T23:25:53.971357+00:00"
+}

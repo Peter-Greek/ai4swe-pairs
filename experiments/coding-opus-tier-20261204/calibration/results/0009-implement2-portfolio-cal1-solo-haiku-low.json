@@ -1,0 +1,16 @@
+{
+  "job_id": "0009-implement2-portfolio-cal1-solo-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 62.921000000002095,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 66.046855,
+  "known_tokens": 22628,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-04T15:34:58.625615+00:00"
+}

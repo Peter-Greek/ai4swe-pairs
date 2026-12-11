@@ -1,0 +1,13 @@
+{
+  "name": "initial-local-study-draft",
+  "mode": "scored",
+  "backend": "native",
+  "seed": 680,
+  "repeats": 5,
+  "task_ids": ["code-clamp", "code-slug", "code-intervals", "code-csv", "web-contact", "web-ticket", "web-booking", "web-preferences", "desk-notes", "desk-summary", "desk-organize", "desk-revise"],
+  "limits": {"seconds": 240, "tokens": 24000, "turns": 40, "tool_calls": 30, "output_tokens": 2048},
+  "models": [
+    {"id": "qwen-coder", "provider": "ollama", "model": "hf.co/unsloth/Qwen3-Coder-Next-GGUF:UD-IQ1_S", "family": "qwen3-coder-next", "revision": "afe96988066c", "context": 8192, "think": false},
+    {"id": "qwen-general", "provider": "ollama", "model": "qwen3.8:27b", "family": "qwen35-27b", "revision": "aaee06c39dcf", "context": 8192, "think": false}
+  ]
+}

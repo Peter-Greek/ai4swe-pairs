@@ -1,0 +1,16 @@
+{
+  "job_id": "0020-frontier2-hm-cal1-solo-hydrogen-low",
+  "status": "unverified_native_event",
+  "success": false,
+  "failure_kind": "unverified_native_event",
+  "active_seconds": 200.84399999999732,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 201.621814,
+  "known_tokens": 0,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 1,
+  "finished_at": "2026-12-06T21:48:50.520333+00:00"
+}

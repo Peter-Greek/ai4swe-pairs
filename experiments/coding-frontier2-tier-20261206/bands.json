@@ -1,0 +1,52 @@
+{
+  "document_sha256": "5beb4cb392a03a0f9115dccf12ba62416463f7367ad910db33272910be4f9aef",
+  "screen_plan_hash": "48ee00baec779d41177c97fdc66840929dcb618942e3d3a4bdf4e8e2ce9796c2",
+  "families": {
+    "sheet": {
+      "small_solo_passes": 5,
+      "small_solo_completed": 8,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "sqlmini": {
+      "small_solo_passes": 1,
+      "small_solo_completed": 8,
+      "opus_solo_passes": 2,
+      "opus_solo_completed": 3,
+      "verdict": "hard"
+    },
+    "rrule": {
+      "small_solo_passes": 2,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "medium"
+    },
+    "perft": {
+      "small_solo_passes": 3,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "medium"
+    },
+    "hm": {
+      "small_solo_passes": 2,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "medium"
+    }
+  },
+  "bands": {
+    "medium": [
+      "rrule",
+      "perft",
+      "hm"
+    ],
+    "hard": [
+      "sqlmini"
+    ]
+  },
+  "assigned_at_utc": "2026-12-07T01:39:22.128646+00:00"
+}

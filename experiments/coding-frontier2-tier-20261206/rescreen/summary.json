@@ -1,0 +1,69 @@
+{
+  "planned": 15,
+  "done": 15,
+  "passed": 14,
+  "pending": 0,
+  "source_matches": true,
+  "data_role": "calibration",
+  "deadline": "2026-12-09T17:00:00+00:00",
+  "session": {
+    "end_at": "2026-12-07T19:36:26.950988+00:00",
+    "error": null,
+    "finished_at": "2026-12-07T12:48:27.841499+00:00",
+    "owner": {
+      "created": 1796645306.6046388,
+      "pid": 64884
+    },
+    "phase": "complete"
+  },
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "gpu": "NVIDIA GeForce GTX 1060 6GB, 6144 MiB, 582.78",
+    "logical_cpus": 32,
+    "machine": "AMD64",
+    "packages": {
+      "ai4swe": "0.1.0",
+      "playwright": "1.65.0",
+      "psutil": "7.2.2",
+      "pywin32": "312",
+      "pywinauto": "0.6.9",
+      "wasmtime": "50.0.1"
+    },
+    "physical_memory_bytes": 68327096320,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "system": "Windows"
+  },
+  "providers": [
+    {
+      "id": "claude-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"2.1.326 (Claude Code)\",\"executable_sha256\":\"ece99c6a042d6a760361e045e63bc87929b449bb25f48bf31387ddfe80605c68\",\"provider\":\"claude-subscription\",\"worker_sha256\":\"6aec85674855d8f509526e430e42cee3b84396f1feee20fb4a0d06bad762e5f6\"}",
+      "consecutive_policy": 0
+    }
+  ],
+  "usage": {
+    "claude-subscription": {
+      "known": 691577,
+      "charged": 691577,
+      "requests": 30,
+      "unknown": 0
+    }
+  },
+  "updated_at": "2026-12-07T12:48:27.885017+00:00",
+  "active_calls": 0,
+  "failure_counts": {},
+  "conditions": [
+    {
+      "condition": "solo-haiku-low",
+      "planned": 15,
+      "observed": 15,
+      "passed": 14,
+      "median_active_seconds": 122.03099999998813
+    }
+  ],
+  "actual_usage_complete": true,
+  "interpretation": "Four task families, three matched repair variants; cases are not independent trials. Model+CLI configurations, not raw-model rankings."
+}

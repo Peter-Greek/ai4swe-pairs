@@ -1,0 +1,215 @@
+{
+  "job_id": "0058-frontier-cron-cal2-opus-low-plans-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 47.59400000000096,
+  "grader_seconds": 2.922000000002299,
+  "queue_to_finish_seconds": 55.827816,
+  "known_tokens": 16748,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3120000000017171,
+      "fuel_used": 1507724376,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 1,
+      "failures": [
+        {
+          "id": "hourly",
+          "expected": {
+            "id": "hourly",
+            "value": [
+              "2026-12-05 11:30",
+              "2026-12-05 12:30",
+              "2026-12-05 13:30"
+            ],
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "hourly",
+            "value": [
+              "2026-01-01 00:30",
+              "2026-01-01 01:30",
+              "2026-01-01 02:30"
+            ],
+            "exception": null,
+            "mutated": false
+          }
+        },
+        {
+          "id": "weekdays",
+          "expected": {
+            "id": "weekdays",
+            "value": [
+              "2026-12-04 09:00",
+              "2026-12-07 09:00",
+              "2026-12-08 09:00"
+            ],
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "weekdays",
+            "value": [
+              "2026-01-01 09:00",
+              "2026-01-02 09:00",
+              "2026-01-05 09:00"
+            ],
+            "exception": null,
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "syntax-and-day-rule": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3280000000013388,
+      "fuel_used": 1537123606,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 51,
+      "passed_cases": 39,
+      "failures": [
+        {
+          "id": "edge-0"
+        },
+        {
+          "id": "edge-3"
+        },
+        {
+          "id": "edge-4"
+        },
+        {
+          "id": "edge-5"
+        },
+        {
+          "id": "edge-6"
+        },
+        {
+          "id": "edge-7"
+        },
+        {
+          "id": "edge-8"
+        },
+        {
+          "id": "edge-9"
+        },
+        {
+          "id": "edge-14"
+        },
+        {
+          "id": "edge-15"
+        },
+        {
+          "id": "edge-19"
+        },
+        {
+          "id": "edge-21"
+        }
+      ]
+    },
+    "seeded-schedules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3280000000013388,
+      "fuel_used": 1528825230,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 24,
+      "passed_cases": 11,
+      "failures": [
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-14"
+        },
+        {
+          "id": "seeded-15"
+        },
+        {
+          "id": "seeded-16"
+        },
+        {
+          "id": "seeded-18"
+        },
+        {
+          "id": "seeded-20"
+        },
+        {
+          "id": "seeded-21"
+        },
+        {
+          "id": "seeded-22"
+        },
+        {
+          "id": "seeded-23"
+        }
+      ]
+    },
+    "holdout-rare": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3129999999982829,
+      "fuel_used": 1519176059,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 5,
+      "passed_cases": 2,
+      "failures": [
+        {
+          "id": "rare-0"
+        },
+        {
+          "id": "rare-2"
+        },
+        {
+          "id": "rare-4"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:18:59.968891+00:00"
+}

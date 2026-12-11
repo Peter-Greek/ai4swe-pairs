@@ -1,0 +1,14 @@
+{"synthetic": true, "count": 1, "total": 4, "task": "b2-shop-3", "success": true, "error": null}
+{"synthetic": true, "count": 2, "total": 4, "task": "b2-invoices-2", "success": true, "error": null}
+{"synthetic": true, "count": 3, "total": 4, "task": "b2-calendar-4", "success": true, "error": null}
+{"synthetic": true, "count": 4, "total": 4, "task": "b2-tickets-1", "success": true, "error": null}
+{
+  "synthetic": true,
+  "solver": "reference",
+  "passed": true,
+  "completed": 4,
+  "successes": 4,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\ui-browser-measurement-20261204\\readiness\\self-test-ui2-reference"
+}
+EXIT 0

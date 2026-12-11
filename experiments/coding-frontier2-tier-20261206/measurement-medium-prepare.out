@@ -1,0 +1,8 @@
+{
+  "output": "<project>\\experiments\\coding-frontier2-tier-20261206\\measurement-medium",
+  "workflows": 64,
+  "conditions": 16,
+  "max_model_calls": 128,
+  "armed": false,
+  "deadline": "2026-12-09T17:00:00+00:00"
+}

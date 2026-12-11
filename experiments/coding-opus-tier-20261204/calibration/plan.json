@@ -1,0 +1,265 @@
+{
+  "version": "compact-coding-campaign-2",
+  "data_role": "calibration",
+  "protocol": "plan-code-v4",
+  "created_at": "2026-12-04T14:59:21.714515+00:00",
+  "source_hash": "f7698f877851dc92f4f8d5ef9dcbda0b9954c12c9e92a82943c04425d7a6658d",
+  "models": [
+    {
+      "id": "luna-low",
+      "provider": "codex-subscription",
+      "model": "gpt-6-luna",
+      "family": "openai-gpt-6",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "haiku-low",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "hydrogen-low",
+      "provider": "google-subscription",
+      "model": "gemini-4-hydrogen",
+      "family": "google-gemini-4",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "opus-low",
+      "provider": "claude-subscription",
+      "model": "claude-opus-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "0000-implement2-route-cal1-solo-haiku-low",
+      "task": "implement2-route-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0001-implement2-route-cal1-opus-low-plans-luna-low",
+      "task": "implement2-route-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0002-implement2-portfolio-cal1-opus-low-plans-haiku-low",
+      "task": "implement2-portfolio-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0003-implement2-portfolio-cal1-solo-opus-low",
+      "task": "implement2-portfolio-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0004-implement2-portfolio-cal1-solo-luna-low",
+      "task": "implement2-portfolio-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0005-implement2-route-cal1-opus-low-plans-hydrogen-low",
+      "task": "implement2-route-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0006-implement2-portfolio-cal1-solo-hydrogen-low",
+      "task": "implement2-portfolio-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0007-implement2-portfolio-cal1-opus-low-plans-hydrogen-low",
+      "task": "implement2-portfolio-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0008-implement2-route-cal1-solo-luna-low",
+      "task": "implement2-route-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0009-implement2-portfolio-cal1-solo-haiku-low",
+      "task": "implement2-portfolio-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0010-implement2-route-cal1-opus-low-plans-haiku-low",
+      "task": "implement2-route-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0011-implement2-route-cal1-solo-opus-low",
+      "task": "implement2-route-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0012-implement2-portfolio-cal1-opus-low-plans-luna-low",
+      "task": "implement2-portfolio-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0013-implement2-route-cal1-solo-hydrogen-low",
+      "task": "implement2-route-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    }
+  ],
+  "task_hashes": {
+    "implement2-route-cal1": "06a50aca3fa64ed4fd5f829246c801c016915dbc988954af3c79253b0214d381",
+    "implement2-portfolio-cal1": "eb85718fbe76663de68d5620f2c8e682ea0f2c9fc1bd327c70a5aed27939c45f"
+  },
+  "runtime": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\calibration-d6e342354066",
+  "database": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\calibration-d6e342354066\\state.sqlite3",
+  "deadline": "2026-12-09T16:00:00+00:00",
+  "initial_start": "2026-12-04T14:59:21.714515+00:00",
+  "initial_end": "2026-12-04T16:59:21.714515+00:00",
+  "daily_window": "03:00-11:00 America/New_York",
+  "repeats": 1,
+  "max_parallel_calls": 2,
+  "max_parallel_per_provider": 1,
+  "max_workflow_tokens": 300000,
+  "max_workflow_active_seconds": 480,
+  "daily_tokens_per_provider": 5000000,
+  "campaign_tokens_per_provider": 8000000,
+  "daily_requests_per_provider": 300,
+  "campaign_requests_per_provider": 300,
+  "quota_ceiling": 80,
+  "quota_poll_seconds": 1800,
+  "billing": "subscription-only",
+  "memory": "off; fresh invocation per stage; own trial plan only",
+  "pipeline": "exactly plan then code; solo uses same model/effort for both; no repair/resampling",
+  "scope": "coding only; full six-by-six plan/code factorial including same-model effort controls; mutable-alias native-CLI experiment",
+  "unknown_policy": "never replay; retain full reservation; verified unit cleanup then 1h cooldown on first transport uncertainty, second requires attention",
+  "armed": false,
+  "tier": "opus",
+  "task_suite": "compact-implement-2",
+  "output": {
+    "plan": 8192,
+    "code": 8192
+  },
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 5000000,
+    "google-subscription": 5000000,
+    "claude-subscription": 4000000
+  },
+  "operator_pause": "a PAUSE-<provider> file in the campaign folder stops new calls for that provider",
+  "plan_hash": "80e5bbcdee27b025289e20b28ac4ec436a1d2126076b3b83782b654782c128e0"
+}

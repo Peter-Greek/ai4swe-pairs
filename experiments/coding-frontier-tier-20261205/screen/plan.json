@@ -1,0 +1,1187 @@
+{
+  "version": "compact-coding-campaign-2",
+  "data_role": "calibration",
+  "protocol": "plan-code-v5",
+  "created_at": "2026-12-06T02:53:11.421730+00:00",
+  "source_hash": "08b9f36dc374f77d1e9617869def9001a76fe30ab767c3009df73f5b79c3586a",
+  "models": [
+    {
+      "id": "luna-low",
+      "provider": "codex-subscription",
+      "model": "gpt-6-luna",
+      "family": "openai-gpt-6",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "haiku-low",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "hydrogen-low",
+      "provider": "google-subscription",
+      "model": "gemini-4-hydrogen",
+      "family": "google-gemini-4",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "opus-low",
+      "provider": "claude-subscription",
+      "model": "claude-opus-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "0000-frontier-kcover-cal1-solo-haiku-low",
+      "task": "frontier-kcover-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0001-frontier-polynorm-cal1-opus-low-plans-luna-low",
+      "task": "frontier-polynorm-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0002-frontier-sheet-cal1-opus-low-plans-haiku-low",
+      "task": "frontier-sheet-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0003-frontier-regexcount-cal1-solo-opus-low",
+      "task": "frontier-regexcount-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0004-frontier-regexcount-cal1-solo-luna-low",
+      "task": "frontier-regexcount-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0005-frontier-cron-cal1-opus-low-plans-hydrogen-low",
+      "task": "frontier-cron-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0006-frontier-transit-cal1-solo-hydrogen-low",
+      "task": "frontier-transit-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0007-frontier-regexcount-cal1-opus-low-plans-hydrogen-low",
+      "task": "frontier-regexcount-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0008-frontier-kcover-cal1-solo-luna-low",
+      "task": "frontier-kcover-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0009-frontier-transit-cal1-solo-haiku-low",
+      "task": "frontier-transit-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0010-frontier-cron-cal1-opus-low-plans-haiku-low",
+      "task": "frontier-cron-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0011-frontier-kcover-cal1-solo-opus-low",
+      "task": "frontier-kcover-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0012-frontier-sheet-cal1-opus-low-plans-luna-low",
+      "task": "frontier-sheet-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0013-frontier-polynorm-cal1-solo-hydrogen-low",
+      "task": "frontier-polynorm-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0014-frontier-cron-cal1-opus-low-plans-luna-low",
+      "task": "frontier-cron-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0015-frontier-polynorm-cal1-solo-haiku-low",
+      "task": "frontier-polynorm-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0016-frontier-transit-cal1-solo-opus-low",
+      "task": "frontier-transit-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0017-frontier-kcover-cal1-opus-low-plans-hydrogen-low",
+      "task": "frontier-kcover-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0018-frontier-transit-cal1-solo-luna-low",
+      "task": "frontier-transit-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0019-frontier-regexcount-cal1-opus-low-plans-haiku-low",
+      "task": "frontier-regexcount-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0020-frontier-sheet-cal1-solo-hydrogen-low",
+      "task": "frontier-sheet-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0021-frontier-transit-cal1-opus-low-plans-hydrogen-low",
+      "task": "frontier-transit-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0022-frontier-polynorm-cal1-solo-luna-low",
+      "task": "frontier-polynorm-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0023-frontier-polynorm-cal1-solo-opus-low",
+      "task": "frontier-polynorm-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0024-frontier-sheet-cal1-solo-haiku-low",
+      "task": "frontier-sheet-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0025-frontier-regexcount-cal1-opus-low-plans-luna-low",
+      "task": "frontier-regexcount-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0026-frontier-cron-cal1-solo-hydrogen-low",
+      "task": "frontier-cron-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0027-frontier-kcover-cal1-opus-low-plans-haiku-low",
+      "task": "frontier-kcover-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0028-frontier-sheet-cal1-solo-opus-low",
+      "task": "frontier-sheet-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0029-frontier-transit-cal1-opus-low-plans-haiku-low",
+      "task": "frontier-transit-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0030-frontier-sheet-cal1-solo-luna-low",
+      "task": "frontier-sheet-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0031-frontier-kcover-cal1-opus-low-plans-luna-low",
+      "task": "frontier-kcover-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0032-frontier-regexcount-cal1-solo-hydrogen-low",
+      "task": "frontier-regexcount-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0033-frontier-cron-cal1-solo-haiku-low",
+      "task": "frontier-cron-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0034-frontier-polynorm-cal1-opus-low-plans-hydrogen-low",
+      "task": "frontier-polynorm-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0035-frontier-polynorm-cal1-opus-low-plans-haiku-low",
+      "task": "frontier-polynorm-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0036-frontier-regexcount-cal1-solo-haiku-low",
+      "task": "frontier-regexcount-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0037-frontier-kcover-cal1-solo-hydrogen-low",
+      "task": "frontier-kcover-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0038-frontier-cron-cal1-solo-luna-low",
+      "task": "frontier-cron-cal1",
+      "repeat": 1,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0039-frontier-transit-cal1-opus-low-plans-luna-low",
+      "task": "frontier-transit-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0040-frontier-cron-cal1-solo-opus-low",
+      "task": "frontier-cron-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0041-frontier-sheet-cal1-opus-low-plans-hydrogen-low",
+      "task": "frontier-sheet-cal1",
+      "repeat": 1,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0042-frontier-regexcount-cal2-solo-luna-low",
+      "task": "frontier-regexcount-cal2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0043-frontier-polynorm-cal2-opus-low-plans-luna-low",
+      "task": "frontier-polynorm-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0044-frontier-kcover-cal2-solo-haiku-low",
+      "task": "frontier-kcover-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0045-frontier-transit-cal2-solo-hydrogen-low",
+      "task": "frontier-transit-cal2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0046-frontier-regexcount-cal2-solo-opus-low",
+      "task": "frontier-regexcount-cal2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0047-frontier-sheet-cal2-opus-low-plans-haiku-low",
+      "task": "frontier-sheet-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0048-frontier-cron-cal2-opus-low-plans-hydrogen-low",
+      "task": "frontier-cron-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0049-frontier-polynorm-cal2-solo-hydrogen-low",
+      "task": "frontier-polynorm-cal2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0050-frontier-kcover-cal2-solo-opus-low",
+      "task": "frontier-kcover-cal2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0051-frontier-transit-cal2-solo-haiku-low",
+      "task": "frontier-transit-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0052-frontier-regexcount-cal2-opus-low-plans-hydrogen-low",
+      "task": "frontier-regexcount-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0053-frontier-cron-cal2-opus-low-plans-haiku-low",
+      "task": "frontier-cron-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0054-frontier-sheet-cal2-opus-low-plans-luna-low",
+      "task": "frontier-sheet-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0055-frontier-kcover-cal2-solo-luna-low",
+      "task": "frontier-kcover-cal2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0056-frontier-sheet-cal2-solo-hydrogen-low",
+      "task": "frontier-sheet-cal2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0057-frontier-transit-cal2-solo-opus-low",
+      "task": "frontier-transit-cal2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0058-frontier-cron-cal2-opus-low-plans-luna-low",
+      "task": "frontier-cron-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0059-frontier-polynorm-cal2-solo-haiku-low",
+      "task": "frontier-polynorm-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0060-frontier-transit-cal2-solo-luna-low",
+      "task": "frontier-transit-cal2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0061-frontier-regexcount-cal2-opus-low-plans-haiku-low",
+      "task": "frontier-regexcount-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0062-frontier-kcover-cal2-opus-low-plans-hydrogen-low",
+      "task": "frontier-kcover-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0063-frontier-cron-cal2-solo-hydrogen-low",
+      "task": "frontier-cron-cal2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0064-frontier-kcover-cal2-opus-low-plans-haiku-low",
+      "task": "frontier-kcover-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0065-frontier-transit-cal2-opus-low-plans-hydrogen-low",
+      "task": "frontier-transit-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0066-frontier-polynorm-cal2-solo-luna-low",
+      "task": "frontier-polynorm-cal2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0067-frontier-sheet-cal2-solo-haiku-low",
+      "task": "frontier-sheet-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0068-frontier-regexcount-cal2-opus-low-plans-luna-low",
+      "task": "frontier-regexcount-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0069-frontier-polynorm-cal2-solo-opus-low",
+      "task": "frontier-polynorm-cal2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0070-frontier-sheet-cal2-solo-luna-low",
+      "task": "frontier-sheet-cal2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0071-frontier-sheet-cal2-solo-opus-low",
+      "task": "frontier-sheet-cal2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0072-frontier-polynorm-cal2-opus-low-plans-hydrogen-low",
+      "task": "frontier-polynorm-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0073-frontier-transit-cal2-opus-low-plans-haiku-low",
+      "task": "frontier-transit-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0074-frontier-kcover-cal2-opus-low-plans-luna-low",
+      "task": "frontier-kcover-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0075-frontier-cron-cal2-solo-haiku-low",
+      "task": "frontier-cron-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0076-frontier-regexcount-cal2-solo-hydrogen-low",
+      "task": "frontier-regexcount-cal2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0077-frontier-polynorm-cal2-opus-low-plans-haiku-low",
+      "task": "frontier-polynorm-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0078-frontier-transit-cal2-opus-low-plans-luna-low",
+      "task": "frontier-transit-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0079-frontier-sheet-cal2-opus-low-plans-hydrogen-low",
+      "task": "frontier-sheet-cal2",
+      "repeat": 2,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0080-frontier-regexcount-cal2-solo-haiku-low",
+      "task": "frontier-regexcount-cal2",
+      "repeat": 2,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0081-frontier-cron-cal2-solo-opus-low",
+      "task": "frontier-cron-cal2",
+      "repeat": 2,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0082-frontier-kcover-cal2-solo-hydrogen-low",
+      "task": "frontier-kcover-cal2",
+      "repeat": 2,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0083-frontier-cron-cal2-solo-luna-low",
+      "task": "frontier-cron-cal2",
+      "repeat": 2,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0084-frontier-transit-cal3-solo-hydrogen-low",
+      "task": "frontier-transit-cal3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0085-frontier-cron-cal3-opus-low-plans-hydrogen-low",
+      "task": "frontier-cron-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0086-frontier-regexcount-cal3-solo-opus-low",
+      "task": "frontier-regexcount-cal3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0087-frontier-kcover-cal3-solo-haiku-low",
+      "task": "frontier-kcover-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0088-frontier-regexcount-cal3-solo-luna-low",
+      "task": "frontier-regexcount-cal3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0089-frontier-polynorm-cal3-opus-low-plans-luna-low",
+      "task": "frontier-polynorm-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0090-frontier-sheet-cal3-opus-low-plans-haiku-low",
+      "task": "frontier-sheet-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0091-frontier-cron-cal3-opus-low-plans-haiku-low",
+      "task": "frontier-cron-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0092-frontier-transit-cal3-solo-haiku-low",
+      "task": "frontier-transit-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0093-frontier-sheet-cal3-opus-low-plans-luna-low",
+      "task": "frontier-sheet-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0094-frontier-kcover-cal3-solo-opus-low",
+      "task": "frontier-kcover-cal3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0095-frontier-polynorm-cal3-solo-hydrogen-low",
+      "task": "frontier-polynorm-cal3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0096-frontier-regexcount-cal3-opus-low-plans-hydrogen-low",
+      "task": "frontier-regexcount-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0097-frontier-kcover-cal3-solo-luna-low",
+      "task": "frontier-kcover-cal3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0098-frontier-transit-cal3-solo-opus-low",
+      "task": "frontier-transit-cal3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0099-frontier-transit-cal3-solo-luna-low",
+      "task": "frontier-transit-cal3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0100-frontier-sheet-cal3-solo-hydrogen-low",
+      "task": "frontier-sheet-cal3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0101-frontier-regexcount-cal3-opus-low-plans-haiku-low",
+      "task": "frontier-regexcount-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0102-frontier-kcover-cal3-opus-low-plans-hydrogen-low",
+      "task": "frontier-kcover-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0103-frontier-polynorm-cal3-solo-haiku-low",
+      "task": "frontier-polynorm-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0104-frontier-cron-cal3-opus-low-plans-luna-low",
+      "task": "frontier-cron-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0105-frontier-polynorm-cal3-solo-luna-low",
+      "task": "frontier-polynorm-cal3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0106-frontier-regexcount-cal3-opus-low-plans-luna-low",
+      "task": "frontier-regexcount-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0107-frontier-kcover-cal3-opus-low-plans-haiku-low",
+      "task": "frontier-kcover-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0108-frontier-cron-cal3-solo-hydrogen-low",
+      "task": "frontier-cron-cal3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0109-frontier-polynorm-cal3-solo-opus-low",
+      "task": "frontier-polynorm-cal3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0110-frontier-transit-cal3-opus-low-plans-hydrogen-low",
+      "task": "frontier-transit-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0111-frontier-sheet-cal3-solo-haiku-low",
+      "task": "frontier-sheet-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0112-frontier-polynorm-cal3-opus-low-plans-hydrogen-low",
+      "task": "frontier-polynorm-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0113-frontier-transit-cal3-opus-low-plans-haiku-low",
+      "task": "frontier-transit-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0114-frontier-sheet-cal3-solo-luna-low",
+      "task": "frontier-sheet-cal3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0115-frontier-sheet-cal3-solo-opus-low",
+      "task": "frontier-sheet-cal3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0116-frontier-kcover-cal3-opus-low-plans-luna-low",
+      "task": "frontier-kcover-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0117-frontier-regexcount-cal3-solo-hydrogen-low",
+      "task": "frontier-regexcount-cal3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0118-frontier-cron-cal3-solo-haiku-low",
+      "task": "frontier-cron-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0119-frontier-kcover-cal3-solo-hydrogen-low",
+      "task": "frontier-kcover-cal3",
+      "repeat": 3,
+      "condition": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0120-frontier-sheet-cal3-opus-low-plans-hydrogen-low",
+      "task": "frontier-sheet-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "0121-frontier-transit-cal3-opus-low-plans-luna-low",
+      "task": "frontier-transit-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0122-frontier-cron-cal3-solo-luna-low",
+      "task": "frontier-cron-cal3",
+      "repeat": 3,
+      "condition": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "0123-frontier-cron-cal3-solo-opus-low",
+      "task": "frontier-cron-cal3",
+      "repeat": 3,
+      "condition": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    },
+    {
+      "id": "0124-frontier-regexcount-cal3-solo-haiku-low",
+      "task": "frontier-regexcount-cal3",
+      "repeat": 3,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0125-frontier-polynorm-cal3-opus-low-plans-haiku-low",
+      "task": "frontier-polynorm-cal3",
+      "repeat": 3,
+      "condition": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "solo-luna-low",
+      "planner": "luna-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "solo-hydrogen-low",
+      "planner": "hydrogen-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "opus-low-plans-luna-low",
+      "planner": "opus-low",
+      "coder": "luna-low"
+    },
+    {
+      "id": "opus-low-plans-haiku-low",
+      "planner": "opus-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "opus-low-plans-hydrogen-low",
+      "planner": "opus-low",
+      "coder": "hydrogen-low"
+    },
+    {
+      "id": "solo-opus-low",
+      "planner": "opus-low",
+      "coder": "opus-low"
+    }
+  ],
+  "task_hashes": {
+    "frontier-kcover-cal1": "cd207df8be969fd02d188de830f91718c2e43b614fa219895f6eb4d883dbdc45",
+    "frontier-polynorm-cal1": "8b509178a62bd45986339337e9f09bf90d3e26c04acb43900a9d8d6c45b9b397",
+    "frontier-sheet-cal1": "66bd1bc9f5de29b1fca1ec171a659e0f395160f44f503c2a916cbdee78b55909",
+    "frontier-regexcount-cal1": "c4f60bae837c0e599cb7d4c347eb011e11ba3b361c79bf3fcf57fa595cbdb922",
+    "frontier-cron-cal1": "a81e38b76820970ae5e8d6d088b6f2489353e9141ea1aaebd535996c4653fa13",
+    "frontier-transit-cal1": "940a6c4a362756aaef40a725f2b151219f440c4845ce01e31a6d63fcbe4a5a13",
+    "frontier-regexcount-cal2": "a1a505d8ec68f19042f2bcb07e6a71ee91f4f0f4ca5b9811e6ee6e1d5282de49",
+    "frontier-polynorm-cal2": "793e9751703dd30b794ec7119774989d122dd984bad492b40095a6efdd80140f",
+    "frontier-kcover-cal2": "0e3177fbc6b8d290ca3a246a8a747a6ec37b047d43ea2b92829a7779a0b4b117",
+    "frontier-transit-cal2": "baf579814c6e5a0ef0c5051e32e9e92f1048a01128a92c2f3c57dd64d8a7d352",
+    "frontier-sheet-cal2": "844fdabc618a617e8223f07eb5cd1947f8b54284b6d9f4ef19d141b6e6ca6dda",
+    "frontier-cron-cal2": "9842626b2680ec3d2f2c02b8477b1d22d60191da5d4b78fb526af40b761df4f9",
+    "frontier-transit-cal3": "4253e1f103d8983326418bd9f9dfbe2a3dfe397c2aaaa3c66a9ced7687ee503d",
+    "frontier-cron-cal3": "7531a0d8d1e55c8c4aab4ec12920e2306a54cbe48def05f86400f96097dfc625",
+    "frontier-regexcount-cal3": "dc0f56f982e67d851f9057d1adeb71d8a32a682eea85f8851e9215396381b469",
+    "frontier-kcover-cal3": "98fcc5d2e126d52f092ce2607fc4f4e035e2b3e958ab6a11aab742d21966fabf",
+    "frontier-polynorm-cal3": "2f5739b36340e95bc19933cf03e1d96b6f19532444bfe360d03fb7e96dcba050",
+    "frontier-sheet-cal3": "50844ed5540b5b33e9350478ba1127c10d531e24a8a9a21656c60c5f0a94a591"
+  },
+  "runtime": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\screen-3e29747e2902",
+  "database": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\screen-3e29747e2902\\state.sqlite3",
+  "deadline": "2026-12-09T16:00:00+00:00",
+  "initial_start": "2026-12-06T02:53:11.421730+00:00",
+  "initial_end": "2026-12-06T10:53:11.421730+00:00",
+  "daily_window": "03:00-11:00 America/New_York",
+  "repeats": 3,
+  "max_parallel_calls": 2,
+  "max_parallel_per_provider": 1,
+  "max_workflow_tokens": 300000,
+  "max_workflow_active_seconds": 480,
+  "daily_tokens_per_provider": 6000000,
+  "campaign_tokens_per_provider": 8000000,
+  "daily_requests_per_provider": 300,
+  "campaign_requests_per_provider": 300,
+  "quota_ceiling": 80,
+  "quota_poll_seconds": 1800,
+  "billing": "subscription-only",
+  "memory": "off; fresh invocation per stage; own trial plan only",
+  "pipeline": "exactly plan then code; solo uses same model/effort for both; no repair/resampling",
+  "scope": "coding only; full six-by-six plan/code factorial including same-model effort controls; mutable-alias native-CLI experiment",
+  "unknown_policy": "never replay; retain full reservation; verified unit cleanup then 1h cooldown on first transport uncertainty, second requires attention",
+  "armed": false,
+  "tier": "frontier",
+  "task_suite": "compact-frontier-1",
+  "output": {
+    "plan": 8192,
+    "code": 8192
+  },
+  "plan_chars": 4000,
+  "families": [
+    "regexcount",
+    "kcover",
+    "transit",
+    "polynorm",
+    "sheet",
+    "cron"
+  ],
+  "band": "screen",
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 6000000,
+    "google-subscription": 6000000,
+    "claude-subscription": 5000000
+  },
+  "operator_pause": "a PAUSE-<provider> file in the campaign folder stops new calls for that provider",
+  "plan_hash": "9f3e18898b737576ac691e8713489b1e8c6a73deda52f684483a5bbb96b925ee"
+}

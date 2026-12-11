@@ -1,0 +1,16 @@
+{
+  "job_id": "0090-frontier-sheet-cal3-opus-low-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 179.43699999999808,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 184.820279,
+  "known_tokens": 58655,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:40:44.729008+00:00"
+}

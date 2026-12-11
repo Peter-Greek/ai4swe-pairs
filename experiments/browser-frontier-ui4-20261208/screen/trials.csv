@@ -1,0 +1,37 @@
+run_id,task,family,condition,leader,worker,success,quality,status,failure,calls,tool_calls,turns,protocol_errors,tokens,token_usage_complete,leader_tokens,output_tokens,agent_seconds,elapsed_seconds,run
+0020-b4-access-cal1-solo-haiku-low-r1,b4-access-cal1,access,solo-haiku-low,,haiku-low,True,1.0,completed,pass,33,32,33,0,580215,True,0,98713,625.7,637.4,w05
+0007-b4-access-cal1-solo-hydrogen-low-r1,b4-access-cal1,access,solo-hydrogen-low,,hydrogen-low,False,0.3333333333333333,error,transport error,8,7,8,0,97649,True,0,5259,190.1,201.7,w05
+0041-b4-access-cal1-solo-opus-low-r1,b4-access-cal1,access,solo-opus-low,,opus-low,True,1.0,completed,pass,31,30,31,0,443438,True,0,12416,302.5,314.5,w05
+0038-b4-access-cal2-solo-haiku-low-r1,b4-access-cal2,access,solo-haiku-low,,haiku-low,True,1.0,completed,pass,37,36,37,0,672192,True,0,74872,527.2,539.1,w05
+0015-b4-access-cal2-solo-opus-low-r1,b4-access-cal2,access,solo-opus-low,,opus-low,True,1.0,completed,pass,37,36,37,0,620864,True,0,12313,333.0,346.5,w05
+0042-b4-access-cal3-solo-haiku-low-r1,b4-access-cal3,access,solo-haiku-low,,haiku-low,True,1.0,completed,pass,36,33,36,2,628054,True,0,90347,581.1,594.6,w06
+0037-b4-access-cal3-solo-opus-low-r1,b4-access-cal3,access,solo-opus-low,,opus-low,True,1.0,completed,pass,32,31,32,0,463053,True,0,11569,299.5,311.2,w06
+0005-b4-allocation-cal1-solo-haiku-low-r1,b4-allocation-cal1,allocation,solo-haiku-low,,haiku-low,True,1.0,completed,pass,41,39,41,1,796598,True,0,66955,476.9,488.7,w05
+0002-b4-allocation-cal1-solo-hydrogen-low-r1,b4-allocation-cal1,allocation,solo-hydrogen-low,,hydrogen-low,True,1.0,completed,pass,36,35,36,0,685124,True,0,35158,472.5,484.2,w05
+0008-b4-allocation-cal1-solo-opus-low-r1,b4-allocation-cal1,allocation,solo-opus-low,,opus-low,True,1.0,completed,pass,37,36,37,0,609872,True,0,15978,337.8,349.6,w05
+0010-b4-allocation-cal2-solo-haiku-low-r1,b4-allocation-cal2,allocation,solo-haiku-low,,haiku-low,True,1.0,completed,pass,34,32,34,1,572927,True,0,53425,375.3,387.0,w05
+0034-b4-allocation-cal2-solo-opus-low-r1,b4-allocation-cal2,allocation,solo-opus-low,,opus-low,True,1.0,completed,pass,37,35,37,1,600814,True,0,15746,344.9,356.6,w05
+0039-b4-allocation-cal3-solo-haiku-low-r1,b4-allocation-cal3,allocation,solo-haiku-low,,haiku-low,True,1.0,completed,pass,37,35,37,1,646957,True,0,59908,423.2,434.8,w06
+0017-b4-allocation-cal3-solo-opus-low-r1,b4-allocation-cal3,allocation,solo-opus-low,,opus-low,True,1.0,completed,pass,38,36,38,1,618277,True,0,14651,338.1,349.6,w06
+0013-b4-claims-cal1-solo-haiku-low-r1,b4-claims-cal1,claims,solo-haiku-low,,haiku-low,True,1.0,completed,pass,46,45,46,0,1200838,True,0,92626,609.9,621.8,w05
+0009-b4-claims-cal1-solo-hydrogen-low-r1,b4-claims-cal1,claims,solo-hydrogen-low,,hydrogen-low,True,1.0,completed,pass,44,43,44,0,1065021,True,0,45470,580.3,591.9,w05
+0029-b4-claims-cal1-solo-opus-low-r1,b4-claims-cal1,claims,solo-opus-low,,opus-low,True,1.0,completed,pass,44,43,44,0,1020648,True,0,19647,418.8,430.4,w05
+0033-b4-claims-cal2-solo-haiku-low-r1,b4-claims-cal2,claims,solo-haiku-low,,haiku-low,True,1.0,completed,pass,52,51,52,0,1590481,True,0,111198,742.0,754.0,w05
+0016-b4-claims-cal2-solo-opus-low-r1,b4-claims-cal2,claims,solo-opus-low,,opus-low,True,1.0,completed,pass,45,43,45,1,1032383,True,0,19584,413.3,424.9,w06
+0004-b4-claims-cal3-solo-haiku-low-r1,b4-claims-cal3,claims,solo-haiku-low,,haiku-low,True,1.0,completed,pass,53,51,53,1,1430197,True,0,93476,659.6,671.5,w06
+0030-b4-claims-cal3-solo-opus-low-r1,b4-claims-cal3,claims,solo-opus-low,,opus-low,True,1.0,completed,pass,45,43,45,1,1030704,True,0,15890,412.7,424.7,w06
+0012-b4-expenses-cal1-solo-haiku-low-r1,b4-expenses-cal1,expenses,solo-haiku-low,,haiku-low,True,1.0,completed,pass,39,38,39,0,915425,True,0,107018,642.8,654.5,w05
+0003-b4-expenses-cal1-solo-hydrogen-low-r1,b4-expenses-cal1,expenses,solo-hydrogen-low,,hydrogen-low,True,1.0,completed,pass,30,29,30,0,611898,True,0,18010,355.1,367.0,w05
+0014-b4-expenses-cal1-solo-opus-low-r1,b4-expenses-cal1,expenses,solo-opus-low,,opus-low,True,1.0,completed,pass,31,30,31,0,511779,True,0,13506,299.1,310.8,w05
+0025-b4-expenses-cal2-solo-haiku-low-r1,b4-expenses-cal2,expenses,solo-haiku-low,,haiku-low,True,1.0,completed,pass,37,36,37,0,774788,True,0,100769,602.3,615.7,w06
+0011-b4-expenses-cal2-solo-hydrogen-low-r1,b4-expenses-cal2,expenses,solo-hydrogen-low,,hydrogen-low,True,1.0,completed,pass,29,28,29,0,575241,True,0,17308,359.6,371.3,w05
+0000-b4-expenses-cal2-solo-opus-low-r1,b4-expenses-cal2,expenses,solo-opus-low,,opus-low,True,1.0,completed,pass,30,28,30,1,474822,True,0,12638,307.6,319.4,w05
+0043-b4-expenses-cal3-solo-haiku-low-r1,b4-expenses-cal3,expenses,solo-haiku-low,,haiku-low,True,1.0,completed,pass,45,43,45,1,1138548,True,0,117999,716.2,728.0,w06
+0040-b4-expenses-cal3-solo-opus-low-r1,b4-expenses-cal3,expenses,solo-opus-low,,opus-low,True,1.0,completed,pass,29,28,29,0,453589,True,0,12805,286.5,298.2,w06
+0019-b4-rota-cal1-solo-haiku-low-r1,b4-rota-cal1,rota,solo-haiku-low,,haiku-low,True,1.0,completed,pass,30,29,30,0,949162,True,0,188769,888.0,902.5,w05
+0001-b4-rota-cal1-solo-hydrogen-low-r1,b4-rota-cal1,rota,solo-hydrogen-low,,hydrogen-low,False,0.9285714285714286,completed,wrong answer or not saved,21,20,21,0,384121,True,0,28898,323.5,335.1,w05
+0006-b4-rota-cal1-solo-opus-low-r1,b4-rota-cal1,rota,solo-opus-low,,opus-low,True,1.0,completed,pass,23,22,23,0,437718,True,0,23919,349.4,361.2,w05
+0028-b4-rota-cal2-solo-haiku-low-r1,b4-rota-cal2,rota,solo-haiku-low,,haiku-low,True,1.0,completed,pass,21,20,21,0,459927,True,0,126566,601.7,613.2,w06
+0027-b4-rota-cal2-solo-opus-low-r1,b4-rota-cal2,rota,solo-opus-low,,opus-low,True,1.0,completed,pass,21,20,21,0,355168,True,0,22713,334.4,346.3,w05
+0021-b4-rota-cal3-solo-haiku-low-r1,b4-rota-cal3,rota,solo-haiku-low,,haiku-low,True,1.0,completed,pass,25,24,25,0,674507,True,0,170793,789.7,801.7,w06
+0032-b4-rota-cal3-solo-opus-low-r1,b4-rota-cal3,rota,solo-opus-low,,opus-low,True,1.0,completed,pass,21,20,21,0,359230,True,0,23807,338.2,350.0,w06

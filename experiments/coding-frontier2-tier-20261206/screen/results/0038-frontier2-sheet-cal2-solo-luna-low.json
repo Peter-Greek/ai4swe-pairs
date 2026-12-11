@@ -1,0 +1,209 @@
+{
+  "job_id": "0038-frontier2-sheet-cal2-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 81.15600000000268,
+  "grader_seconds": 3.2810000000026776,
+  "queue_to_finish_seconds": 84.746181,
+  "known_tokens": 25052,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1178000083,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 1,
+      "failures": [
+        {
+          "id": "chain",
+          "expected": {
+            "id": "chain",
+            "value": {
+              "A1": 4,
+              "A2": 12,
+              "B1": 15,
+              "B2": -3
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "chain",
+            "value": {
+              "A1": 4,
+              "A2": 12,
+              "B1": -15,
+              "B2": 0
+            },
+            "exception": null,
+            "mutated": false
+          }
+        },
+        {
+          "id": "errors",
+          "expected": {
+            "id": "errors",
+            "value": {
+              "A1": "#DIV/0!",
+              "A2": "#DIV/0!",
+              "A3": "#PARSE!",
+              "A4": "#PARSE!"
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "errors",
+            "value": {
+              "A1": 0,
+              "A2": 3,
+              "A3": "#PARSE!",
+              "A4": "#PARSE!"
+            },
+            "exception": null,
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "syntax-and-errors": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1195833827,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 14,
+      "passed_cases": 7,
+      "failures": [
+        {
+          "id": "edge-0"
+        },
+        {
+          "id": "edge-1"
+        },
+        {
+          "id": "edge-4"
+        },
+        {
+          "id": "edge-7"
+        },
+        {
+          "id": "edge-10"
+        },
+        {
+          "id": "edge-11"
+        },
+        {
+          "id": "edge-12"
+        }
+      ]
+    },
+    "seeded-sheets": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1216629857,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 20,
+      "passed_cases": 10,
+      "failures": [
+        {
+          "id": "seeded-2"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-13"
+        },
+        {
+          "id": "seeded-15"
+        },
+        {
+          "id": "seeded-16"
+        },
+        {
+          "id": "seeded-18"
+        },
+        {
+          "id": "seeded-19"
+        }
+      ]
+    },
+    "holdout-chain": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2659999999887077,
+      "fuel_used": 1471611219,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "chain-0"
+        }
+      ]
+    },
+    "holdout-ranges": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.32800000000861473,
+      "fuel_used": 2040488271,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "ranges-0"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T22:56:52.781687+00:00"
+}

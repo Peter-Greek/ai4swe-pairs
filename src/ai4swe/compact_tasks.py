@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import random
+import zlib
 from dataclasses import replace
 
 from . import measurement_tasks, mid_cases
@@ -18,6 +19,21 @@ HARD_SEED = 261128450
 MID_VERSION = "compact-mid-1"
 MID_NAMES = tuple(mid_cases.FAMILIES)
 MID_SEED = 261128900
+# Opus-planner tier (Dec 2026): implementation families, fresh seeds, compute budget stated up front.
+OPUS_VERSION = "compact-implement-2"
+OPUS_SEED = 261204300
+# Frontier tiers (Dec 2026): much harder families (frontier_cases), two calibrated bands, longer plans.
+FRONTIER_VERSION = "compact-frontier-1"
+FRONTIER_SEED = 261205100
+# Second frontier tier (Dec 6): harder families (frontier2_cases) after the first screen found most too easy.
+FRONTIER2_VERSION = "compact-frontier-2"
+FRONTIER2_SEED = 261206100
+BUDGET_NOTE = (
+    "\nCompute budget: each group of private tests runs in one deterministic WebAssembly CPython interpreter "
+    "limited to 10 billion WebAssembly instructions, and the largest stated input sizes occur. A group that "
+    "exceeds the budget fails as a whole. Plain enumeration of every subset or ordering at the largest size "
+    "does not fit; prune infeasible branches, memoize, or use an algorithm that scales to the stated sizes.\n"
+)
 
 # Controlled mutations of trusted benchmark reference fixtures, never prior agent attempts.
 STARTERS = {
@@ -134,25 +150,32 @@ def build(name, repeat=1, calibration=False):
     )
 
 
-def build_hard(name, repeat=1, calibration=False):
+def build_hard(name, repeat=1, calibration=False, *, base=HARD_SEED, suite=HARD_VERSION, prefix="implement",
+               note=""):
     """Full original contract from an empty stub: all private groups plus a fresh full-size instance."""
     if name not in NAMES or not 1 <= repeat <= 10:
         raise ValueError("Unknown compact implementation task/repeat")
-    seed = HARD_SEED + repeat * 1009 + NAMES.index(name) * 10007 + (700001 if calibration else 0)
+    seed = base + repeat * 1009 + NAMES.index(name) * 10007 + (700001 if calibration else 0)
     factory = getattr(cases, {"packages": "package_cases"}.get(name, name + "_cases"))
     public, private = factory(seed)
     scale = measurement_tasks.holdout_scale(name, random.Random(seed + 1))
     original = TASKS["reason-" + name]
-    identifier = f"implement-{name}-{'cal' if calibration else 'r'}{repeat}"
+    identifier = f"{prefix}-{name}-{'cal' if calibration else 'r'}{repeat}"
     return replace(
         original,
         id=identifier,
-        suite=HARD_VERSION,
-        goal=original.goal.replace("in solution.py", "in the supplied module"),
+        suite=suite,
+        goal=original.goal.replace("in solution.py", "in the supplied module") + note,
         public_cases=public,
         public_tests=json.dumps(public),
         private_cases={**private, "holdout-scale": (scale,)},
     )
+
+
+def build_opus(name, repeat=1, calibration=False):
+    """Implementation families on fresh seeds with the grading compute budget stated in the contract."""
+    return build_hard(name, repeat, calibration, base=OPUS_SEED, suite=OPUS_VERSION, prefix="implement2",
+                      note=BUDGET_NOTE)
 
 
 def build_mid(name, repeat=1, calibration=False):
@@ -177,6 +200,58 @@ def build_mid(name, repeat=1, calibration=False):
     )
 
 
+def build_frontier(name, repeat=1, calibration=False):
+    """Frontier families: empty stub, complete contract, the grading compute budget stated."""
+    from . import frontier_cases  # imported lazily so earlier tiers never depend on this module
+
+    names = tuple(frontier_cases.FAMILIES)
+    if name not in names or not 1 <= repeat <= 10:
+        raise ValueError("Unknown frontier task/repeat")
+    entrypoint, args, specification, factory = frontier_cases.FAMILIES[name]
+    # A stable per-family offset, so instances do not move if calibration drops a family.
+    offset = zlib.crc32(name.encode("utf-8")) % 100003
+    seed = FRONTIER_SEED + repeat * 1009 + offset * 10007 + (700001 if calibration else 0)
+    public, private = factory(seed)
+    return Task(
+        f"frontier-{name}-{'cal' if calibration else 'r'}{repeat}",
+        "coding",
+        specification.strip() + "\n" + BUDGET_NOTE,
+        {},
+        {},
+        files={"solution.py": f"def {entrypoint}({args}):\n    raise NotImplementedError('implement the contract')\n"},
+        public_tests=json.dumps(public),
+        suite=FRONTIER_VERSION,
+        entrypoint=entrypoint,
+        public_cases=public,
+        private_cases=private,
+    )
+
+
+def build_frontier2(name, repeat=1, calibration=False):
+    """Second frontier tier: same task form as build_frontier, new families and seeds."""
+    from . import frontier2_cases  # imported lazily so earlier tiers never depend on this module
+
+    if name not in frontier2_cases.FAMILIES or not 1 <= repeat <= 10:
+        raise ValueError("Unknown frontier2 task/repeat")
+    entrypoint, args, specification, factory = frontier2_cases.FAMILIES[name]
+    offset = zlib.crc32(name.encode("utf-8")) % 100003
+    seed = FRONTIER2_SEED + repeat * 1009 + offset * 10007 + (700001 if calibration else 0)
+    public, private = factory(seed)
+    return Task(
+        f"frontier2-{name}-{'cal' if calibration else 'r'}{repeat}",
+        "coding",
+        specification.strip() + "\n" + BUDGET_NOTE,
+        {},
+        {},
+        files={"solution.py": f"def {entrypoint}({args}):\n    raise NotImplementedError('implement the contract')\n"},
+        public_tests=json.dumps(public),
+        suite=FRONTIER2_VERSION,
+        entrypoint=entrypoint,
+        public_cases=public,
+        private_cases=private,
+    )
+
+
 def public_packet(task):
     packet = {
         "task": task.id,
@@ -185,7 +260,8 @@ def public_packet(task):
         "examples": task.public_cases,
     }
     # Only the implementation tier adds a mode, so repair prompts and packets stay byte-identical.
-    return {**packet, "mode": "implement"} if task.suite in {HARD_VERSION, MID_VERSION} else packet
+    return {**packet, "mode": "implement"} if task.suite in {HARD_VERSION, MID_VERSION, OPUS_VERSION, FRONTIER_VERSION,
+                                                           FRONTIER2_VERSION} else packet
 
 
 def thaw(data):

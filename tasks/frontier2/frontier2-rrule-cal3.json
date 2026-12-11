@@ -1,0 +1,2613 @@
+{
+  "id": "frontier2-rrule-cal3",
+  "domain": "coding",
+  "goal": "Implement expand(rule, dtstart, after, n) in the supplied module: expand a recurrence rule, a strict subset of\nthe iCalendar RRULE of RFC 5545, as defined here. dtstart and after are local date-times written exactly\n\"YYYY-MM-DDTHH:MM:SS\" (years 0001-9999, no time zone). n is an int, 1 <= n <= 500. Return a list of strings\nof the same form: the first n occurrences of the rule that are >= after, in increasing order (fewer if the\nrule ends). Raise ValueError if any argument or the rule is invalid.\n\nRule syntax. Parts NAME=VALUE joined by \";\" with no spaces; names are uppercase, each appears at most once,\nand FREQ is required. Integers are ASCII digit strings; where a sign is allowed it is an optional + or -.\n  FREQ        YEARLY, MONTHLY, WEEKLY, DAILY or HOURLY\n  INTERVAL    integer >= 1 (default 1)\n  COUNT       integer >= 1                 UNTIL   YYYYMMDDTHHMMSS (a valid date-time)\n  BYMONTH     list of 1..12                BYMONTHDAY  list of signed 1..31\n  BYYEARDAY   list of signed 1..366        BYWEEKNO    list of signed 1..53\n  BYDAY       list of [signed ordinal 1..53]WD, WD one of MO TU WE TH FR SA SU (e.g. MO, +2TU, -1FR)\n  BYHOUR      list of 0..23                BYMINUTE    list of 0..59\n  BYSETPOS    list of signed 1..366        WKST        a WD (default MO)\nA list is one or more comma-separated items; repeated items are allowed and count once. Signed values are\nnever 0 (a negative value counts from the end). Also invalid: COUNT together with UNTIL; BYWEEKNO unless FREQ\nis YEARLY; BYYEARDAY with FREQ MONTHLY, WEEKLY or DAILY; BYMONTHDAY with FREQ WEEKLY; a BYDAY ordinal unless\nFREQ is MONTHLY or YEARLY, or with YEARLY together with BYWEEKNO; BYSETPOS without at least one of BYMONTH,\nBYWEEKNO, BYYEARDAY, BYMONTHDAY, BYDAY, BYHOUR or BYMINUTE.\n\nPeriods. FREQ picks the period: a calendar year, a calendar month, a week (seven days starting on the WKST\nweekday), a day, or an hour. Period 0 is the one containing dtstart; period k starts k*INTERVAL periods after\nperiod 0 (counted in years, months, weeks, days or hours).\n\nCandidate days of a period (for HOURLY: the hour's day) are its days that pass every filter present:\n- BYMONTH: the day's month is listed.\n- BYYEARDAY / BYMONTHDAY: the day is the n-th day of its year / month for a listed n (-1 is the last day).\n- BYWEEKNO: weeks start on WKST. A week belongs to the calendar year that contains its fourth day, so week 1\n  of a year is the week containing January 4 (with WKST=MO these are ISO 8601 weeks). The day passes if its\n  week number w is listed, or w - W - 1 is listed, where W (52 or 53) is the number of weeks of the year its\n  week belongs to. The days of a calendar year can thus lie in week 52 or 53 of the previous year or week 1 of\n  the next one.\n- BYDAY: the day passes if it matches any item. WD matches that weekday. nWD matches the n-th such weekday\n  counted from the start (n > 0) or from the end (n < 0) of the day's month if FREQ is MONTHLY or FREQ is\n  YEARLY with BYMONTH present, else of the day's year.\nIf none of BYWEEKNO, BYYEARDAY, BYMONTHDAY and BYDAY is present, dtstart supplies the day: YEARLY behaves as\nif BYMONTHDAY were dtstart's day and, unless BYMONTH is present, BYMONTH dtstart's month; MONTHLY as if\nBYMONTHDAY were dtstart's day; WEEKLY as if BYDAY were dtstart's weekday. (A day that does not exist, such\nas February 30, simply never occurs.)\n\nTimes. For YEARLY to DAILY each candidate day gets every combination of a BYHOUR hour (default: dtstart's\nhour) and a BYMINUTE minute (default: dtstart's minute). For HOURLY the time is the period's hour, kept only\nif BYHOUR is absent or lists it, with every BYMINUTE minute (default: dtstart's minute). The second is always\ndtstart's second.\n\nSelection. The period's candidate set is these date-times in increasing order. BYSETPOS keeps only the listed\npositions of that set (1 is the first, -1 the last; a position beyond the set selects nothing). The\noccurrences are the kept date-times of periods 0, 1, 2, ... that are >= dtstart, in increasing order. COUNT\nends the rule after that many occurrences; UNTIL ends it before the first occurrence later than UNTIL. No\noccurrence is later than 9999-12-31T23:59:59. dtstart itself occurs only if the rule produces it.\n\nScale. Hidden rules never go more than 2000 consecutive periods without a kept date-time (unless they have\nended), and a rule with COUNT reaches its last occurrence within 4000 periods. after may be thousands of years\nlater than dtstart for a rule without COUNT, and rules may run into year 9999. Use only the Python standard\nlibrary.\n\nCompute budget: each group of private tests runs in one deterministic WebAssembly CPython interpreter limited to 10 billion WebAssembly instructions, and the largest stated input sizes occur. A group that exceeds the budget fails as a whole. Plain enumeration of every subset or ordering at the largest size does not fit; prune infeasible branches, memoize, or use an algorithm that scales to the stated sizes.\n",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def expand(rule, dtstart, after, n):\n    raise NotImplementedError('implement the contract')\n"
+  },
+  "public_tests": "[{\"id\": \"last-friday\", \"args\": [\"FREQ=MONTHLY;BYDAY=-1FR;COUNT=4\", \"2026-01-01T09:00:00\", \"2026-01-01T00:00:00\", 10], \"expected\": [\"2026-01-30T09:00:00\", \"2026-02-27T09:00:00\", \"2026-03-27T09:00:00\", \"2026-04-24T09:00:00\"]}, {\"id\": \"biweekly\", \"args\": [\"FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,SU;WKST=SU\", \"1997-08-05T09:00:00\", \"1997-08-01T00:00:00\", 4], \"expected\": [\"1997-08-05T09:00:00\", \"1997-08-17T09:00:00\", \"1997-08-19T09:00:00\", \"1997-08-31T09:00:00\"]}, {\"id\": \"invalid\", \"args\": [\"FREQ=WEEKLY;BYMONTHDAY=3\", \"2026-01-01T00:00:00\", \"2026-01-01T00:00:00\", 4], \"expected\": null, \"exception\": \"ValueError\"}]",
+  "final_tests": {},
+  "suite": "compact-frontier-2",
+  "entrypoint": "expand",
+  "public_cases": [
+    {
+      "id": "last-friday",
+      "args": [
+        "FREQ=MONTHLY;BYDAY=-1FR;COUNT=4",
+        "2026-01-01T09:00:00",
+        "2026-01-01T00:00:00",
+        10
+      ],
+      "expected": [
+        "2026-01-30T09:00:00",
+        "2026-02-27T09:00:00",
+        "2026-03-27T09:00:00",
+        "2026-04-24T09:00:00"
+      ]
+    },
+    {
+      "id": "biweekly",
+      "args": [
+        "FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,SU;WKST=SU",
+        "1997-08-05T09:00:00",
+        "1997-08-01T00:00:00",
+        4
+      ],
+      "expected": [
+        "1997-08-05T09:00:00",
+        "1997-08-17T09:00:00",
+        "1997-08-19T09:00:00",
+        "1997-08-31T09:00:00"
+      ]
+    },
+    {
+      "id": "invalid",
+      "args": [
+        "FREQ=WEEKLY;BYMONTHDAY=3",
+        "2026-01-01T00:00:00",
+        "2026-01-01T00:00:00",
+        4
+      ],
+      "expected": null,
+      "exception": "ValueError"
+    }
+  ],
+  "private_cases": {
+    "syntax-and-edges": [
+      {
+        "id": "edge-0",
+        "args": [
+          "FREQ=YEARLY",
+          "2024-02-29T12:00:00",
+          "2024-01-01T00:00:00",
+          3
+        ],
+        "expected": [
+          "2024-02-29T12:00:00",
+          "2028-02-29T12:00:00",
+          "2032-02-29T12:00:00"
+        ]
+      },
+      {
+        "id": "edge-1",
+        "args": [
+          "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+          "2023-01-10T07:00:00",
+          "2023-01-01T00:00:00",
+          4
+        ],
+        "expected": [
+          "2023-02-28T07:00:00",
+          "2024-02-29T07:00:00",
+          "2025-02-28T07:00:00",
+          "2026-02-28T07:00:00"
+        ]
+      },
+      {
+        "id": "edge-2",
+        "args": [
+          "FREQ=MONTHLY;BYDAY=5MO",
+          "2026-01-01T09:00:00",
+          "2026-01-01T00:00:00",
+          5
+        ],
+        "expected": [
+          "2026-03-30T09:00:00",
+          "2026-06-29T09:00:00",
+          "2026-08-31T09:00:00",
+          "2026-11-30T09:00:00",
+          "2027-03-29T09:00:00"
+        ]
+      },
+      {
+        "id": "edge-3",
+        "args": [
+          "FREQ=MONTHLY;BYDAY=MO,-1FR",
+          "2026-03-01T09:00:00",
+          "2026-03-01T00:00:00",
+          8
+        ],
+        "expected": [
+          "2026-03-02T09:00:00",
+          "2026-03-09T09:00:00",
+          "2026-03-16T09:00:00",
+          "2026-03-23T09:00:00",
+          "2026-03-27T09:00:00",
+          "2026-03-30T09:00:00",
+          "2026-04-06T09:00:00",
+          "2026-04-13T09:00:00"
+        ]
+      },
+      {
+        "id": "edge-4",
+        "args": [
+          "FREQ=YEARLY;BYDAY=53FR",
+          "2000-01-01T00:00:00",
+          "2000-01-01T00:00:00",
+          4
+        ],
+        "expected": [
+          "2004-12-31T00:00:00",
+          "2010-12-31T00:00:00",
+          "2016-12-30T00:00:00",
+          "2021-12-31T00:00:00"
+        ]
+      },
+      {
+        "id": "edge-5",
+        "args": [
+          "FREQ=YEARLY;BYDAY=-53MO,20MO",
+          "2000-01-01T00:00:00",
+          "2000-01-01T00:00:00",
+          6
+        ],
+        "expected": [
+          "2000-05-15T00:00:00",
+          "2001-01-01T00:00:00",
+          "2001-05-14T00:00:00",
+          "2002-05-20T00:00:00",
+          "2003-05-19T00:00:00",
+          "2004-05-17T00:00:00"
+        ]
+      },
+      {
+        "id": "edge-6",
+        "args": [
+          "FREQ=YEARLY;BYYEARDAY=366,-366",
+          "2023-06-01T00:00:00",
+          "2023-01-01T00:00:00",
+          4
+        ],
+        "expected": [
+          "2024-01-01T00:00:00",
+          "2024-12-31T00:00:00",
+          "2028-01-01T00:00:00",
+          "2028-12-31T00:00:00"
+        ]
+      },
+      {
+        "id": "edge-7",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=53;BYDAY=TH",
+          "2015-01-01T10:00:00",
+          "2015-01-01T00:00:00",
+          4
+        ],
+        "expected": [
+          "2015-12-31T10:00:00",
+          "2020-12-31T10:00:00",
+          "2026-12-31T10:00:00",
+          "2032-12-30T10:00:00"
+        ]
+      },
+      {
+        "id": "edge-8",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=1,-1;BYDAY=SU;WKST=SU",
+          "2018-06-01T08:00:00",
+          "2018-06-01T00:00:00",
+          8
+        ],
+        "expected": [
+          "2018-12-23T08:00:00",
+          "2018-12-30T08:00:00",
+          "2019-12-22T08:00:00",
+          "2019-12-29T08:00:00",
+          "2020-12-27T08:00:00",
+          "2021-01-03T08:00:00",
+          "2021-12-26T08:00:00",
+          "2022-01-02T08:00:00"
+        ]
+      },
+      {
+        "id": "edge-9",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=-52;BYDAY=MO,SU",
+          "2019-01-01T08:00:00",
+          "2019-01-01T00:00:00",
+          8
+        ],
+        "expected": [
+          "2019-01-06T08:00:00",
+          "2020-01-06T08:00:00",
+          "2020-01-12T08:00:00",
+          "2021-01-04T08:00:00",
+          "2021-01-10T08:00:00",
+          "2022-01-03T08:00:00",
+          "2022-01-09T08:00:00",
+          "2023-01-02T08:00:00"
+        ]
+      },
+      {
+        "id": "edge-10",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=52;WKST=TH",
+          "2020-03-01T00:00:00",
+          "2020-12-20T00:00:00",
+          9
+        ],
+        "expected": [
+          "2020-12-24T00:00:00",
+          "2020-12-25T00:00:00",
+          "2020-12-26T00:00:00",
+          "2020-12-27T00:00:00",
+          "2020-12-28T00:00:00",
+          "2020-12-29T00:00:00",
+          "2020-12-30T00:00:00",
+          "2021-12-23T00:00:00",
+          "2021-12-24T00:00:00"
+        ]
+      },
+      {
+        "id": "edge-11",
+        "args": [
+          "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=9",
+          "2026-01-01T09:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": [
+          "2026-01-13T09:00:00",
+          "2026-02-12T09:00:00",
+          "2026-03-12T09:00:00"
+        ]
+      },
+      {
+        "id": "edge-12",
+        "args": [
+          "FREQ=MONTHLY;BYMONTHDAY=13;BYDAY=FR",
+          "2026-01-01T09:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": [
+          "2026-02-13T09:00:00",
+          "2026-03-13T09:00:00",
+          "2026-11-13T09:00:00"
+        ]
+      },
+      {
+        "id": "edge-13",
+        "args": [
+          "FREQ=DAILY;BYHOUR=9,9,17;BYMINUTE=30;BYSETPOS=-1,1,5",
+          "2026-05-05T12:00:00",
+          "2026-05-05T00:00:00",
+          4
+        ],
+        "expected": [
+          "2026-05-05T17:30:00",
+          "2026-05-06T09:30:00",
+          "2026-05-06T17:30:00",
+          "2026-05-07T09:30:00"
+        ]
+      },
+      {
+        "id": "edge-14",
+        "args": [
+          "FREQ=DAILY;COUNT=3",
+          "2026-05-05T12:00:00",
+          "2026-05-06T12:00:00",
+          5
+        ],
+        "expected": [
+          "2026-05-06T12:00:00",
+          "2026-05-07T12:00:00"
+        ]
+      },
+      {
+        "id": "edge-15",
+        "args": [
+          "FREQ=DAILY;COUNT=3",
+          "2026-05-05T12:00:00",
+          "2026-05-08T00:00:00",
+          5
+        ],
+        "expected": []
+      },
+      {
+        "id": "edge-16",
+        "args": [
+          "FREQ=DAILY;UNTIL=20260507T120000",
+          "2026-05-05T12:00:00",
+          "2000-01-01T00:00:00",
+          9
+        ],
+        "expected": [
+          "2026-05-05T12:00:00",
+          "2026-05-06T12:00:00",
+          "2026-05-07T12:00:00"
+        ]
+      },
+      {
+        "id": "edge-17",
+        "args": [
+          "FREQ=DAILY;UNTIL=20200101T000000",
+          "2026-05-05T12:00:00",
+          "2000-01-01T00:00:00",
+          9
+        ],
+        "expected": []
+      },
+      {
+        "id": "edge-18",
+        "args": [
+          "FREQ=MONTHLY;BYMONTHDAY=1;COUNT=2",
+          "2026-05-05T12:00:00",
+          "2000-01-01T00:00:00",
+          9
+        ],
+        "expected": [
+          "2026-06-01T12:00:00",
+          "2026-07-01T12:00:00"
+        ]
+      },
+      {
+        "id": "edge-19",
+        "args": [
+          "FREQ=WEEKLY;BYDAY=FR,SA,SU",
+          "9999-12-20T23:00:00",
+          "9999-12-25T00:00:00",
+          9
+        ],
+        "expected": [
+          "9999-12-25T23:00:00",
+          "9999-12-26T23:00:00",
+          "9999-12-31T23:00:00"
+        ]
+      },
+      {
+        "id": "edge-20",
+        "args": [
+          "FREQ=WEEKLY;INTERVAL=3;WKST=WE",
+          "2026-12-06T06:06:06",
+          "2026-12-06T06:06:06",
+          3
+        ],
+        "expected": [
+          "2026-12-06T06:06:06",
+          "2026-12-27T06:06:06",
+          "2027-01-17T06:06:06"
+        ]
+      },
+      {
+        "id": "edge-21",
+        "args": [
+          "FREQ=HOURLY;INTERVAL=7;BYYEARDAY=1,-1;BYMINUTE=5,0",
+          "2025-12-30T22:10:00",
+          "2025-12-30T00:00:00",
+          9
+        ],
+        "expected": [
+          "2025-12-31T05:00:00",
+          "2025-12-31T05:05:00",
+          "2025-12-31T12:00:00",
+          "2025-12-31T12:05:00",
+          "2025-12-31T19:00:00",
+          "2025-12-31T19:05:00",
+          "2026-01-01T02:00:00",
+          "2026-01-01T02:05:00",
+          "2026-01-01T09:00:00"
+        ]
+      },
+      {
+        "id": "edge-22",
+        "args": [
+          "FREQ=YEARLY;BYMONTH=1;BYDAY=MO;BYSETPOS=-1,2;BYHOUR=8,20",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          6
+        ],
+        "expected": [
+          "2026-01-05T20:00:00",
+          "2026-01-26T20:00:00",
+          "2027-01-04T20:00:00",
+          "2027-01-25T20:00:00",
+          "2028-01-03T20:00:00",
+          "2028-01-31T20:00:00"
+        ]
+      },
+      {
+        "id": "edge-23",
+        "args": [
+          "FREQ=MONTHLY;INTERVAL=13;BYMONTHDAY=31,-31",
+          "2026-01-31T00:00:00",
+          "2026-01-31T00:00:00",
+          6
+        ],
+        "expected": [
+          "2026-01-31T00:00:00",
+          "2028-03-01T00:00:00",
+          "2028-03-31T00:00:00",
+          "2030-05-01T00:00:00",
+          "2030-05-31T00:00:00",
+          "2032-07-01T00:00:00"
+        ]
+      },
+      {
+        "id": "edge-24",
+        "args": [
+          "FREQ=HOURLY;INTERVAL=25;BYHOUR=0",
+          "2026-01-01T03:00:00",
+          "2026-01-01T00:00:00",
+          4
+        ],
+        "expected": [
+          "2026-01-23T00:00:00",
+          "2026-02-17T00:00:00",
+          "2026-03-14T00:00:00",
+          "2026-04-08T00:00:00"
+        ]
+      },
+      {
+        "id": "invalid-0",
+        "args": [
+          "",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-1",
+        "args": [
+          "INTERVAL=2",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-2",
+        "args": [
+          "FREQ=MINUTELY",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-3",
+        "args": [
+          "FREQ=DAILY;",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-4",
+        "args": [
+          "freq=DAILY",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-5",
+        "args": [
+          "FREQ=DAILY;FREQ=DAILY",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-6",
+        "args": [
+          "FREQ=DAILY;INTERVAL=0",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-7",
+        "args": [
+          "FREQ=DAILY;INTERVAL=+2",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-8",
+        "args": [
+          "FREQ=DAILY;COUNT=3;UNTIL=20270101T000000",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-9",
+        "args": [
+          "FREQ=DAILY;UNTIL=20270101",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-10",
+        "args": [
+          "FREQ=DAILY;UNTIL=20270230T000000",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-11",
+        "args": [
+          "FREQ=MONTHLY;BYWEEKNO=3",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-12",
+        "args": [
+          "FREQ=MONTHLY;BYYEARDAY=3",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-13",
+        "args": [
+          "FREQ=WEEKLY;BYMONTHDAY=3",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-14",
+        "args": [
+          "FREQ=WEEKLY;BYDAY=1MO",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-15",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=3;BYDAY=1MO",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-16",
+        "args": [
+          "FREQ=DAILY;BYSETPOS=1",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-17",
+        "args": [
+          "FREQ=MONTHLY;BYMONTHDAY=0",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-18",
+        "args": [
+          "FREQ=MONTHLY;BYMONTHDAY=32",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-19",
+        "args": [
+          "FREQ=YEARLY;BYMONTH=-1",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-20",
+        "args": [
+          "FREQ=YEARLY;BYMONTH=13",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-21",
+        "args": [
+          "FREQ=DAILY;BYHOUR=24",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-22",
+        "args": [
+          "FREQ=DAILY;BYMINUTE=1,,2",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-23",
+        "args": [
+          "FREQ=MONTHLY;BYDAY=0MO",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-24",
+        "args": [
+          "FREQ=MONTHLY;BYDAY=54MO",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-25",
+        "args": [
+          "FREQ=MONTHLY;BYDAY=MON",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-26",
+        "args": [
+          "FREQ=WEEKLY;WKST=mo",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-27",
+        "args": [
+          "FREQ=DAILY;BYSECOND=5",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-28",
+        "args": [
+          "FREQ=DAILY;COUNT",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-29",
+        "args": [
+          "FREQ=DAILY; COUNT=2",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-30",
+        "args": [
+          "FREQ=YEARLY;BYYEARDAY=367",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-31",
+        "args": [
+          "FREQ=DAILY",
+          "2026-02-29T00:00:00",
+          "2026-02-29T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-32",
+        "args": [
+          "FREQ=DAILY",
+          "2026-01-01 00:00:00",
+          "2026-01-01 00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-33",
+        "args": [
+          "FREQ=DAILY",
+          "26-01-01T00:00:00",
+          "26-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-34",
+        "args": [
+          "FREQ=DAILY;BYYEARDAY=5",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-35",
+        "args": [
+          "FREQ=HOURLY;BYMINUTE=60",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          3
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "bad-n",
+        "args": [
+          "FREQ=DAILY",
+          "2026-01-01T00:00:00",
+          "2026-01-01T00:00:00",
+          0
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "bad-after",
+        "args": [
+          "FREQ=DAILY",
+          "2026-01-01T00:00:00",
+          "2026-13-01T00:00:00",
+          2
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      }
+    ],
+    "seeded-rules": [
+      {
+        "id": "seeded-0",
+        "args": [
+          "FREQ=DAILY",
+          "1971-06-24T10:00:12",
+          "1971-12-11T13:00:09",
+          23
+        ],
+        "expected": [
+          "1971-12-12T10:00:12",
+          "1971-12-13T10:00:12",
+          "1971-12-14T10:00:12",
+          "1971-12-15T10:00:12",
+          "1971-12-16T10:00:12",
+          "1971-12-17T10:00:12",
+          "1971-12-18T10:00:12",
+          "1971-12-19T10:00:12",
+          "1971-12-20T10:00:12",
+          "1971-12-21T10:00:12",
+          "1971-12-22T10:00:12",
+          "1971-12-23T10:00:12",
+          "1971-12-24T10:00:12",
+          "1971-12-25T10:00:12",
+          "1971-12-26T10:00:12",
+          "1971-12-27T10:00:12",
+          "1971-12-28T10:00:12",
+          "1971-12-29T10:00:12",
+          "1971-12-30T10:00:12",
+          "1971-12-31T10:00:12",
+          "1972-01-01T10:00:12",
+          "1972-01-02T10:00:12",
+          "1972-01-03T10:00:12"
+        ]
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          "FREQ=MONTHLY;BYHOUR=17;BYMONTHDAY=-28,31;BYMINUTE=19,6,38;WKST=FR;UNTIL=19980521T044100",
+          "1993-06-15T21:30:00",
+          "1973-01-24T13:00:00",
+          20
+        ],
+        "expected": [
+          "1993-07-04T17:06:00",
+          "1993-07-04T17:19:00",
+          "1993-07-04T17:38:00",
+          "1993-07-31T17:06:00",
+          "1993-07-31T17:19:00",
+          "1993-07-31T17:38:00",
+          "1993-08-04T17:06:00",
+          "1993-08-04T17:19:00",
+          "1993-08-04T17:38:00",
+          "1993-08-31T17:06:00",
+          "1993-08-31T17:19:00",
+          "1993-08-31T17:38:00",
+          "1993-09-03T17:06:00",
+          "1993-09-03T17:19:00",
+          "1993-09-03T17:38:00",
+          "1993-10-04T17:06:00",
+          "1993-10-04T17:19:00",
+          "1993-10-04T17:38:00",
+          "1993-10-31T17:06:00",
+          "1993-10-31T17:19:00"
+        ]
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          "FREQ=DAILY;BYSETPOS=4,-1;BYHOUR=14;COUNT=29;WKST=SU;INTERVAL=6;BYDAY=MO",
+          "2021-11-07T02:00:00",
+          "2021-11-07T02:00:00",
+          5
+        ],
+        "expected": [
+          "2021-12-13T14:00:00",
+          "2022-01-24T14:00:00",
+          "2022-03-07T14:00:00",
+          "2022-04-18T14:00:00",
+          "2022-05-30T14:00:00"
+        ]
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          "FREQ=HOURLY;INTERVAL=25",
+          "2011-08-19T03:00:00",
+          "2011-12-02T21:15:00",
+          25
+        ],
+        "expected": [
+          "2011-12-03T09:00:00",
+          "2011-12-04T10:00:00",
+          "2011-12-05T11:00:00",
+          "2011-12-06T12:00:00",
+          "2011-12-07T13:00:00",
+          "2011-12-08T14:00:00",
+          "2011-12-09T15:00:00",
+          "2011-12-10T16:00:00",
+          "2011-12-11T17:00:00",
+          "2011-12-12T18:00:00",
+          "2011-12-13T19:00:00",
+          "2011-12-14T20:00:00",
+          "2011-12-15T21:00:00",
+          "2011-12-16T22:00:00",
+          "2011-12-17T23:00:00",
+          "2011-12-19T00:00:00",
+          "2011-12-20T01:00:00",
+          "2011-12-21T02:00:00",
+          "2011-12-22T03:00:00",
+          "2011-12-23T04:00:00",
+          "2011-12-24T05:00:00",
+          "2011-12-25T06:00:00",
+          "2011-12-26T07:00:00",
+          "2011-12-27T08:00:00",
+          "2011-12-28T09:00:00"
+        ]
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          "FREQ=MONTHLY;BYMINUTE=24,23,34;BYDAY=-5MO",
+          "1988-03-21T02:30:16",
+          "1988-07-04T23:43:16",
+          19
+        ],
+        "expected": [
+          "1988-08-01T02:23:16",
+          "1988-08-01T02:24:16",
+          "1988-08-01T02:34:16",
+          "1988-10-03T02:23:16",
+          "1988-10-03T02:24:16",
+          "1988-10-03T02:34:16",
+          "1989-01-02T02:23:16",
+          "1989-01-02T02:24:16",
+          "1989-01-02T02:34:16",
+          "1989-05-01T02:23:16",
+          "1989-05-01T02:24:16",
+          "1989-05-01T02:34:16",
+          "1989-07-03T02:23:16",
+          "1989-07-03T02:24:16",
+          "1989-07-03T02:34:16",
+          "1989-10-02T02:23:16",
+          "1989-10-02T02:24:16",
+          "1989-10-02T02:34:16",
+          "1990-01-01T02:23:16"
+        ]
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          "BYDAY=FR,MO,TH;FREQ=WEEKLY",
+          "2053-05-17T02:00:00",
+          "1950-07-14T10:46:00",
+          13
+        ],
+        "expected": [
+          "2053-05-19T02:00:00",
+          "2053-05-22T02:00:00",
+          "2053-05-23T02:00:00",
+          "2053-05-26T02:00:00",
+          "2053-05-29T02:00:00",
+          "2053-05-30T02:00:00",
+          "2053-06-02T02:00:00",
+          "2053-06-05T02:00:00",
+          "2053-06-06T02:00:00",
+          "2053-06-09T02:00:00",
+          "2053-06-12T02:00:00",
+          "2053-06-13T02:00:00",
+          "2053-06-16T02:00:00"
+        ]
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          "BYSETPOS=8;FREQ=MONTHLY;INTERVAL=7;BYHOUR=7;COUNT=18;BYDAY=TH,SU,SA,WE,MO",
+          "2032-12-14T17:15:00",
+          "2035-07-01T07:11:00",
+          19
+        ],
+        "expected": [
+          "2035-11-11T07:15:00",
+          "2036-06-11T07:15:00",
+          "2037-01-11T07:15:00",
+          "2037-08-10T07:15:00",
+          "2038-03-11T07:15:00",
+          "2038-10-11T07:15:00",
+          "2039-05-11T07:15:00",
+          "2039-12-11T07:15:00",
+          "2040-07-11T07:15:00",
+          "2041-02-11T07:15:00",
+          "2041-09-11T07:15:00",
+          "2042-04-12T07:15:00",
+          "2042-11-10T07:15:00",
+          "2043-06-11T07:15:00"
+        ]
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          "WKST=FR;BYDAY=MO,TH;UNTIL=20580424T161557;BYHOUR=0,18,2;FREQ=MONTHLY;INTERVAL=2",
+          "2052-01-29T21:30:07",
+          "1945-04-03T20:15:00",
+          7
+        ],
+        "expected": [
+          "2052-03-04T00:30:07",
+          "2052-03-04T02:30:07",
+          "2052-03-04T18:30:07",
+          "2052-03-07T00:30:07",
+          "2052-03-07T02:30:07",
+          "2052-03-07T18:30:07",
+          "2052-03-11T00:30:07"
+        ]
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          "BYHOUR=11;BYMONTH=4,11,12,2;COUNT=32;BYMINUTE=25,46;WKST=SA;INTERVAL=2;FREQ=DAILY",
+          "2069-02-18T11:30:15",
+          "2069-02-18T11:30:15",
+          4
+        ],
+        "expected": [
+          "2069-02-18T11:46:15",
+          "2069-02-20T11:25:15",
+          "2069-02-20T11:46:15",
+          "2069-02-22T11:25:15"
+        ]
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          "UNTIL=19680601T003000;BYDAY=FR,SA,MO;FREQ=WEEKLY",
+          "1967-04-29T08:15:00",
+          "1904-05-13T08:51:21",
+          11
+        ],
+        "expected": [
+          "1967-04-29T08:15:00",
+          "1967-05-01T08:15:00",
+          "1967-05-05T08:15:00",
+          "1967-05-06T08:15:00",
+          "1967-05-08T08:15:00",
+          "1967-05-12T08:15:00",
+          "1967-05-13T08:15:00",
+          "1967-05-15T08:15:00",
+          "1967-05-19T08:15:00",
+          "1967-05-20T08:15:00",
+          "1967-05-22T08:15:00"
+        ]
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          "INTERVAL=5;FREQ=DAILY",
+          "1968-11-09T23:15:10",
+          "1968-11-09T23:15:10",
+          4
+        ],
+        "expected": [
+          "1968-11-09T23:15:10",
+          "1968-11-14T23:15:10",
+          "1968-11-19T23:15:10",
+          "1968-11-24T23:15:10"
+        ]
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          "FREQ=YEARLY;BYMONTH=10,4;BYMONTHDAY=10,7;COUNT=37",
+          "1984-12-05T16:02:00",
+          "1967-05-07T05:12:00",
+          14
+        ],
+        "expected": [
+          "1985-04-07T16:02:00",
+          "1985-04-10T16:02:00",
+          "1985-10-07T16:02:00",
+          "1985-10-10T16:02:00",
+          "1986-04-07T16:02:00",
+          "1986-04-10T16:02:00",
+          "1986-10-07T16:02:00",
+          "1986-10-10T16:02:00",
+          "1987-04-07T16:02:00",
+          "1987-04-10T16:02:00",
+          "1987-10-07T16:02:00",
+          "1987-10-10T16:02:00",
+          "1988-04-07T16:02:00",
+          "1988-04-10T16:02:00"
+        ]
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          "BYMINUTE=25,7;BYDAY=10TU,-1WE;FREQ=YEARLY;INTERVAL=3",
+          "2038-08-09T10:15:00",
+          "2038-08-09T10:15:00",
+          25
+        ],
+        "expected": [
+          "2038-12-29T10:07:00",
+          "2038-12-29T10:25:00",
+          "2041-03-05T10:07:00",
+          "2041-03-05T10:25:00",
+          "2041-12-25T10:07:00",
+          "2041-12-25T10:25:00",
+          "2044-03-08T10:07:00",
+          "2044-03-08T10:25:00",
+          "2044-12-28T10:07:00",
+          "2044-12-28T10:25:00",
+          "2047-03-05T10:07:00",
+          "2047-03-05T10:25:00",
+          "2047-12-25T10:07:00",
+          "2047-12-25T10:25:00",
+          "2050-03-08T10:07:00",
+          "2050-03-08T10:25:00",
+          "2050-12-28T10:07:00",
+          "2050-12-28T10:25:00",
+          "2053-03-11T10:07:00",
+          "2053-03-11T10:25:00",
+          "2053-12-31T10:07:00",
+          "2053-12-31T10:25:00",
+          "2056-03-07T10:07:00",
+          "2056-03-07T10:25:00",
+          "2056-12-27T10:07:00"
+        ]
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          "BYWEEKNO=-48;BYMINUTE=13,1;INTERVAL=1;BYDAY=TH,FR;BYHOUR=17;FREQ=YEARLY",
+          "2077-06-15T05:20:00",
+          "2077-09-19T10:15:00",
+          18
+        ],
+        "expected": [
+          "2078-02-03T17:01:00",
+          "2078-02-03T17:13:00",
+          "2078-02-04T17:01:00",
+          "2078-02-04T17:13:00",
+          "2079-02-02T17:01:00",
+          "2079-02-02T17:13:00",
+          "2079-02-03T17:01:00",
+          "2079-02-03T17:13:00",
+          "2080-02-01T17:01:00",
+          "2080-02-01T17:13:00",
+          "2080-02-02T17:01:00",
+          "2080-02-02T17:13:00",
+          "2081-01-30T17:01:00",
+          "2081-01-30T17:13:00",
+          "2081-01-31T17:01:00",
+          "2081-01-31T17:13:00",
+          "2082-02-05T17:01:00",
+          "2082-02-05T17:13:00"
+        ]
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          "COUNT=8;INTERVAL=4;BYMINUTE=19;BYHOUR=9;BYMONTHDAY=-4,3,11;FREQ=MONTHLY",
+          "1970-08-30T02:30:00",
+          "1927-11-20T09:30:46",
+          5
+        ],
+        "expected": [
+          "1970-12-03T09:19:00",
+          "1970-12-11T09:19:00",
+          "1970-12-28T09:19:00",
+          "1971-04-03T09:19:00",
+          "1971-04-11T09:19:00"
+        ]
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          "BYMONTHDAY=-23;FREQ=YEARLY;INTERVAL=2;BYMONTH=8,9",
+          "2012-10-19T13:00:00",
+          "2014-09-11T11:00:37",
+          15
+        ],
+        "expected": [
+          "2016-08-09T13:00:00",
+          "2016-09-08T13:00:00",
+          "2018-08-09T13:00:00",
+          "2018-09-08T13:00:00",
+          "2020-08-09T13:00:00",
+          "2020-09-08T13:00:00",
+          "2022-08-09T13:00:00",
+          "2022-09-08T13:00:00",
+          "2024-08-09T13:00:00",
+          "2024-09-08T13:00:00",
+          "2026-08-09T13:00:00",
+          "2026-09-08T13:00:00",
+          "2028-08-09T13:00:00",
+          "2028-09-08T13:00:00",
+          "2030-08-09T13:00:00"
+        ]
+      },
+      {
+        "id": "seeded-16",
+        "args": [
+          "FREQ=WEEKLY;BYMINUTE=23;BYHOUR=7,13,16;INTERVAL=2;BYMONTH=9,11,5,3,1,8,10,7,4;BYDAY=TH,WE,SA",
+          "2013-03-14T07:00:00",
+          "2013-03-14T07:00:00",
+          16
+        ],
+        "expected": [
+          "2013-03-14T07:23:00",
+          "2013-03-14T13:23:00",
+          "2013-03-14T16:23:00",
+          "2013-03-16T07:23:00",
+          "2013-03-16T13:23:00",
+          "2013-03-16T16:23:00",
+          "2013-03-27T07:23:00",
+          "2013-03-27T13:23:00",
+          "2013-03-27T16:23:00",
+          "2013-03-28T07:23:00",
+          "2013-03-28T13:23:00",
+          "2013-03-28T16:23:00",
+          "2013-03-30T07:23:00",
+          "2013-03-30T13:23:00",
+          "2013-03-30T16:23:00",
+          "2013-04-10T07:23:00"
+        ]
+      },
+      {
+        "id": "seeded-17",
+        "args": [
+          "BYDAY=TH,WE,MO,SU,SA,TU;BYSETPOS=4,3,-5;FREQ=MONTHLY",
+          "1957-02-04T05:15:00",
+          "1901-09-18T05:30:21",
+          12
+        ],
+        "expected": [
+          "1957-02-04T05:15:00",
+          "1957-02-05T05:15:00",
+          "1957-02-24T05:15:00",
+          "1957-03-04T05:15:00",
+          "1957-03-05T05:15:00",
+          "1957-03-26T05:15:00",
+          "1957-04-03T05:15:00",
+          "1957-04-04T05:15:00",
+          "1957-04-25T05:15:00",
+          "1957-05-04T05:15:00",
+          "1957-05-05T05:15:00",
+          "1957-05-26T05:15:00"
+        ]
+      },
+      {
+        "id": "seeded-18",
+        "args": [
+          "UNTIL=20730730T162600;FREQ=DAILY",
+          "2046-12-01T03:15:00",
+          "2052-01-14T15:30:00",
+          7
+        ],
+        "expected": [
+          "2052-01-15T03:15:00",
+          "2052-01-16T03:15:00",
+          "2052-01-17T03:15:00",
+          "2052-01-18T03:15:00",
+          "2052-01-19T03:15:00",
+          "2052-01-20T03:15:00",
+          "2052-01-21T03:15:00"
+        ]
+      },
+      {
+        "id": "seeded-19",
+        "args": [
+          "BYMINUTE=51,3,25;BYDAY=TH;BYMONTHDAY=6,24;WKST=WE;FREQ=MONTHLY;BYHOUR=22",
+          "2022-06-21T05:00:00",
+          "1967-04-19T00:30:00",
+          3
+        ],
+        "expected": [
+          "2022-10-06T22:03:00",
+          "2022-10-06T22:25:00",
+          "2022-10-06T22:51:00"
+        ]
+      },
+      {
+        "id": "seeded-20",
+        "args": [
+          "FREQ=HOURLY;BYHOUR=9,13,7,18",
+          "2053-01-01T05:00:26",
+          "2053-01-01T05:00:26",
+          25
+        ],
+        "expected": [
+          "2053-01-01T07:00:26",
+          "2053-01-01T09:00:26",
+          "2053-01-01T13:00:26",
+          "2053-01-01T18:00:26",
+          "2053-01-02T07:00:26",
+          "2053-01-02T09:00:26",
+          "2053-01-02T13:00:26",
+          "2053-01-02T18:00:26",
+          "2053-01-03T07:00:26",
+          "2053-01-03T09:00:26",
+          "2053-01-03T13:00:26",
+          "2053-01-03T18:00:26",
+          "2053-01-04T07:00:26",
+          "2053-01-04T09:00:26",
+          "2053-01-04T13:00:26",
+          "2053-01-04T18:00:26",
+          "2053-01-05T07:00:26",
+          "2053-01-05T09:00:26",
+          "2053-01-05T13:00:26",
+          "2053-01-05T18:00:26",
+          "2053-01-06T07:00:26",
+          "2053-01-06T09:00:26",
+          "2053-01-06T13:00:26",
+          "2053-01-06T18:00:26",
+          "2053-01-07T07:00:26"
+        ]
+      },
+      {
+        "id": "seeded-21",
+        "args": [
+          "BYDAY=-1TH;FREQ=YEARLY;BYMONTH=12,3;WKST=TU;COUNT=7",
+          "2002-09-08T13:15:54",
+          "2002-09-08T13:15:54",
+          19
+        ],
+        "expected": [
+          "2002-12-26T13:15:54",
+          "2003-03-27T13:15:54",
+          "2003-12-25T13:15:54",
+          "2004-03-25T13:15:54",
+          "2004-12-30T13:15:54",
+          "2005-03-31T13:15:54",
+          "2005-12-29T13:15:54"
+        ]
+      },
+      {
+        "id": "seeded-22",
+        "args": [
+          "WKST=WE;BYMONTH=11,7,9;BYMINUTE=54;BYHOUR=4,1;COUNT=34;FREQ=WEEKLY",
+          "2063-11-04T22:00:00",
+          "2063-06-15T22:00:54",
+          13
+        ],
+        "expected": [
+          "2063-11-11T01:54:00",
+          "2063-11-11T04:54:00",
+          "2063-11-18T01:54:00",
+          "2063-11-18T04:54:00",
+          "2063-11-25T01:54:00",
+          "2063-11-25T04:54:00",
+          "2064-07-06T01:54:00",
+          "2064-07-06T04:54:00",
+          "2064-07-13T01:54:00",
+          "2064-07-13T04:54:00",
+          "2064-07-20T01:54:00",
+          "2064-07-20T04:54:00",
+          "2064-07-27T01:54:00"
+        ]
+      },
+      {
+        "id": "seeded-23",
+        "args": [
+          "FREQ=MONTHLY;COUNT=18;BYMONTHDAY=15,16,18,14",
+          "2016-02-22T00:00:55",
+          "1948-07-05T16:00:48",
+          20
+        ],
+        "expected": [
+          "2016-03-14T00:00:55",
+          "2016-03-15T00:00:55",
+          "2016-03-16T00:00:55",
+          "2016-03-18T00:00:55",
+          "2016-04-14T00:00:55",
+          "2016-04-15T00:00:55",
+          "2016-04-16T00:00:55",
+          "2016-04-18T00:00:55",
+          "2016-05-14T00:00:55",
+          "2016-05-15T00:00:55",
+          "2016-05-16T00:00:55",
+          "2016-05-18T00:00:55",
+          "2016-06-14T00:00:55",
+          "2016-06-15T00:00:55",
+          "2016-06-16T00:00:55",
+          "2016-06-18T00:00:55",
+          "2016-07-14T00:00:55",
+          "2016-07-15T00:00:55"
+        ]
+      },
+      {
+        "id": "seeded-24",
+        "args": [
+          "BYHOUR=12,21;BYDAY=SU,FR;COUNT=9;FREQ=DAILY",
+          "2091-12-23T09:00:00",
+          "1989-05-13T23:33:00",
+          12
+        ],
+        "expected": [
+          "2091-12-23T12:00:00",
+          "2091-12-23T21:00:00",
+          "2091-12-28T12:00:00",
+          "2091-12-28T21:00:00",
+          "2091-12-30T12:00:00",
+          "2091-12-30T21:00:00",
+          "2092-01-04T12:00:00",
+          "2092-01-04T21:00:00",
+          "2092-01-06T12:00:00"
+        ]
+      },
+      {
+        "id": "seeded-25",
+        "args": [
+          "FREQ=WEEKLY;BYMINUTE=39,23;UNTIL=20050523T233000;INTERVAL=2;BYDAY=WE,SA,SU,TH",
+          "1993-04-01T02:30:00",
+          "1992-10-31T13:30:00",
+          20
+        ],
+        "expected": [
+          "1993-04-01T02:39:00",
+          "1993-04-03T02:23:00",
+          "1993-04-03T02:39:00",
+          "1993-04-04T02:23:00",
+          "1993-04-04T02:39:00",
+          "1993-04-14T02:23:00",
+          "1993-04-14T02:39:00",
+          "1993-04-15T02:23:00",
+          "1993-04-15T02:39:00",
+          "1993-04-17T02:23:00",
+          "1993-04-17T02:39:00",
+          "1993-04-18T02:23:00",
+          "1993-04-18T02:39:00",
+          "1993-04-28T02:23:00",
+          "1993-04-28T02:39:00",
+          "1993-04-29T02:23:00",
+          "1993-04-29T02:39:00",
+          "1993-05-01T02:23:00",
+          "1993-05-01T02:39:00",
+          "1993-05-02T02:23:00"
+        ]
+      },
+      {
+        "id": "seeded-26",
+        "args": [
+          "INTERVAL=2;FREQ=YEARLY;BYHOUR=23,21,17;BYSETPOS=2,3;BYDAY=SU,TU;COUNT=31;BYMONTH=10",
+          "2001-04-28T14:00:00",
+          "1979-10-16T13:00:00",
+          22
+        ],
+        "expected": [
+          "2001-10-02T21:00:00",
+          "2001-10-02T23:00:00",
+          "2003-10-05T21:00:00",
+          "2003-10-05T23:00:00",
+          "2005-10-02T21:00:00",
+          "2005-10-02T23:00:00",
+          "2007-10-02T21:00:00",
+          "2007-10-02T23:00:00",
+          "2009-10-04T21:00:00",
+          "2009-10-04T23:00:00",
+          "2011-10-02T21:00:00",
+          "2011-10-02T23:00:00",
+          "2013-10-01T21:00:00",
+          "2013-10-01T23:00:00",
+          "2015-10-04T21:00:00",
+          "2015-10-04T23:00:00",
+          "2017-10-01T21:00:00",
+          "2017-10-01T23:00:00",
+          "2019-10-01T21:00:00",
+          "2019-10-01T23:00:00",
+          "2021-10-03T21:00:00",
+          "2021-10-03T23:00:00"
+        ]
+      },
+      {
+        "id": "seeded-27",
+        "args": [
+          "FREQ=WEEKLY;WKST=WE",
+          "2043-09-20T02:30:00",
+          "1906-05-29T20:30:18",
+          16
+        ],
+        "expected": [
+          "2043-09-20T02:30:00",
+          "2043-09-27T02:30:00",
+          "2043-10-04T02:30:00",
+          "2043-10-11T02:30:00",
+          "2043-10-18T02:30:00",
+          "2043-10-25T02:30:00",
+          "2043-11-01T02:30:00",
+          "2043-11-08T02:30:00",
+          "2043-11-15T02:30:00",
+          "2043-11-22T02:30:00",
+          "2043-11-29T02:30:00",
+          "2043-12-06T02:30:00",
+          "2043-12-13T02:30:00",
+          "2043-12-20T02:30:00",
+          "2043-12-27T02:30:00",
+          "2044-01-03T02:30:00"
+        ]
+      },
+      {
+        "id": "seeded-28",
+        "args": [
+          "FREQ=YEARLY;BYMONTH=4,6,7;INTERVAL=1;BYMONTHDAY=8",
+          "1977-02-26T21:25:25",
+          "1977-02-26T21:25:25",
+          24
+        ],
+        "expected": [
+          "1977-04-08T21:25:25",
+          "1977-06-08T21:25:25",
+          "1977-07-08T21:25:25",
+          "1978-04-08T21:25:25",
+          "1978-06-08T21:25:25",
+          "1978-07-08T21:25:25",
+          "1979-04-08T21:25:25",
+          "1979-06-08T21:25:25",
+          "1979-07-08T21:25:25",
+          "1980-04-08T21:25:25",
+          "1980-06-08T21:25:25",
+          "1980-07-08T21:25:25",
+          "1981-04-08T21:25:25",
+          "1981-06-08T21:25:25",
+          "1981-07-08T21:25:25",
+          "1982-04-08T21:25:25",
+          "1982-06-08T21:25:25",
+          "1982-07-08T21:25:25",
+          "1983-04-08T21:25:25",
+          "1983-06-08T21:25:25",
+          "1983-07-08T21:25:25",
+          "1984-04-08T21:25:25",
+          "1984-06-08T21:25:25",
+          "1984-07-08T21:25:25"
+        ]
+      },
+      {
+        "id": "seeded-29",
+        "args": [
+          "INTERVAL=4;FREQ=WEEKLY;BYMONTH=11,4,3,5,8,10,12,6,9",
+          "2037-05-05T22:51:00",
+          "2027-07-01T18:00:18",
+          22
+        ],
+        "expected": [
+          "2037-05-05T22:51:00",
+          "2037-06-02T22:51:00",
+          "2037-06-30T22:51:00",
+          "2037-08-25T22:51:00",
+          "2037-09-22T22:51:00",
+          "2037-10-20T22:51:00",
+          "2037-11-17T22:51:00",
+          "2037-12-15T22:51:00",
+          "2038-03-09T22:51:00",
+          "2038-04-06T22:51:00",
+          "2038-05-04T22:51:00",
+          "2038-06-01T22:51:00",
+          "2038-06-29T22:51:00",
+          "2038-08-24T22:51:00",
+          "2038-09-21T22:51:00",
+          "2038-10-19T22:51:00",
+          "2038-11-16T22:51:00",
+          "2038-12-14T22:51:00",
+          "2039-03-08T22:51:00",
+          "2039-04-05T22:51:00",
+          "2039-05-03T22:51:00",
+          "2039-05-31T22:51:00"
+        ]
+      },
+      {
+        "id": "seeded-30",
+        "args": [
+          "BYDAY=-1TU;BYHOUR=10,16,0;FREQ=MONTHLY",
+          "2024-09-05T02:00:00",
+          "2024-09-05T02:00:00",
+          18
+        ],
+        "expected": [
+          "2024-09-24T00:00:00",
+          "2024-09-24T10:00:00",
+          "2024-09-24T16:00:00",
+          "2024-10-29T00:00:00",
+          "2024-10-29T10:00:00",
+          "2024-10-29T16:00:00",
+          "2024-11-26T00:00:00",
+          "2024-11-26T10:00:00",
+          "2024-11-26T16:00:00",
+          "2024-12-31T00:00:00",
+          "2024-12-31T10:00:00",
+          "2024-12-31T16:00:00",
+          "2025-01-28T00:00:00",
+          "2025-01-28T10:00:00",
+          "2025-01-28T16:00:00",
+          "2025-02-25T00:00:00",
+          "2025-02-25T10:00:00",
+          "2025-02-25T16:00:00"
+        ]
+      },
+      {
+        "id": "seeded-31",
+        "args": [
+          "FREQ=DAILY;UNTIL=20340219T140002;INTERVAL=11",
+          "1999-06-29T16:00:00",
+          "2002-04-15T15:30:35",
+          8
+        ],
+        "expected": [
+          "2002-04-17T16:00:00",
+          "2002-04-28T16:00:00",
+          "2002-05-09T16:00:00",
+          "2002-05-20T16:00:00",
+          "2002-05-31T16:00:00",
+          "2002-06-11T16:00:00",
+          "2002-06-22T16:00:00",
+          "2002-07-03T16:00:00"
+        ]
+      },
+      {
+        "id": "seeded-32",
+        "args": [
+          "FREQ=MONTHLY;BYMINUTE=39,48,50;BYMONTHDAY=5,11;BYHOUR=10,20;INTERVAL=2;WKST=FR",
+          "2046-04-07T12:00:00",
+          "2051-11-09T03:30:00",
+          13
+        ],
+        "expected": [
+          "2051-12-05T10:39:00",
+          "2051-12-05T10:48:00",
+          "2051-12-05T10:50:00",
+          "2051-12-05T20:39:00",
+          "2051-12-05T20:48:00",
+          "2051-12-05T20:50:00",
+          "2051-12-11T10:39:00",
+          "2051-12-11T10:48:00",
+          "2051-12-11T10:50:00",
+          "2051-12-11T20:39:00",
+          "2051-12-11T20:48:00",
+          "2051-12-11T20:50:00",
+          "2052-02-05T10:39:00"
+        ]
+      },
+      {
+        "id": "seeded-33",
+        "args": [
+          "INTERVAL=2;BYMINUTE=50,34,10;FREQ=DAILY;BYHOUR=5;BYMONTHDAY=11,26,-4,-3,-10,20,22,15;BYSETPOS=2,3",
+          "2038-01-17T15:00:00",
+          "2038-01-17T15:00:00",
+          23
+        ],
+        "expected": [
+          "2038-01-29T05:34:00",
+          "2038-01-29T05:50:00",
+          "2038-02-20T05:34:00",
+          "2038-02-20T05:50:00",
+          "2038-02-22T05:34:00",
+          "2038-02-22T05:50:00",
+          "2038-02-26T05:34:00",
+          "2038-02-26T05:50:00",
+          "2038-03-20T05:34:00",
+          "2038-03-20T05:50:00",
+          "2038-03-22T05:34:00",
+          "2038-03-22T05:50:00",
+          "2038-03-26T05:34:00",
+          "2038-03-26T05:50:00",
+          "2038-03-28T05:34:00",
+          "2038-03-28T05:50:00",
+          "2038-04-11T05:34:00",
+          "2038-04-11T05:50:00",
+          "2038-04-15T05:34:00",
+          "2038-04-15T05:50:00",
+          "2038-04-21T05:34:00",
+          "2038-04-21T05:50:00",
+          "2038-04-27T05:34:00"
+        ]
+      },
+      {
+        "id": "seeded-34",
+        "args": [
+          "BYMONTH=11;INTERVAL=2;BYDAY=1WE;FREQ=YEARLY;COUNT=24",
+          "1972-10-09T12:00:00",
+          "1931-06-16T22:30:00",
+          24
+        ],
+        "expected": [
+          "1972-11-01T12:00:00",
+          "1974-11-06T12:00:00",
+          "1976-11-03T12:00:00",
+          "1978-11-01T12:00:00",
+          "1980-11-05T12:00:00",
+          "1982-11-03T12:00:00",
+          "1984-11-07T12:00:00",
+          "1986-11-05T12:00:00",
+          "1988-11-02T12:00:00",
+          "1990-11-07T12:00:00",
+          "1992-11-04T12:00:00",
+          "1994-11-02T12:00:00",
+          "1996-11-06T12:00:00",
+          "1998-11-04T12:00:00",
+          "2000-11-01T12:00:00",
+          "2002-11-06T12:00:00",
+          "2004-11-03T12:00:00",
+          "2006-11-01T12:00:00",
+          "2008-11-05T12:00:00",
+          "2010-11-03T12:00:00",
+          "2012-11-07T12:00:00",
+          "2014-11-05T12:00:00",
+          "2016-11-02T12:00:00",
+          "2018-11-07T12:00:00"
+        ]
+      },
+      {
+        "id": "seeded-35",
+        "args": [
+          "BYMONTHDAY=-31,-25;FREQ=MONTHLY;BYHOUR=8,23",
+          "1962-05-01T20:30:00",
+          "1962-05-01T20:30:00",
+          19
+        ],
+        "expected": [
+          "1962-05-01T23:30:00",
+          "1962-05-07T08:30:00",
+          "1962-05-07T23:30:00",
+          "1962-06-06T08:30:00",
+          "1962-06-06T23:30:00",
+          "1962-07-01T08:30:00",
+          "1962-07-01T23:30:00",
+          "1962-07-07T08:30:00",
+          "1962-07-07T23:30:00",
+          "1962-08-01T08:30:00",
+          "1962-08-01T23:30:00",
+          "1962-08-07T08:30:00",
+          "1962-08-07T23:30:00",
+          "1962-09-06T08:30:00",
+          "1962-09-06T23:30:00",
+          "1962-10-01T08:30:00",
+          "1962-10-01T23:30:00",
+          "1962-10-07T08:30:00",
+          "1962-10-07T23:30:00"
+        ]
+      },
+      {
+        "id": "seeded-36",
+        "args": [
+          "FREQ=YEARLY;BYMONTH=1,4",
+          "1972-04-02T15:51:00",
+          "1973-09-27T18:26:00",
+          9
+        ],
+        "expected": [
+          "1974-01-02T15:51:00",
+          "1974-04-02T15:51:00",
+          "1975-01-02T15:51:00",
+          "1975-04-02T15:51:00",
+          "1976-01-02T15:51:00",
+          "1976-04-02T15:51:00",
+          "1977-01-02T15:51:00",
+          "1977-04-02T15:51:00",
+          "1978-01-02T15:51:00"
+        ]
+      },
+      {
+        "id": "seeded-37",
+        "args": [
+          "COUNT=20;BYHOUR=23,13;FREQ=MONTHLY",
+          "1997-09-23T05:30:00",
+          "1941-05-15T11:00:00",
+          15
+        ],
+        "expected": [
+          "1997-09-23T13:30:00",
+          "1997-09-23T23:30:00",
+          "1997-10-23T13:30:00",
+          "1997-10-23T23:30:00",
+          "1997-11-23T13:30:00",
+          "1997-11-23T23:30:00",
+          "1997-12-23T13:30:00",
+          "1997-12-23T23:30:00",
+          "1998-01-23T13:30:00",
+          "1998-01-23T23:30:00",
+          "1998-02-23T13:30:00",
+          "1998-02-23T23:30:00",
+          "1998-03-23T13:30:00",
+          "1998-03-23T23:30:00",
+          "1998-04-23T13:30:00"
+        ]
+      },
+      {
+        "id": "seeded-38",
+        "args": [
+          "BYMONTHDAY=22,18,-19,-4,-31;FREQ=MONTHLY;INTERVAL=6;BYDAY=TH",
+          "1978-02-24T10:00:00",
+          "1978-02-24T10:00:00",
+          24
+        ],
+        "expected": [
+          "1979-02-22T10:00:00",
+          "1980-08-28T10:00:00",
+          "1981-08-13T10:00:00",
+          "1982-02-18T10:00:00",
+          "1982-02-25T10:00:00",
+          "1983-02-10T10:00:00",
+          "1983-08-18T10:00:00",
+          "1985-08-01T10:00:00",
+          "1985-08-22T10:00:00",
+          "1986-08-28T10:00:00",
+          "1987-08-13T10:00:00",
+          "1988-02-11T10:00:00",
+          "1988-02-18T10:00:00",
+          "1988-08-18T10:00:00",
+          "1990-02-22T10:00:00",
+          "1991-08-01T10:00:00",
+          "1991-08-22T10:00:00",
+          "1992-08-13T10:00:00",
+          "1993-02-18T10:00:00",
+          "1993-02-25T10:00:00",
+          "1994-02-10T10:00:00",
+          "1994-08-18T10:00:00",
+          "1996-02-22T10:00:00",
+          "1996-08-01T10:00:00"
+        ]
+      },
+      {
+        "id": "seeded-39",
+        "args": [
+          "BYDAY=-5FR,-1SU,-2TH;BYMINUTE=6,39,42;COUNT=29;INTERVAL=7;WKST=FR;FREQ=MONTHLY",
+          "2059-06-17T07:00:45",
+          "2042-08-22T13:29:00",
+          22
+        ],
+        "expected": [
+          "2059-06-19T07:06:45",
+          "2059-06-19T07:39:45",
+          "2059-06-19T07:42:45",
+          "2059-06-29T07:06:45",
+          "2059-06-29T07:39:45",
+          "2059-06-29T07:42:45",
+          "2060-01-02T07:06:45",
+          "2060-01-02T07:39:45",
+          "2060-01-02T07:42:45",
+          "2060-01-22T07:06:45",
+          "2060-01-22T07:39:45",
+          "2060-01-22T07:42:45",
+          "2060-01-25T07:06:45",
+          "2060-01-25T07:39:45",
+          "2060-01-25T07:42:45",
+          "2060-08-19T07:06:45",
+          "2060-08-19T07:39:45",
+          "2060-08-19T07:42:45",
+          "2060-08-29T07:06:45",
+          "2060-08-29T07:39:45",
+          "2060-08-29T07:42:45",
+          "2061-03-24T07:06:45"
+        ]
+      }
+    ],
+    "holdout-far": [
+      {
+        "id": "far-0",
+        "args": [
+          "UNTIL=62370102T150015;BYSETPOS=3,1;BYMONTH=5,3,8;INTERVAL=3;FREQ=DAILY;BYMINUTE=10,49",
+          "1994-03-31T23:00:00",
+          "5591-02-05T00:30:00",
+          21
+        ],
+        "expected": [
+          "5591-03-02T23:10:00",
+          "5591-03-05T23:10:00",
+          "5591-03-08T23:10:00",
+          "5591-03-11T23:10:00",
+          "5591-03-14T23:10:00",
+          "5591-03-17T23:10:00",
+          "5591-03-20T23:10:00",
+          "5591-03-23T23:10:00",
+          "5591-03-26T23:10:00",
+          "5591-03-29T23:10:00",
+          "5591-05-01T23:10:00",
+          "5591-05-04T23:10:00",
+          "5591-05-07T23:10:00",
+          "5591-05-10T23:10:00",
+          "5591-05-13T23:10:00",
+          "5591-05-16T23:10:00",
+          "5591-05-19T23:10:00",
+          "5591-05-22T23:10:00",
+          "5591-05-25T23:10:00",
+          "5591-05-28T23:10:00",
+          "5591-05-31T23:10:00"
+        ]
+      },
+      {
+        "id": "far-1",
+        "args": [
+          "INTERVAL=3;WKST=MO;FREQ=MONTHLY;BYMINUTE=38,31;BYDAY=5TH,2FR",
+          "1951-07-19T08:15:37",
+          "9921-11-29T22:00:00",
+          14
+        ],
+        "expected": [
+          "9922-01-13T08:31:37",
+          "9922-01-13T08:38:37",
+          "9922-04-14T08:31:37",
+          "9922-04-14T08:38:37",
+          "9922-07-14T08:31:37",
+          "9922-07-14T08:38:37",
+          "9922-10-13T08:31:37",
+          "9922-10-13T08:38:37",
+          "9923-01-12T08:31:37",
+          "9923-01-12T08:38:37",
+          "9923-04-13T08:31:37",
+          "9923-04-13T08:38:37",
+          "9923-07-13T08:31:37",
+          "9923-07-13T08:38:37"
+        ]
+      },
+      {
+        "id": "far-2",
+        "args": [
+          "BYMINUTE=56,39,47;WKST=SU;BYMONTH=5,4,12,8;FREQ=YEARLY;BYDAY=1TU,4SU",
+          "2069-10-29T21:00:45",
+          "7436-12-12T09:39:00",
+          3
+        ],
+        "expected": [
+          "7436-12-25T21:39:45",
+          "7436-12-25T21:47:45",
+          "7436-12-25T21:56:45"
+        ]
+      },
+      {
+        "id": "far-3",
+        "args": [
+          "FREQ=WEEKLY;BYMONTH=3,2,5,6,4,1;WKST=SU",
+          "2054-12-22T06:30:24",
+          "5208-03-18T11:15:00",
+          12
+        ],
+        "expected": [
+          "5208-03-25T06:30:24",
+          "5208-04-01T06:30:24",
+          "5208-04-08T06:30:24",
+          "5208-04-15T06:30:24",
+          "5208-04-22T06:30:24",
+          "5208-04-29T06:30:24",
+          "5208-05-06T06:30:24",
+          "5208-05-13T06:30:24",
+          "5208-05-20T06:30:24",
+          "5208-05-27T06:30:24",
+          "5208-06-03T06:30:24",
+          "5208-06-10T06:30:24"
+        ]
+      },
+      {
+        "id": "far-4",
+        "args": [
+          "BYHOUR=4,2;UNTIL=77880802T020003;BYDAY=SA;FREQ=MONTHLY;WKST=FR;BYMONTHDAY=-22,19,-29,-27,-17,31,11",
+          "2001-07-31T22:30:15",
+          "4932-08-16T15:00:00",
+          6
+        ],
+        "expected": [
+          "4932-10-11T02:30:15",
+          "4932-10-11T04:30:15",
+          "4933-01-03T02:30:15",
+          "4933-01-03T04:30:15",
+          "4933-01-10T02:30:15",
+          "4933-01-10T04:30:15"
+        ]
+      },
+      {
+        "id": "far-5",
+        "args": [
+          "BYMONTHDAY=-14;BYDAY=WE,TU;BYMONTH=6,3,5;FREQ=MONTHLY",
+          "2064-03-23T05:00:00",
+          "7919-03-24T01:15:19",
+          6
+        ],
+        "expected": [
+          "7919-06-17T05:00:00",
+          "7920-05-18T05:00:00",
+          "7921-05-18T05:00:00",
+          "7924-03-18T05:00:00",
+          "7924-06-17T05:00:00",
+          "7925-03-18T05:00:00"
+        ]
+      },
+      {
+        "id": "far-6",
+        "args": [
+          "FREQ=MONTHLY;BYMINUTE=3;BYMONTHDAY=31,19;BYHOUR=6,3",
+          "1955-12-14T19:00:19",
+          "6659-02-06T15:00:00",
+          6
+        ],
+        "expected": [
+          "6659-02-19T03:03:19",
+          "6659-02-19T06:03:19",
+          "6659-03-19T03:03:19",
+          "6659-03-19T06:03:19",
+          "6659-03-31T03:03:19",
+          "6659-03-31T06:03:19"
+        ]
+      },
+      {
+        "id": "far-7",
+        "args": [
+          "BYHOUR=8;FREQ=HOURLY;INTERVAL=19",
+          "2080-02-14T17:30:00",
+          "3470-11-11T19:00:22",
+          22
+        ],
+        "expected": [
+          "3470-11-17T08:30:00",
+          "3470-12-06T08:30:00",
+          "3470-12-25T08:30:00",
+          "3471-01-13T08:30:00",
+          "3471-02-01T08:30:00",
+          "3471-02-20T08:30:00",
+          "3471-03-11T08:30:00",
+          "3471-03-30T08:30:00",
+          "3471-04-18T08:30:00",
+          "3471-05-07T08:30:00",
+          "3471-05-26T08:30:00",
+          "3471-06-14T08:30:00",
+          "3471-07-03T08:30:00",
+          "3471-07-22T08:30:00",
+          "3471-08-10T08:30:00",
+          "3471-08-29T08:30:00",
+          "3471-09-17T08:30:00",
+          "3471-10-06T08:30:00",
+          "3471-10-25T08:30:00",
+          "3471-11-13T08:30:00",
+          "3471-12-02T08:30:00",
+          "3471-12-21T08:30:00"
+        ]
+      },
+      {
+        "id": "far-8",
+        "args": [
+          "FREQ=MONTHLY;BYDAY=5TH;UNTIL=83630923T123044",
+          "2097-03-16T05:00:00",
+          "6920-10-14T02:15:08",
+          7
+        ],
+        "expected": [
+          "6920-10-31T05:00:00",
+          "6921-01-30T05:00:00",
+          "6921-05-29T05:00:00",
+          "6921-07-31T05:00:00",
+          "6921-10-30T05:00:00",
+          "6922-01-29T05:00:00",
+          "6922-04-30T05:00:00"
+        ]
+      },
+      {
+        "id": "far-9",
+        "args": [
+          "INTERVAL=2;BYMONTHDAY=31,4,23;FREQ=MONTHLY;BYDAY=MO",
+          "2027-07-23T09:00:00",
+          "5506-03-21T06:00:00",
+          11
+        ],
+        "expected": [
+          "5506-07-23T09:00:00",
+          "5507-03-04T09:00:00",
+          "5507-09-23T09:00:00",
+          "5507-11-04T09:00:00",
+          "5508-03-23T09:00:00",
+          "5508-05-04T09:00:00",
+          "5508-11-23T09:00:00",
+          "5509-01-04T09:00:00",
+          "5509-05-31T09:00:00",
+          "5510-01-31T09:00:00",
+          "5510-05-23T09:00:00"
+        ]
+      },
+      {
+        "id": "far-10",
+        "args": [
+          "FREQ=MONTHLY;BYHOUR=17,21;BYDAY=2TH,-1TU",
+          "2001-09-10T00:40:46",
+          "7291-04-13T21:11:00",
+          14
+        ],
+        "expected": [
+          "7291-04-24T17:40:46",
+          "7291-04-24T21:40:46",
+          "7291-05-10T17:40:46",
+          "7291-05-10T21:40:46",
+          "7291-05-29T17:40:46",
+          "7291-05-29T21:40:46",
+          "7291-06-14T17:40:46",
+          "7291-06-14T21:40:46",
+          "7291-06-26T17:40:46",
+          "7291-06-26T21:40:46",
+          "7291-07-12T17:40:46",
+          "7291-07-12T21:40:46",
+          "7291-07-31T17:40:46",
+          "7291-07-31T21:40:46"
+        ]
+      },
+      {
+        "id": "far-11",
+        "args": [
+          "FREQ=YEARLY;BYHOUR=19,1,6;UNTIL=56450318T104007;BYMONTH=8,6,2,12",
+          "2085-08-11T14:07:47",
+          "5256-08-25T20:03:56",
+          20
+        ],
+        "expected": [
+          "5256-12-11T01:07:47",
+          "5256-12-11T06:07:47",
+          "5256-12-11T19:07:47",
+          "5257-02-11T01:07:47",
+          "5257-02-11T06:07:47",
+          "5257-02-11T19:07:47",
+          "5257-06-11T01:07:47",
+          "5257-06-11T06:07:47",
+          "5257-06-11T19:07:47",
+          "5257-08-11T01:07:47",
+          "5257-08-11T06:07:47",
+          "5257-08-11T19:07:47",
+          "5257-12-11T01:07:47",
+          "5257-12-11T06:07:47",
+          "5257-12-11T19:07:47",
+          "5258-02-11T01:07:47",
+          "5258-02-11T06:07:47",
+          "5258-02-11T19:07:47",
+          "5258-06-11T01:07:47",
+          "5258-06-11T06:07:47"
+        ]
+      },
+      {
+        "id": "far-12",
+        "args": [
+          "BYMONTH=6;FREQ=YEARLY",
+          "1950-04-18T20:00:57",
+          "7719-06-26T19:40:00",
+          18
+        ],
+        "expected": [
+          "7720-06-18T20:00:57",
+          "7721-06-18T20:00:57",
+          "7722-06-18T20:00:57",
+          "7723-06-18T20:00:57",
+          "7724-06-18T20:00:57",
+          "7725-06-18T20:00:57",
+          "7726-06-18T20:00:57",
+          "7727-06-18T20:00:57",
+          "7728-06-18T20:00:57",
+          "7729-06-18T20:00:57",
+          "7730-06-18T20:00:57",
+          "7731-06-18T20:00:57",
+          "7732-06-18T20:00:57",
+          "7733-06-18T20:00:57",
+          "7734-06-18T20:00:57",
+          "7735-06-18T20:00:57",
+          "7736-06-18T20:00:57",
+          "7737-06-18T20:00:57"
+        ]
+      },
+      {
+        "id": "far-13",
+        "args": [
+          "UNTIL=63580315T220000;FREQ=HOURLY;BYHOUR=8,4,23,14,22",
+          "2026-08-05T00:00:00",
+          "5848-04-27T11:30:23",
+          24
+        ],
+        "expected": [
+          "5848-04-27T14:00:00",
+          "5848-04-27T22:00:00",
+          "5848-04-27T23:00:00",
+          "5848-04-28T04:00:00",
+          "5848-04-28T08:00:00",
+          "5848-04-28T14:00:00",
+          "5848-04-28T22:00:00",
+          "5848-04-28T23:00:00",
+          "5848-04-29T04:00:00",
+          "5848-04-29T08:00:00",
+          "5848-04-29T14:00:00",
+          "5848-04-29T22:00:00",
+          "5848-04-29T23:00:00",
+          "5848-04-30T04:00:00",
+          "5848-04-30T08:00:00",
+          "5848-04-30T14:00:00",
+          "5848-04-30T22:00:00",
+          "5848-04-30T23:00:00",
+          "5848-05-01T04:00:00",
+          "5848-05-01T08:00:00",
+          "5848-05-01T14:00:00",
+          "5848-05-01T22:00:00",
+          "5848-05-01T23:00:00",
+          "5848-05-02T04:00:00"
+        ]
+      }
+    ],
+    "holdout-weeks": [
+      {
+        "id": "weeks-0",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=2,-52,-53;WKST=MO;BYDAY=TH,TU,MO",
+          "2030-01-07T08:00:00",
+          "2030-01-07T08:00:00",
+          29
+        ],
+        "expected": [
+          "2030-01-07T08:00:00",
+          "2030-01-08T08:00:00",
+          "2030-01-10T08:00:00",
+          "2030-12-30T08:00:00",
+          "2030-12-31T08:00:00",
+          "2031-01-02T08:00:00",
+          "2031-01-06T08:00:00",
+          "2031-01-07T08:00:00",
+          "2031-01-09T08:00:00",
+          "2031-12-29T08:00:00",
+          "2031-12-30T08:00:00",
+          "2032-01-01T08:00:00",
+          "2032-01-05T08:00:00",
+          "2032-01-06T08:00:00",
+          "2032-01-08T08:00:00",
+          "2033-01-03T08:00:00",
+          "2033-01-04T08:00:00",
+          "2033-01-06T08:00:00",
+          "2033-01-10T08:00:00",
+          "2033-01-11T08:00:00",
+          "2033-01-13T08:00:00",
+          "2034-01-02T08:00:00",
+          "2034-01-03T08:00:00",
+          "2034-01-05T08:00:00",
+          "2034-01-09T08:00:00",
+          "2034-01-10T08:00:00",
+          "2034-01-12T08:00:00",
+          "2035-01-01T08:00:00",
+          "2035-01-02T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-1",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=26,-2;WKST=TU;BYDAY=TH,WE",
+          "2017-01-05T08:00:00",
+          "2017-01-05T08:00:00",
+          27
+        ],
+        "expected": [
+          "2017-06-28T08:00:00",
+          "2017-06-29T08:00:00",
+          "2017-12-20T08:00:00",
+          "2017-12-21T08:00:00",
+          "2018-06-27T08:00:00",
+          "2018-06-28T08:00:00",
+          "2018-12-19T08:00:00",
+          "2018-12-20T08:00:00",
+          "2019-06-26T08:00:00",
+          "2019-06-27T08:00:00",
+          "2019-12-18T08:00:00",
+          "2019-12-19T08:00:00",
+          "2020-06-24T08:00:00",
+          "2020-06-25T08:00:00",
+          "2020-12-16T08:00:00",
+          "2020-12-17T08:00:00",
+          "2021-06-23T08:00:00",
+          "2021-06-24T08:00:00",
+          "2021-12-22T08:00:00",
+          "2021-12-23T08:00:00",
+          "2022-06-29T08:00:00",
+          "2022-06-30T08:00:00",
+          "2022-12-21T08:00:00",
+          "2022-12-22T08:00:00",
+          "2023-06-28T08:00:00",
+          "2023-06-29T08:00:00",
+          "2023-12-20T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-2",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=-2,-53;WKST=WE",
+          "2028-01-05T08:00:00",
+          "2028-01-05T08:00:00",
+          30
+        ],
+        "expected": [
+          "2028-12-20T08:00:00",
+          "2028-12-21T08:00:00",
+          "2028-12-22T08:00:00",
+          "2028-12-23T08:00:00",
+          "2028-12-24T08:00:00",
+          "2028-12-25T08:00:00",
+          "2028-12-26T08:00:00",
+          "2029-12-19T08:00:00",
+          "2029-12-20T08:00:00",
+          "2029-12-21T08:00:00",
+          "2029-12-22T08:00:00",
+          "2029-12-23T08:00:00",
+          "2029-12-24T08:00:00",
+          "2029-12-25T08:00:00",
+          "2030-12-18T08:00:00",
+          "2030-12-19T08:00:00",
+          "2030-12-20T08:00:00",
+          "2030-12-21T08:00:00",
+          "2030-12-22T08:00:00",
+          "2030-12-23T08:00:00",
+          "2030-12-24T08:00:00",
+          "2031-12-17T08:00:00",
+          "2031-12-18T08:00:00",
+          "2031-12-19T08:00:00",
+          "2031-12-20T08:00:00",
+          "2031-12-21T08:00:00",
+          "2031-12-22T08:00:00",
+          "2031-12-23T08:00:00",
+          "2032-12-15T08:00:00",
+          "2032-12-16T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-3",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=52,-1,53;WKST=TH;BYDAY=FR",
+          "2002-01-03T08:00:00",
+          "2002-01-03T08:00:00",
+          29
+        ],
+        "expected": [
+          "2002-12-27T08:00:00",
+          "2003-12-26T08:00:00",
+          "2004-12-24T08:00:00",
+          "2005-12-23T08:00:00",
+          "2006-12-22T08:00:00",
+          "2006-12-29T08:00:00",
+          "2007-12-28T08:00:00",
+          "2008-12-26T08:00:00",
+          "2009-12-25T08:00:00",
+          "2010-12-24T08:00:00",
+          "2011-12-23T08:00:00",
+          "2012-12-21T08:00:00",
+          "2012-12-28T08:00:00",
+          "2013-12-27T08:00:00",
+          "2014-12-26T08:00:00",
+          "2015-12-25T08:00:00",
+          "2016-12-23T08:00:00",
+          "2017-12-22T08:00:00",
+          "2017-12-29T08:00:00",
+          "2018-12-28T08:00:00",
+          "2019-12-27T08:00:00",
+          "2020-12-25T08:00:00",
+          "2021-12-24T08:00:00",
+          "2022-12-23T08:00:00",
+          "2023-12-22T08:00:00",
+          "2023-12-29T08:00:00",
+          "2024-12-27T08:00:00",
+          "2025-12-26T08:00:00",
+          "2026-12-25T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-4",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=-53,26;WKST=FR;BYDAY=FR,WE,TH",
+          "1995-01-06T08:00:00",
+          "1995-01-06T08:00:00",
+          23
+        ],
+        "expected": [
+          "1995-06-23T08:00:00",
+          "1995-06-28T08:00:00",
+          "1995-06-29T08:00:00",
+          "1995-12-29T08:00:00",
+          "1996-01-03T08:00:00",
+          "1996-01-04T08:00:00",
+          "1996-06-21T08:00:00",
+          "1996-06-26T08:00:00",
+          "1996-06-27T08:00:00",
+          "1997-06-27T08:00:00",
+          "1997-07-02T08:00:00",
+          "1997-07-03T08:00:00",
+          "1998-06-26T08:00:00",
+          "1998-07-01T08:00:00",
+          "1998-07-02T08:00:00",
+          "1999-06-25T08:00:00",
+          "1999-06-30T08:00:00",
+          "1999-07-01T08:00:00",
+          "2000-06-23T08:00:00",
+          "2000-06-28T08:00:00",
+          "2000-06-29T08:00:00",
+          "2000-12-29T08:00:00",
+          "2001-01-03T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-5",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=1;WKST=SA;BYDAY=FR,SU,TH",
+          "2004-01-06T08:00:00",
+          "2004-01-06T08:00:00",
+          18
+        ],
+        "expected": [
+          "2004-01-08T08:00:00",
+          "2004-01-09T08:00:00",
+          "2005-01-02T08:00:00",
+          "2005-01-06T08:00:00",
+          "2005-01-07T08:00:00",
+          "2006-01-01T08:00:00",
+          "2006-01-05T08:00:00",
+          "2006-01-06T08:00:00",
+          "2006-12-31T08:00:00",
+          "2007-01-04T08:00:00",
+          "2007-01-05T08:00:00",
+          "2007-12-30T08:00:00",
+          "2008-01-03T08:00:00",
+          "2008-01-04T08:00:00",
+          "2009-01-04T08:00:00",
+          "2009-01-08T08:00:00",
+          "2009-01-09T08:00:00",
+          "2010-01-03T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-6",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=-53,53;WKST=SU;BYDAY=SU",
+          "1996-01-06T08:00:00",
+          "1996-01-06T08:00:00",
+          25
+        ],
+        "expected": [
+          "1996-12-29T08:00:00",
+          "1997-12-28T08:00:00",
+          "2002-12-29T08:00:00",
+          "2003-12-28T08:00:00",
+          "2007-12-30T08:00:00",
+          "2008-12-28T08:00:00",
+          "2013-12-29T08:00:00",
+          "2014-12-28T08:00:00",
+          "2019-12-29T08:00:00",
+          "2020-12-27T08:00:00",
+          "2024-12-29T08:00:00",
+          "2025-12-28T08:00:00",
+          "2030-12-29T08:00:00",
+          "2031-12-28T08:00:00",
+          "2035-12-30T08:00:00",
+          "2036-12-28T08:00:00",
+          "2041-12-29T08:00:00",
+          "2042-12-28T08:00:00",
+          "2047-12-29T08:00:00",
+          "2048-12-27T08:00:00",
+          "2052-12-29T08:00:00",
+          "2053-12-28T08:00:00",
+          "2058-12-29T08:00:00",
+          "2059-12-28T08:00:00",
+          "2063-12-30T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-7",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=-52,-53,52;WKST=MO",
+          "2010-01-02T08:00:00",
+          "2010-01-02T08:00:00",
+          27
+        ],
+        "expected": [
+          "2010-01-04T08:00:00",
+          "2010-01-05T08:00:00",
+          "2010-01-06T08:00:00",
+          "2010-01-07T08:00:00",
+          "2010-01-08T08:00:00",
+          "2010-01-09T08:00:00",
+          "2010-01-10T08:00:00",
+          "2010-12-27T08:00:00",
+          "2010-12-28T08:00:00",
+          "2010-12-29T08:00:00",
+          "2010-12-30T08:00:00",
+          "2010-12-31T08:00:00",
+          "2011-01-01T08:00:00",
+          "2011-01-02T08:00:00",
+          "2011-01-03T08:00:00",
+          "2011-01-04T08:00:00",
+          "2011-01-05T08:00:00",
+          "2011-01-06T08:00:00",
+          "2011-01-07T08:00:00",
+          "2011-01-08T08:00:00",
+          "2011-01-09T08:00:00",
+          "2011-12-26T08:00:00",
+          "2011-12-27T08:00:00",
+          "2011-12-28T08:00:00",
+          "2011-12-29T08:00:00",
+          "2011-12-30T08:00:00",
+          "2011-12-31T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-8",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=2,-1,26;WKST=TU",
+          "2015-01-01T08:00:00",
+          "2015-01-01T08:00:00",
+          20
+        ],
+        "expected": [
+          "2015-01-06T08:00:00",
+          "2015-01-07T08:00:00",
+          "2015-01-08T08:00:00",
+          "2015-01-09T08:00:00",
+          "2015-01-10T08:00:00",
+          "2015-01-11T08:00:00",
+          "2015-01-12T08:00:00",
+          "2015-06-23T08:00:00",
+          "2015-06-24T08:00:00",
+          "2015-06-25T08:00:00",
+          "2015-06-26T08:00:00",
+          "2015-06-27T08:00:00",
+          "2015-06-28T08:00:00",
+          "2015-06-29T08:00:00",
+          "2015-12-22T08:00:00",
+          "2015-12-23T08:00:00",
+          "2015-12-24T08:00:00",
+          "2015-12-25T08:00:00",
+          "2015-12-26T08:00:00",
+          "2015-12-27T08:00:00"
+        ]
+      },
+      {
+        "id": "weeks-9",
+        "args": [
+          "FREQ=YEARLY;BYWEEKNO=-1;WKST=WE",
+          "1993-01-08T08:00:00",
+          "1993-01-08T08:00:00",
+          16
+        ],
+        "expected": [
+          "1993-12-22T08:00:00",
+          "1993-12-23T08:00:00",
+          "1993-12-24T08:00:00",
+          "1993-12-25T08:00:00",
+          "1993-12-26T08:00:00",
+          "1993-12-27T08:00:00",
+          "1993-12-28T08:00:00",
+          "1994-12-28T08:00:00",
+          "1994-12-29T08:00:00",
+          "1994-12-30T08:00:00",
+          "1994-12-31T08:00:00",
+          "1995-01-01T08:00:00",
+          "1995-01-02T08:00:00",
+          "1995-01-03T08:00:00",
+          "1995-12-27T08:00:00",
+          "1995-12-28T08:00:00"
+        ]
+      }
+    ]
+  }
+}

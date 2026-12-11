@@ -46,7 +46,7 @@ def execute(packet_path):
         "max_requests_by_model": {model.id: 1},
         "max_tokens": packet["reservation"],
         "max_tokens_by_model": {model.id: packet["reservation"]},
-        "native_call_seconds": 240,
+        "native_call_seconds": packet.get("native_seconds", 240),
         "native_overhead_tokens": 32768,
         "native_max_turns": 3,
         "codex_quota_ceiling": 80,
@@ -54,6 +54,8 @@ def execute(packet_path):
         "controller_heartbeat": packet["controller_heartbeat"],
         "native_unit": packet["native_unit"],
     }
+    if packet.get("thinking") == "off":
+        permit["thinking"] = "off"  # exploratory Haiku probe only
     write_json(folder / "permit.json", permit)
     write_json(
         folder / "ledger.json", {"requests": 0, "tokens": 0, "unknown_usage": False, "in_flight": False}
@@ -72,7 +74,7 @@ def execute(packet_path):
     try:
         remaining = (datetime.fromisoformat(packet["not_after"]) - datetime.now(UTC)).total_seconds()
         reply = Provider(model).complete(
-            packet["messages"], packet["max_output"], min(240, remaining), packet["seed"]
+            packet["messages"], packet["max_output"], min(packet.get("native_seconds", 240), remaining), packet["seed"]
         )
         result["reply"] = asdict(reply)
         if reply.input_tokens is None or reply.output_tokens is None:
@@ -84,7 +86,8 @@ def execute(packet_path):
                 error="Observed native output ceiling exceeded",
             )
         else:
-            result.update(status="complete", value=compact_protocol.decode(reply.text, packet["stage"]))
+            result.update(status="complete", value=compact_protocol.decode(
+                reply.text, packet["stage"], packet.get("plan_chars", compact_protocol.PLAN_CHARS)))
     except ProviderError as exc:
         result["error"] = str(exc)
         files = sorted(folder.glob("cli/*/native.json"), key=lambda p: p.stat().st_mtime)

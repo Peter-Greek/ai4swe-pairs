@@ -1,0 +1,393 @@
+{
+  "campaign": "measurement",
+  "fuel_multiplier": 10,
+  "failed_workflows": 26,
+  "gradable_candidates": 24,
+  "pass_with_more_fuel": 7,
+  "note": "Sensitivity only; frozen campaign grades are unchanged.",
+  "rows": [
+    {
+      "job": "0005-implement2-packages-r1-solo-opus-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1140815833,
+        "global-constraints-cycles-ties": 1142338651,
+        "seeded-assignment-oracle": 1186981216,
+        "scale": 1164600532,
+        "holdout-scale": 1178584676
+      },
+      "failing_groups": [
+        "global-constraints-cycles-ties"
+      ]
+    },
+    {
+      "job": "0012-implement2-portfolio-r1-solo-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1145754770,
+        "closure-conflicts-ties": 1147984167,
+        "seeded-exact-oracle": 1224188616,
+        "scale": 1273900969,
+        "holdout-scale": 1492945624
+      },
+      "failing_groups": [
+        "closure-conflicts-ties",
+        "seeded-exact-oracle"
+      ]
+    },
+    {
+      "job": "0017-implement2-packages-r1-hydrogen-low-plans-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1135329274,
+        "global-constraints-cycles-ties": 1137193801,
+        "seeded-assignment-oracle": 1177973907,
+        "scale": 1137934514,
+        "holdout-scale": 1137349945
+      },
+      "failing_groups": [
+        "holdout-scale",
+        "seeded-assignment-oracle"
+      ]
+    },
+    {
+      "job": "0020-implement2-portfolio-r1-direct-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1136846307,
+        "closure-conflicts-ties": 1138186315,
+        "seeded-exact-oracle": 1185067053,
+        "scale": 2900843591,
+        "holdout-scale": 2814222715
+      },
+      "failing_groups": [
+        "closure-conflicts-ties",
+        "seeded-exact-oracle"
+      ]
+    },
+    {
+      "job": "0023-implement2-portfolio-r1-haiku-low-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": true,
+      "fuel_used": {
+        "public": 1139064155,
+        "closure-conflicts-ties": 1139921878,
+        "seeded-exact-oracle": 1208977071,
+        "scale": 10598726069,
+        "holdout-scale": 6317090123
+      },
+      "failing_groups": []
+    },
+    {
+      "job": "0024-implement2-portfolio-r1-opus-low-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1141723356,
+        "closure-conflicts-ties": 1144092256,
+        "seeded-exact-oracle": 1213139106,
+        "scale": 2176110800,
+        "holdout-scale": 2175811927
+      },
+      "failing_groups": [
+        "closure-conflicts-ties",
+        "holdout-scale",
+        "public",
+        "seeded-exact-oracle"
+      ]
+    },
+    {
+      "job": "0027-implement2-ledger-r1-luna-low-plans-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1131701964,
+        "atomicity-order-idempotency": 1134283025,
+        "seeded-replay-oracle": 1197732383,
+        "scale": 1194678931,
+        "holdout-scale": 1320406857
+      },
+      "failing_groups": [
+        "atomicity-order-idempotency",
+        "holdout-scale",
+        "seeded-replay-oracle"
+      ]
+    },
+    {
+      "job": "0037-implement2-ledger-r1-opus-low-plans-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1131899814,
+        "atomicity-order-idempotency": 1134089245,
+        "seeded-replay-oracle": 1197842656,
+        "scale": 1194746362,
+        "holdout-scale": 1318569178
+      },
+      "failing_groups": [
+        "atomicity-order-idempotency",
+        "holdout-scale",
+        "seeded-replay-oracle"
+      ]
+    },
+    {
+      "job": "0048-implement2-portfolio-r1-solo-haiku-low",
+      "original_status": "incorrect",
+      "regraded": true,
+      "fuel_used": {
+        "public": 1139631244,
+        "closure-conflicts-ties": 1141095976,
+        "seeded-exact-oracle": 1216987896,
+        "scale": 11358584010,
+        "holdout-scale": 6733494739
+      },
+      "failing_groups": []
+    },
+    {
+      "job": "0053-implement2-portfolio-r1-opus-low-plans-hydrogen-low",
+      "original_status": "incorrect",
+      "regraded": true,
+      "fuel_used": {
+        "public": 1144201224,
+        "closure-conflicts-ties": 1145199274,
+        "seeded-exact-oracle": 1192256253,
+        "scale": 12249578018,
+        "holdout-scale": 9396291885
+      },
+      "failing_groups": []
+    },
+    {
+      "job": "0060-implement2-portfolio-r1-luna-low-plans-haiku-low",
+      "original_status": "output_format",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0066-implement2-portfolio-r2-solo-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1142492049,
+        "closure-conflicts-ties": 1144002377,
+        "seeded-exact-oracle": 1181340307,
+        "scale": 7020627614,
+        "holdout-scale": 6062647503
+      },
+      "failing_groups": [
+        "public",
+        "seeded-exact-oracle"
+      ]
+    },
+    {
+      "job": "0084-implement2-portfolio-r2-haiku-low-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": true,
+      "fuel_used": {
+        "public": 1139251808,
+        "closure-conflicts-ties": 1140597996,
+        "seeded-exact-oracle": 1213734254,
+        "scale": 11557811010,
+        "holdout-scale": 8380372274
+      },
+      "failing_groups": []
+    },
+    {
+      "job": "0112-implement2-portfolio-r2-luna-low-plans-haiku-low",
+      "original_status": "output_format",
+      "regraded": null,
+      "reason": "no saved candidate"
+    },
+    {
+      "job": "0126-implement2-ledger-r2-direct-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1132026169,
+        "atomicity-order-idempotency": 1133879310,
+        "seeded-replay-oracle": 1197956647,
+        "scale": 1195052337,
+        "holdout-scale": 1320207428
+      },
+      "failing_groups": [
+        "atomicity-order-idempotency",
+        "holdout-scale",
+        "seeded-replay-oracle"
+      ]
+    },
+    {
+      "job": "0132-implement2-packages-r3-opus-low-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1144456186,
+        "global-constraints-cycles-ties": 1145678765,
+        "seeded-assignment-oracle": 1191551167,
+        "scale": 1169630857,
+        "holdout-scale": 1178602651
+      },
+      "failing_groups": [
+        "seeded-assignment-oracle"
+      ]
+    },
+    {
+      "job": "0147-implement2-portfolio-r3-haiku-low-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1142555728,
+        "closure-conflicts-ties": 1144778842,
+        "seeded-exact-oracle": 1216460647,
+        "scale": 1146520168,
+        "holdout-scale": 1703457658
+      },
+      "failing_groups": [
+        "seeded-exact-oracle"
+      ]
+    },
+    {
+      "job": "0157-implement2-packages-r3-direct-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1140226033,
+        "global-constraints-cycles-ties": 1142006571,
+        "seeded-assignment-oracle": 1238434059,
+        "scale": 1150265064,
+        "holdout-scale": 1149177893
+      },
+      "failing_groups": [
+        "global-constraints-cycles-ties",
+        "seeded-assignment-oracle"
+      ]
+    },
+    {
+      "job": "0177-implement2-packages-r3-direct-hydrogen-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1140186524,
+        "global-constraints-cycles-ties": 1140974361,
+        "seeded-assignment-oracle": 1179444461,
+        "scale": 1140996108,
+        "holdout-scale": 1141629260
+      },
+      "failing_groups": [
+        "global-constraints-cycles-ties",
+        "holdout-scale",
+        "public",
+        "scale",
+        "seeded-assignment-oracle"
+      ]
+    },
+    {
+      "job": "0193-implement2-ledger-r4-direct-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1130996132,
+        "atomicity-order-idempotency": 1133661361,
+        "seeded-replay-oracle": 1198217475,
+        "scale": 1191848277,
+        "holdout-scale": 1317539995
+      },
+      "failing_groups": [
+        "atomicity-order-idempotency",
+        "holdout-scale",
+        "seeded-replay-oracle"
+      ]
+    },
+    {
+      "job": "0199-implement2-portfolio-r4-solo-luna-low",
+      "original_status": "incorrect",
+      "regraded": true,
+      "fuel_used": {
+        "public": 1140255275,
+        "closure-conflicts-ties": 1140730904,
+        "seeded-exact-oracle": 1184758463,
+        "scale": 22062071180,
+        "holdout-scale": 8390597734
+      },
+      "failing_groups": []
+    },
+    {
+      "job": "0203-implement2-packages-r4-opus-low-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1139613283,
+        "global-constraints-cycles-ties": 1139772902,
+        "seeded-assignment-oracle": 1244562150,
+        "scale": 1151510456,
+        "holdout-scale": 1324698932
+      },
+      "failing_groups": [
+        "global-constraints-cycles-ties",
+        "seeded-assignment-oracle"
+      ]
+    },
+    {
+      "job": "0216-implement2-ledger-r4-luna-low-plans-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1132292715,
+        "atomicity-order-idempotency": 1134105868,
+        "seeded-replay-oracle": 1199361991,
+        "scale": 1196379499,
+        "holdout-scale": 1322237759
+      },
+      "failing_groups": [
+        "atomicity-order-idempotency",
+        "holdout-scale",
+        "seeded-replay-oracle"
+      ]
+    },
+    {
+      "job": "0219-implement2-portfolio-r4-haiku-low-plans-luna-low",
+      "original_status": "incorrect",
+      "regraded": true,
+      "fuel_used": {
+        "public": 1137162964,
+        "closure-conflicts-ties": 1138123335,
+        "seeded-exact-oracle": 1216004855,
+        "scale": 10529443505,
+        "holdout-scale": 4308731565
+      },
+      "failing_groups": []
+    },
+    {
+      "job": "0235-implement2-ledger-r4-opus-low-plans-haiku-low",
+      "original_status": "incorrect",
+      "regraded": false,
+      "fuel_used": {
+        "public": 1132203165,
+        "atomicity-order-idempotency": 1134271505,
+        "seeded-replay-oracle": 1198298651,
+        "scale": 1194491902,
+        "holdout-scale": 1313698790
+      },
+      "failing_groups": [
+        "atomicity-order-idempotency",
+        "holdout-scale",
+        "seeded-replay-oracle"
+      ]
+    },
+    {
+      "job": "0242-implement2-portfolio-r4-luna-low-plans-haiku-low",
+      "original_status": "incorrect",
+      "regraded": true,
+      "fuel_used": {
+        "public": 1136124854,
+        "closure-conflicts-ties": 1138237695,
+        "seeded-exact-oracle": 1219453353,
+        "scale": 11570857340,
+        "holdout-scale": 4593395369
+      },
+      "failing_groups": []
+    }
+  ]
+}

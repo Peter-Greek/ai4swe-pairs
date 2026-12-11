@@ -1,0 +1,12 @@
+{
+  "state": {
+    "submissions": [
+      {
+        "invoices": "INV-138@1,INV-164@2,INV-449@1,INV-927@2,INV-929@3",
+        "total": "3215",
+        "count": "5"
+      }
+    ]
+  },
+  "data_sha256": "1aed5b4c234d329550a546918507a287c96d6cd30960345205acf99dbe79816c"
+}

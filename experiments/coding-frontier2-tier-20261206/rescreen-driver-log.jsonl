@@ -1,0 +1,8 @@
+{"at": "2026-12-07T12:08:23.777716+00:00", "event": "driver_start", "campaign": "rescreen", "end": "2026-12-07 19:38:23.777716+00:00"}
+{"at": "2026-12-07T12:08:26.176490+00:00", "event": "gauge", "label": "rescreen-before", "five_hour": 0.06, "seven_day": 0.22, "five_hour_resets_at": 1796660400, "decision": "ok", "error": null}
+{"at": "2026-12-07T12:08:26.583405+00:00", "event": "status", "done": 0, "planned": 15, "passed": 0, "pending": 15, "phase": null, "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-07T12:08:26.584405+00:00", "event": "session_start", "minutes": 448, "log": "rescreen-session-01.log"}
+{"at": "2026-12-07T12:48:29.295586+00:00", "event": "gauge", "label": "rescreen-during", "five_hour": 0.07, "seven_day": 0.22, "five_hour_resets_at": 1796660400, "decision": "ok", "error": null}
+{"at": "2026-12-07T12:48:29.295586+00:00", "event": "session_end", "exit_code": 0}
+{"at": "2026-12-07T12:48:29.700346+00:00", "event": "status", "done": 15, "planned": 15, "passed": 14, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-07T12:48:30.098420+00:00", "event": "driver_end", "reason": "complete", "status": {"done": 15, "planned": 15, "passed": 14, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null]}}}

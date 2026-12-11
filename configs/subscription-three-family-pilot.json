@@ -1,0 +1,68 @@
+{
+  "name": "subscription-three-family-pilot",
+  "models": [
+    {
+      "id": "terra",
+      "provider": "codex-subscription",
+      "model": "gpt-6.1-terra",
+      "family": "openai-gpt-6.1",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "haiku",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    },
+    {
+      "id": "hydrogen",
+      "provider": "google-subscription",
+      "model": "gemini-4-hydrogen",
+      "family": "google-gemini-4",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 65536,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "task_ids": [
+    "code-clamp",
+    "code-slug",
+    "code-intervals",
+    "code-csv"
+  ],
+  "repeats": 1,
+  "seed": 680,
+  "mode": "pilot",
+  "backend": "wasi",
+  "limits": {
+    "seconds": 900,
+    "tokens": 200000,
+    "turns": 16,
+    "tool_calls": 12,
+    "output_tokens": 1600,
+    "verification_seconds": 30
+  }
+}

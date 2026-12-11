@@ -1,0 +1,16 @@
+{
+  "job_id": "0061-frontier2-rrule-cal2-opus-low-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 315.4840000000113,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 318.081376,
+  "known_tokens": 96086,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-07T00:28:03.323434+00:00"
+}

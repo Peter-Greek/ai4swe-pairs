@@ -1,0 +1,85 @@
+{
+  "planned": 64,
+  "done": 64,
+  "passed": 30,
+  "pending": 0,
+  "source_matches": true,
+  "data_role": "prospective-measurement",
+  "deadline": "2026-12-09T17:00:00+00:00",
+  "session": {
+    "end_at": "2026-12-07T20:35:50.361039+00:00",
+    "error": null,
+    "finished_at": "2026-12-07T14:35:21.494591+00:00",
+    "owner": {
+      "created": 1796647790.0198271,
+      "pid": 76092
+    },
+    "phase": "complete"
+  },
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "gpu": "NVIDIA GeForce GTX 1060 6GB, 6144 MiB, 582.78",
+    "logical_cpus": 32,
+    "machine": "AMD64",
+    "packages": {
+      "ai4swe": "0.1.0",
+      "playwright": "1.65.0",
+      "psutil": "7.2.2",
+      "pywin32": "312",
+      "pywinauto": "0.6.9",
+      "wasmtime": "50.0.1"
+    },
+    "physical_memory_bytes": 68327096320,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "system": "Windows"
+  },
+  "providers": [
+    {
+      "id": "codex-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"codex-cli 0.169.0\",\"executable_sha256\":\"dbb564a83e0c13ad9f05122f54db7a284af7722deb87bffab8070b1ffa65bdf4\",\"provider\":\"codex-subscription\",\"worker_sha256\":\"6aec85674855d8f509526e430e42cee3b84396f1feee20fb4a0d06bad762e5f6\"}",
+      "consecutive_policy": 0
+    },
+    {
+      "id": "google-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"1.5.9\",\"executable_sha256\":\"917a87fa8be560b2a5fd7eb5c84001c6a819f176f7e955c50187df4dbb8732f3\",\"provider\":\"google-subscription\",\"worker_sha256\":\"6aec85674855d8f509526e430e42cee3b84396f1feee20fb4a0d06bad762e5f6\"}",
+      "consecutive_policy": 0
+    },
+    {
+      "id": "claude-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"2.1.326 (Claude Code)\",\"executable_sha256\":\"ece99c6a042d6a760361e045e63bc87929b449bb25f48bf31387ddfe80605c68\",\"provider\":\"claude-subscription\",\"worker_sha256\":\"6aec85674855d8f509526e430e42cee3b84396f1feee20fb4a0d06bad762e5f6\"}",
+      "consecutive_policy": 0
+    }
+  ],
+  "usage": {
+    "google-subscription": {
+      "known": 1198710,
+      "charged": 1198710,
+      "requests": 32,
+      "unknown": 0
+    },
+    "codex-subscription": {
+      "known": 494958,
+      "charged": 494958,
+      "requests": 32,
+      "unknown": 0
+    },
+    "claude-subscription": {
+      "known": 1617319,
+      "charged": 1617319,
+      "requests": 52,
+      "unknown": 0
+    }
+  },
+  "updated_at": "2026-12-07T14:35:21.594597+00:00",
+  "active_calls": 0
+}

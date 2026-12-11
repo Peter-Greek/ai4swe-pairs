@@ -1,0 +1,27 @@
+{
+  "version": "unified-vm-suite-v1",
+  "source_hash": "5ad0db511375299195a4b0be82717e8483539ee272ab5190d1e0c720da3bb954",
+  "armed": false,
+  "task_counts": {
+    "coding": 4,
+    "browser": 4,
+    "desktop": 4
+  },
+  "account_vm_running": false,
+  "routes": {
+    "luna-low": {
+      "account_verified": false,
+      "reason": "Start the account VM; doctor never boots VMs or invokes models"
+    },
+    "haiku-low": {
+      "account_verified": false,
+      "reason": "Start the account VM; doctor never boots VMs or invokes models"
+    }
+  },
+  "host_ui_fallback": false,
+  "google_login": "checked when a Google model is selected",
+  "geometry": [
+    1920,
+    1080
+  ]
+}

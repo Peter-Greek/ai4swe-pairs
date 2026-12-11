@@ -1,0 +1,16 @@
+{
+  "job_id": "0004-frontier2-sheet-cal1-solo-luna-low",
+  "status": "unknown",
+  "success": false,
+  "failure_kind": "unknown",
+  "active_seconds": 5.578000000008615,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 6.341982,
+  "known_tokens": 0,
+  "usage_complete": false,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 1,
+  "finished_at": "2026-12-06T21:41:11.835152+00:00"
+}

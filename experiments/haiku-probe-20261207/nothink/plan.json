@@ -1,0 +1,123 @@
+{
+  "version": "compact-coding-campaign-2",
+  "data_role": "exploratory-probe",
+  "protocol": "plan-code-v6",
+  "created_at": "2026-12-07T11:26:44.616900+00:00",
+  "source_hash": "c367ffe4e62eefddbfadbafbfdb1bb1275674fc97b1b3b61a4550ccf822f2583",
+  "models": [
+    {
+      "id": "haiku-low",
+      "provider": "claude-subscription",
+      "model": "claude-haiku-5-5",
+      "family": "anthropic-claude-5.5",
+      "base_url": "https://subscription.invalid",
+      "key_env": "",
+      "context": 262144,
+      "temperature": 0.2,
+      "revision": "mutable-subscription-alias",
+      "think": false,
+      "effort": "low",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "0000-frontier2-sqlmini-cal1-solo-haiku-low",
+      "task": "frontier2-sqlmini-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0001-frontier2-rrule-cal1-solo-haiku-low",
+      "task": "frontier2-rrule-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0002-frontier2-perft-cal1-solo-haiku-low",
+      "task": "frontier2-perft-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    },
+    {
+      "id": "0003-frontier2-hm-cal1-solo-haiku-low",
+      "task": "frontier2-hm-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "solo-haiku-low",
+      "planner": "haiku-low",
+      "coder": "haiku-low"
+    }
+  ],
+  "task_hashes": {
+    "frontier2-sqlmini-cal1": "0ecf1c8e45bff0e64aba89f1df1ec8e74bd3c1e64638fa11eab3aa2de4613fdc",
+    "frontier2-rrule-cal1": "5b356900beb2dd9b0e641690e15df3a547eeccdf6fb6fef4b5c1050dbc09d04e",
+    "frontier2-perft-cal1": "5b118a8ddc9178e0dc171f03abd0c0857c3f3ab59044e906c540f805b6d5d84e",
+    "frontier2-hm-cal1": "4e84756646f6cb85a552b654349de2c9f6a2ba9cc2e0f8d88dc859c03d5c5c12"
+  },
+  "runtime": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\nothink-278da185ab40",
+  "database": "%LOCALAPPDATA%\\AI4SWE\\campaigns\\nothink-278da185ab40\\state.sqlite3",
+  "deadline": "2026-12-09T17:00:00+00:00",
+  "initial_start": "2026-12-07T11:26:44.616900+00:00",
+  "initial_end": "2026-12-07T19:26:44.616900+00:00",
+  "daily_window": "03:00-11:00 America/New_York",
+  "repeats": 1,
+  "max_parallel_calls": 1,
+  "max_parallel_per_provider": 1,
+  "max_workflow_tokens": 1100000,
+  "max_workflow_active_seconds": 3300,
+  "daily_tokens_per_provider": 6000000,
+  "campaign_tokens_per_provider": 8000000,
+  "daily_requests_per_provider": 100,
+  "campaign_requests_per_provider": 300,
+  "quota_ceiling": 80,
+  "quota_poll_seconds": 1800,
+  "billing": "subscription-only",
+  "memory": "off; fresh invocation per stage; own trial plan only",
+  "pipeline": "exactly plan then code; solo uses same model/effort for both; no repair/resampling",
+  "scope": "coding only; full six-by-six plan/code factorial including same-model effort controls; mutable-alias native-CLI experiment",
+  "unknown_policy": "never replay; retain full reservation; verified unit cleanup then 1h cooldown on first transport uncertainty, second requires attention",
+  "armed": false,
+  "tier": "haiku-probe-nothink",
+  "task_suite": "compact-frontier-2",
+  "output": {
+    "plan": 8192,
+    "code": 128000
+  },
+  "thinking": "off",
+  "plan_chars": 4000,
+  "families": [
+    "sqlmini",
+    "rrule",
+    "perft",
+    "hm"
+  ],
+  "band": "probe",
+  "native_seconds": 2700,
+  "call_lead_seconds": 3000,
+  "campaign_requests_by_provider": {
+    "codex-subscription": 0,
+    "google-subscription": 0,
+    "claude-subscription": 40
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 0,
+    "google-subscription": 0,
+    "claude-subscription": 5000000
+  },
+  "operator_pause": "a PAUSE-<provider> file in the campaign folder stops new calls for that provider",
+  "plan_hash": "795c6e116cb92d2176738ae35c248ea7d3c7937a3bf749e0d8920db0c4a454b6"
+}

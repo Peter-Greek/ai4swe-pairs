@@ -1,0 +1,14 @@
+{"synthetic": true, "count": 1, "total": 5, "task": "b3-allocation-cal1", "success": false, "error": null}
+{"synthetic": true, "count": 2, "total": 5, "task": "b3-expenses-cal1", "success": false, "error": null}
+{"synthetic": true, "count": 3, "total": 5, "task": "b3-access-cal1", "success": false, "error": null}
+{"synthetic": true, "count": 4, "total": 5, "task": "b3-rota-cal1", "success": false, "error": null}
+{"synthetic": true, "count": 5, "total": 5, "task": "b3-claims-cal1", "success": false, "error": null}
+{
+  "synthetic": true,
+  "solver": "wrong",
+  "passed": true,
+  "completed": 5,
+  "successes": 0,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\browser-frontier-tier-20261207\\readiness\\self-test-wrong"
+}

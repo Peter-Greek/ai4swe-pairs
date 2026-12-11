@@ -1,0 +1,47 @@
+{
+  "values": {
+    "region": "North",
+    "columns": [
+      "Units",
+      "Unit price",
+      "Revenue"
+    ],
+    "total": [
+      "Include total row"
+    ],
+    "formats": [
+      "CSV",
+      "Text"
+    ],
+    "filename": "north-dec-21",
+    "checked": "2057"
+  },
+  "events": [
+    {
+      "action": "export",
+      "values": {
+        "region": "North",
+        "columns": [
+          "Units",
+          "Unit price",
+          "Revenue"
+        ],
+        "total": [
+          "Include total row"
+        ],
+        "formats": [
+          "CSV",
+          "Text"
+        ],
+        "filename": "north-dec-21",
+        "checked": "2057"
+      },
+      "number": 1,
+      "artifacts": {
+        "north-dec-21.csv": "Units,Unit price,Revenue\n21,40,840\n28,34,952\n17,10,170\n19,5,95\n85,,2057\n",
+        "north-dec-21.txt": "Units | Unit price | Revenue\n21 | 40 | 840\n28 | 34 | 952\n17 | 10 | 170\n19 | 5 | 95\n85 |  | 2057\n"
+      }
+    }
+  ],
+  "data_sha256": "8f92ee5d8936fd5419668635854f1839eba4e0cbdff254792ba4f1392df06950"
+}

@@ -32,7 +32,15 @@ controller.lock
 /extracted/
 /fuel.json
 /regrade*.json
-experiments/
+
+# Run archives unpacked from the committed .tar.gz files (see README)
+experiments/**/runs/
+experiments/**/pilot/
+experiments/**/readiness/self-test*/
+experiments/**/frozen-sources/*/
+
+# Local agent settings of the author's machine
+.claude/
 
 # LaTeX build artifacts (report/)
 report/*.aux

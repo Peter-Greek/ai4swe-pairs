@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ai4swe"
 version = "0.1.0"
-description = "Planner/coder pairs versus solo LLM configurations: compact plan/code campaign harness and data (CSCI 680, W&M, Fall 2026)"
+description = "Leader/worker LLM pairs versus solo models on coding and browser tasks: harness and data (CSCI 680, W&M, Fall 2026)"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Panagiotis Hairatidis" }]
@@ -17,6 +17,8 @@ dependencies = ["tzdata==2026.6", "psutil==7.2.2"]
 sandbox = ["wasmtime==50.0.1", "pywin32==312; sys_platform == 'win32'"]
 # Only for preparing the Ubuntu account VM used by live campaigns.
 vm = ["pycdlib==1.14.0", "passlib==1.7.4", "pywin32==312; sys_platform == 'win32'"]
+# Only for the real-browser and native-desktop fixture checks (pytest -m integration).
+tools = ["playwright>=1.49,<2", "pywinauto>=0.6.9,<0.7; sys_platform == 'win32'"]
 dev = ["pytest==9.2.0", "ruff==0.17.4"]
 
 [project.scripts]
@@ -30,8 +32,10 @@ ai4swe = ["assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not integration'"
 markers = [
     "wasi: needs the prepared read-only WASI sandbox (python -m ai4swe sandbox prepare); skipped otherwise",
+    "integration: real browser and native desktop fixture checks (needs the tools extra); deselected by default",
 ]
 
 [tool.ruff]

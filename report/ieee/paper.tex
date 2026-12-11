@@ -1,0 +1,455 @@
+\documentclass[conference,10pt]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+
+\definecolor{wmgreen}{HTML}{115740}
+\newcommand{\pp}{\,pp}
+\newcommand{\ci}[2]{[$#1$, $#2$]}
+\newcommand{\repo}{\url{https://github.com/Peter-Greek/ai4swe-pairs}}
+
+\begin{document}
+
+\title{Does a Second Model Help? Leader/Worker\\LLM Pairs on Coding and Browser Tasks}
+
+\author{\IEEEauthorblockN{Panagiotis Hairatidis}
+\IEEEauthorblockA{Department of Computer Science, William \& Mary\\
+Williamsburg, VA, USA\\
+pjhairatidis@wm.edu}}
+
+\maketitle
+
+\begin{abstract}
+Agent frameworks often split work between a leader model that plans or directs and a worker model that writes
+code or operates a browser. I tested whether such a pair does better than the worker alone when both get the
+same task, limits and grader. I built a harness that runs three vendors' command-line agents (Codex, Claude
+Code and Antigravity) in an isolated virtual machine, grades code in a WebAssembly sandbox and grades browser
+work from a site's saved state. Over ten campaigns between November 24 and December 8, 2026 it ran 1,696
+workflows and counted 92.0 million tokens. Seven designs were pre-registered by hash before their first call.
+Pairs of small models matched but did not beat the worker alone: the pre-registered coding estimate was
+$+1.9$\pp{} (95\% CI \ci{-3.2}{+7.4}) and the pooled coding and browser estimate was $0.0$\pp{}
+\ci{-4.6}{+4.7}. On browser forms, pairs were worse ($-8.3$\pp). The choice of coder explained up to 77\% of
+the variance in success between model combinations, against 4--17\% for the planner. A single direct coding
+call was as accurate as plan-then-code at about half the tokens. A strong leader (Claude Opus 5.5) helped only
+in one hard SQL task family ($+25.0$\pp{} \ci{+8.3}{+33.3}, 4 instances), and plans from small models helped
+there as much. Two harder browser designs could not be made hard enough for the fast models to fail.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, multi-agent systems, code generation, web agents, empirical evaluation, pre-registration
+\end{IEEEkeywords}
+
+% ------------------------------------------------------------------------------------------------
+\section{Introduction}
+Multi-agent coding frameworks separate planning from implementation and assign each role to a
+model~\cite{autogen,metagpt,chatdev,agentcoder,mapcoder}. Web-agent systems do the same with a
+director and an executor~\cite{webarena,mind2web}. A second model costs tokens, time and failure modes of its
+own~\cite{mastfail}, and accuracy-only leaderboards hide those costs~\cite{agentsmatter}. Whether the second
+model pays for itself is rarely tested against the obvious baseline: the worker model alone, with the same
+task, limits and grader.
+
+My proposal asked whether fixed leader/worker pairs improve performance or cost compared with each model
+working alone, and whether reversing the roles changes the result. This report answers those questions for
+coding and for semantic browser tasks with four hosted models (Fig.~\ref{fig:concept}). It asks:
+
+\begin{itemize}
+\item \textbf{RQ1 (pairing).} Does a leader/worker pair of small models succeed more often than the worker
+alone, and at what cost?
+\item \textbf{RQ2 (roles).} Does it matter which model leads and which one works?
+\item \textbf{RQ3 (planning).} Does a planning stage help at all compared with one direct call?
+\item \textbf{RQ4 (strong leader).} Does a much stronger leader (Opus) help small workers, in particular on
+tasks they usually fail?
+\end{itemize}
+
+The contributions are (1) a reproducible harness that runs subscription CLIs in isolation, counts every token
+and never runs model-written code on the host; (2) seven pre-registered designs and 1,696 graded workflows;
+(3) a screening procedure that looks for tasks with real headroom before measuring a strong leader; and
+(4) the finding, consistent across campaigns, that a second model rarely helps and the choice of worker
+matters most.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1-concept.pdf}
+\caption{The comparison behind every result. A solo workflow and a leader/worker workflow get the same task,
+the same limits and the same automatic grader. A difference in outcome can only come from the second model.}
+\label{fig:concept}
+\end{figure*}
+
+% ------------------------------------------------------------------------------------------------
+\section{Related Work}
+AutoGen~\cite{autogen}, MetaGPT~\cite{metagpt} and ChatDev~\cite{chatdev} organize several model instances
+into roles such as product manager, architect and engineer. AgentCoder~\cite{agentcoder} and
+MapCoder~\cite{mapcoder} split code generation into planning, coding and testing agents, and
+self-planning~\cite{selfplanning} shows that asking one model to plan first can help. These studies usually
+compare a multi-agent system with a weaker single-model prompt, not with the same worker under a matched
+budget. Kapoor et al.~\cite{agentsmatter} argue that agent evaluations must report cost and variance, and
+Cemri et al.~\cite{mastfail} catalogue the ways multi-agent systems fail. For browser agents,
+WebArena~\cite{webarena} and Mind2Web~\cite{mind2web} provide realistic sites and tasks. My study differs in
+holding the worker fixed, in pre-registering its decisions, and in charging the leader's tokens to the pair.
+
+% ------------------------------------------------------------------------------------------------
+\section{The Harness}
+Fig.~\ref{fig:harness} shows the pipeline. The Python package \texttt{ai4swe} freezes a campaign plan (tasks,
+conditions, limits, run order and a hash of the source code) and stores it with its SHA-256. A durable SQLite
+queue runs the plan inside daily time windows. It enforces per-provider request and token caps, reads each
+account's usage gauge, pauses a provider when its quota is low and runs unattended in a hidden background
+process. No language model supervises the queue.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2-harness.pdf}
+\caption{Harness architecture. Each model call runs through the vendor's own CLI inside an Ubuntu VM. Code is
+graded in a WebAssembly sandbox and browser work is graded from the site's saved state. Every token is
+recorded in a ledger before analysis.}
+\label{fig:harness}
+\end{figure*}
+
+\paragraph*{Models and CLIs} Each call goes through the vendor's command-line agent, paid only by a flat-rate
+subscription: GPT-6 Luna through Codex CLI, Claude Haiku 5.5 and Claude Opus 5.5 through Claude Code, and
+Gemini 4 Hydrogen through Antigravity CLI. Luna, Haiku and Hydrogen are the small, fast tier of each vendor.
+Opus, the strongest model I had access to, was added on December 4 as a leader and as a solo reference. The
+CLIs run in an accelerated Ubuntu 24.04 VM. Every call gets a fresh home directory, memory and session resume
+are off, and the CLIs' own file, shell, browser and MCP tools are disabled. The full task travels in the prompt.
+
+\paragraph*{Coding protocol} A coding workflow has two stages. The planner receives the contract, the starting
+module and public examples and returns a plan with no code (at most 1,200 characters, later 4,000). The coder
+receives the same packet plus the plan and returns the complete module as JSON. In a \emph{solo} workflow
+one model does both stages; a \emph{direct} workflow is the coding stage alone. The controller grades the
+module with public and private checks in CPython compiled to WASI under Wasmtime, with read-only mounts, no
+network, a memory limit and a fixed instruction budget. There is no repair loop and no resampling.
+
+\paragraph*{Browser protocol} Browser tasks run on a synthetic multi-page business site inside a fresh action
+VM with no internet. Chromium renders the page on a virtual display, but the model sees a semantic view: the
+page text and up to 120 labelled controls. It acts with three JSON actions (observe, click and fill) that name
+a control by its ID. In a pair, the leader sends instructions, the worker acts and reports what it saw, and the
+leader decides when the task is done. An oracle on the host reads the site's saved state and checks every
+required field.
+
+\paragraph*{Accounting and safety} Usage counters are read for every native turn. A call that ends without
+counters is never replayed and keeps its full reserved charge, and an unexplained change to the source code
+stops collection. Model-written code never runs on the host. The final offline suite (mocked transports, crash
+recovery, accounting, grading and campaign tools) passed 869 tests after the last campaign ended.
+
+% ------------------------------------------------------------------------------------------------
+\section{Study Design}
+Table~\ref{tab:campaigns} lists the ten campaigns and Fig.~\ref{fig:timeline} shows their order. Each campaign
+answered a question that the previous one left open.
+
+\begin{table*}[t]
+\centering
+\caption{The ten campaigns. C = coding, B = browser. A workflow (Wf.) is one task instance under one condition;
+valid excludes workflows lost to infrastructure. Tokens are known tokens over all calls.}
+\label{tab:campaigns}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{tab-campaigns.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3-timeline.pdf}
+\caption{Campaign timeline with the outcome of each. The first three coding tiers and the browser measurement
+used small models only; the later campaigns added Opus as a leader and looked for harder tasks.}
+\label{fig:timeline}
+\end{figure*}
+
+\paragraph*{Coding tasks} Every coding task is one Python module with a written contract that uses only the
+standard library. The \emph{repair} tier gives modules with planted bugs from four families (portfolio
+selection, coupon routing, an idempotent ledger and package resolution). It was near ceiling, so the
+\emph{implementation} tier starts the same families from empty stubs. The \emph{mid} tier adds four new
+families (an expression calculator, timed inventory holds, text justification and an LFU cache). The
+\emph{Opus-planner} tier reruns the implementation families on fresh seeds with the compute budget stated in
+the contract. The two \emph{frontier} tiers add eleven hard families: regular-expression counting, interval
+cover, transit routing, polynomial normal forms, a spreadsheet engine and cron schedules in the first; a SQL
+engine (sqlmini), iCalendar recurrence rules, chess move counting and Hindley-Milner type inference in the
+second, plus the spreadsheet engine on new seeds. Expected outputs come from oracles that were checked against
+independent references on thousands of generated cases.
+
+\paragraph*{Browser tasks} UI-2 has four form families (invoices, a shop, a calendar and tickets) with four
+instances each. The two frontier designs use five back-office families (expense claims, stock allocation,
+access review, a staff rota and insurance claims). UI-4 made each family harder in three ways at once: about
+half again as many records, more interacting rules, and binding rules stated only on the site's own pages,
+some of them replaced by later amendments.
+
+\paragraph*{Conditions} The first two tiers used the full $6\times6$ planner-by-coder grid of the three small
+models at low and medium effort (36 conditions). Later tiers used low effort. The mid tier added direct
+workflows and repeated solos as a noise floor. UI-2 compared Hydrogen and Haiku solos with pairs led by Luna or,
+in an exploratory arm, by Opus. The Opus-planner tier ran 16 conditions per instance: three solos, three
+Opus-planned pairs, three direct workflows, six small cross-model pairs and one Opus solo.
+
+\paragraph*{Metrics and analysis} A workflow \emph{succeeds} only if every public and private check passes
+within its limits. Wrong output, an exhausted output allowance, malformed JSON and missing usage are all
+failures; workflows lost to infrastructure are missing, not failures. I also report known tokens and active
+seconds. Flat-rate subscriptions make per-call dollar cost unattributable, so tokens and time stand in for
+cost. Contrasts compare workflows on the same task instance with the same worker. The task instance is the
+independent unit, and intervals are percentile bootstrap intervals over instances (4,000 resamples, stratified
+by tier when pooled~\cite{efron}). Each pre-registration fixed a primary contrast and two rules with a
+$\pm10$\pp{} margin: a \emph{benefit} needs a 95\% interval above zero, and \emph{no useful benefit} holds if
+the one-sided 95\% upper bound is below $+10$\pp. Equivalence uses two one-sided tests~\cite{lakens}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4-frontier-method.pdf}
+\caption{The frontier procedure. A screen on separate calibration instances sorts task families into bands
+with a rule fixed in advance; only families in a band are measured. Three of the four screens found no family
+in either band.}
+\label{fig:frontier}
+\end{figure*}
+
+\paragraph*{Frontier procedure} After the first three tiers, the professor and I wanted tasks on which the fast
+models fail more than half the time but Opus still succeeds, so that a strong leader has room to help.
+Fig.~\ref{fig:frontier} shows the procedure. A screen ran every fast model and Opus alone on three calibration
+instances per family. A pre-registered band rule then dropped families that were too easy or that Opus also
+failed, and assigned the rest to a medium or hard band. Only banded families went on to a measurement on four
+new instances, comparing Opus-led pairs with the worker alone.
+
+% ------------------------------------------------------------------------------------------------
+\section{Results}
+Of the 1,678 valid workflows, 1,435 passed (85.5\%). Fig.~\ref{fig:forest} collects the main contrasts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5-forest.pdf}
+\caption{Pair success minus the worker's solo success, with 95\% bootstrap intervals over task instances. The
+shaded band is the pre-registered $\pm10$\pp{} margin. Only one estimate lies clearly above zero, and it rests
+on four instances of one family.}
+\label{fig:forest}
+\end{figure*}
+
+\subsection{RQ1: small-model pairs match the worker alone}
+In the three coding tiers, cross-model pairs passed 90.6\% of workflows and solos 90.5\%. The pre-registered
+primary contrast, pooled over 36 instances, was $+1.9$\pp{} \ci{-3.2}{+7.4}. Its one-sided upper bound of
+$+6.5$\pp{} rules out a benefit of 10\pp{} or more, and its 90\% interval \ci{-2.3}{+6.5} lies inside the
+margin, so pairs and solos are equivalent within $\pm10$\pp. Pairs cost about the same as solos (median
+17.6K vs.\ 20.9K tokens in the mid tier) because a solo also writes a plan. The same contrast on the harder
+Opus-tier tasks was $-2.1$\pp{} \ci{-7.3}{+4.2}.
+
+Browser pairs were worse. The pre-registered UI-2 contrast was $-8.3$\pp{} \ci{-18.8}{0.0}, with a one-sided
+upper bound of $-2.1$\pp. No instance had a pair better than its solo. Most of the loss came from the leader:
+in three of the four failed Luna-led Hydrogen workflows, Luna closed the task without delegating, saying it
+could not use a browser. Haiku's solo passed 16 of 16, so the Haiku contrasts were at ceiling. Pooled over
+coding and browser (52 instances), small-model pairs differed from solos by $0.0$\pp{} \ci{-4.6}{+4.7}.
+
+\subsection{RQ2: the worker matters, the leader barely does}
+On each $6\times6$ grid I split the variance in cell success into coder, planner and residual parts
+(Fig.~\ref{fig:roles}). In the repair tier the coder explained 77\% and the planner 4\%; in the
+implementation tier the split was 36\% and 17\%, with 47\% residual from eight workflows per cell. The clearest
+case is Hydrogen at medium effort. It passed 72.2\% of repair workflows as coder but 94.4\% as planner, and all
+20 of its repair failures were truncations at the output allowance. Replacing the coder's own plan with
+another model's plan changed success by $+0.7$\pp{} \ci{-1.9}{+3.1}. Reversing the roles of a cross-model
+pair moved success by 11.8\pp{} (repair) and 13.5\pp{} (implementation), but reversal also swaps the coder, so
+this mostly reflects which model writes the code. Medium-effort planners did slightly better than low-effort
+ones ($+2.8$\pp{} \ci{+0.6}{+5.0}); this contrast was exploratory and I treat it as tentative.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig7-roles.pdf}
+\caption{Share of the variance in success between the 36 model combinations of a tier that is explained by
+the coder, the planner and neither.}
+\label{fig:roles}
+\end{figure}
+
+\subsection{RQ3: planning adds cost more often than accuracy}
+In the mid tier, direct workflows passed 48 of 48 using about half the tokens and 37\% less time than solo
+plan-then-code workflows (Fig.~\ref{fig:midcost}). Solo and pair workflows each passed 97.9\%. Re-running an
+identical solo moved success by $-2.1$\pp, so most differences between conditions in this tier were within run
+noise. In the hardest measured family (sqlmini), Haiku also passed 4 of 4 directly against 2 of 4 when it
+wrote its own plan first.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig8-mid-cost.pdf}
+\caption{Mid tier, low effort: success and median cost per workflow ($n=48$ per condition, 96 for pairs). A
+single direct call was as accurate at about half the tokens.}
+\label{fig:midcost}
+\end{figure}
+
+\subsection{RQ4: a strong leader helped only on one narrow task}
+On the Opus-planner tier, Opus plans changed small coders' success by $-4.2$\pp{} \ci{-14.6}{+6.2}, which
+rules out a useful benefit. The fast models already passed 44 of 48 solo workflows, so there was little room to
+help (Fig.~\ref{fig:headroom}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6-headroom.pdf}
+\caption{Solo success of the fast models (pooled) and of Opus in each campaign. Only coding frontier 2 pushed
+the fast models below the 50\% target, and only before Haiku's output allowance was raised.}
+\label{fig:headroom}
+\end{figure}
+
+The four frontier screens tried to create that room. In coding frontier 1 the fast models passed 38 of 51
+solos and both bands were empty; every Haiku failure was the 8,192-token output allowance. Frontier 2 raised the
+code allowance to 16,384 tokens and changed the families. Its screen passed 42 of 105 workflows; Luna passed 0
+of 14 solos, and 27 of Haiku's 29 coding calls stopped at the allowance. A probe passed 6 of 8 Haiku workflows at
+128K tokens, so I recorded an amendment, re-screened Haiku at 128K (14 of 15 passed) and recomputed the bands.
+Only sqlmini landed in a band (medium).
+
+On four new sqlmini instances, Opus plans raised success over the worker alone by $+25.0$\pp{}
+\ci{+8.3}{+33.3}: $+50$\pp{} for Hydrogen, $+25$\pp{} for Haiku and 0 for Luna, which failed every sqlmini
+workflow (Fig.~\ref{fig:frontier2}). This is the only benefit in the study. It is not specific to Opus: plans
+from the other small models did as well (Opus minus small-model plans $-8.3$\pp{} \ci{-33}{+17}), and Haiku with
+no plan at all passed 4 of 4. The result shows that some plan helped two coders on this family; it does not show
+that a stronger leader is worth paying for.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig9-frontier2.pdf}
+\caption{Coding frontier 2 measurement (sqlmini). Each dot is one workflow; filled dots passed. Plans from
+another small model helped as much as Opus plans.}
+\label{fig:frontier2}
+\end{figure}
+
+The browser frontier was never reached. In UI-3, Hydrogen passed 15 of 15 screen workflows, Haiku 14 of 15
+and Opus 15 of 15, so every family was too easy. UI-4 roughly doubled the work per workflow (22.1M Claude
+tokens for 30 workflows against 8.9M in UI-3), yet Haiku and Opus again passed 15 of 15 and Hydrogen passed 4 of
+its 6 valid workflows. Nine Hydrogen workflows were lost when the Google account ran out of quota, but every
+family already had at least three fast passes, so no outcome of the missing runs could have put a family in a
+band. As pre-registered, no measurement followed.
+
+\subsection{Failures and cost}
+Fig.~\ref{fig:failures} breaks graded failures down by cause. In the first three tiers, 54 of 85 failures were
+wrong answers and 25 were truncations at the output allowance. In frontier 2's screen, half of all failures were
+truncations. Allowances that were reasonable for one model were too small for another, so a single harness
+constant changed the ranking of models. The ten campaigns used 92.0M known tokens in all. A browser workflow
+used about 335K tokens on average against 23K for a coding workflow, because every observation resends the
+page text.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig10-failures.pdf}
+\caption{Graded failures by cause in each coding campaign (workflows lost to infrastructure excluded). Output
+truncation was a leading cause until the allowance was raised.}
+\label{fig:failures}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\section{Discussion}
+For a team deciding how to deploy coding or browser agents, the results suggest four practical rules.
+First, do not add a second model by default: across 52 pre-registered instances a small-model pair did no
+better than its worker, and in the browser it was worse because a leader can refuse or misdirect. Second,
+spend the budget on choosing the worker. The coder's identity explained several times more variance than the
+planner's, and the same model could be a good planner and a poor coder. Third, set output allowances per model
+and report them with results. Truncation, not reasoning, caused a large share of failures, and raising Haiku's
+allowance changed a whole campaign's band assignment. Fourth, try a direct call before a pipeline: on routine
+tasks a plan doubled the tokens without raising success.
+
+A strong leader is not useless, but its benefit was narrow. It appeared on one family of four instances where
+the workers failed often and where any written plan helped. The broader lesson is that headroom is the
+limiting factor. On most tasks the fast models were already near the ceiling, so no leader could help. Making
+browser tasks hard for these models proved difficult: tripling the rules and records in UI-4 doubled the cost
+without causing failures. Harder browser tasks for current models probably need visual grounding, longer
+horizons or noisy real sites rather than more business rules.
+
+The study does not show that pairing is harmful in general. It shows that, with a fixed protocol and a matched
+budget, the second model added cost and failure modes without adding measurable accuracy.
+
+% ------------------------------------------------------------------------------------------------
+\section{Threats to Validity}
+\paragraph*{Internal validity} I measure model-plus-CLI configurations, not raw models. Each CLI adds its own
+system instructions and formatting turns. The model names are mutable subscription aliases, and the CLIs
+control sampling and caching; temperature and seed are not exposed. I fixed CLI executables by hash within
+each campaign, used fresh homes and kept memory off, but providers may have changed models between campaigns.
+Output allowances changed between tiers (6,144, 8,192 and 16,384 tokens, and 128K for Haiku after the frontier 2
+amendment), so tiers are not directly comparable. The first two tiers were analyzed before I wrote the first
+pre-registration, so only the later campaigns are prospective. The frontier 2 amendment and re-screen were
+recorded before any measurement call, but they were a response to screen data.
+
+\paragraph*{Construct validity} Hidden tests can miss semantic errors~\cite{evalplus}; I reduced this risk with
+oracles checked against independent references, but coverage is finite. Fixed instruction budgets and output
+allowances penalize slow or verbose but otherwise correct code, so they partly measure the harness. Tokens are
+not dollars: tokenizers, caching and effort levels differ across vendors. A plan of bounded length with no
+feedback, and a browser leader that cannot act itself, are narrow forms of collaboration. The browser tasks
+test a semantic agent that reads page text and control labels; they do not test screenshot-based computer use.
+
+\paragraph*{External validity} The tasks are single-module Python problems and synthetic business sites, not
+repository-scale issues~\cite{swebench} or real websites~\cite{webarena}. The study covers four models from three
+vendors, mostly at low effort. The frontier families, their oracles and references were written with the help
+of a Claude Opus model, the same family as one of the subjects, which could make them easier or harder for
+Claude models in ways I cannot measure.
+
+\paragraph*{Conclusion validity} There are few independent units (4 to 36 instances per contrast), and I
+report many secondary contrasts without correcting for multiplicity, so an isolated interval that excludes zero
+may be a false positive. The one benefit rests on four instances selected by a screen, which invites
+regression toward the mean. Ceiling effects compress differences, and bootstrap intervals with few clusters can
+under-cover. Nine UI-4 workflows were lost to an exhausted quota; the band result does not depend on them, but
+the Hydrogen rate there is less precise.
+
+% ------------------------------------------------------------------------------------------------
+\section{Conclusion and Reproducibility}
+Across 1,696 sandboxed workflows in ten campaigns, fixed leader/worker pairs of hosted models matched but did
+not beat the worker alone, browser pairs were worse, the worker's identity mattered far more than the
+leader's, and a direct call was often the cheapest correct option. A strong leader helped on one hard task
+family, and small-model plans helped there as much. Future work should test leaders that receive test feedback
+and can iterate, harder browser tasks with visual input, and repository-scale coding tasks.
+
+\emph{Repository:} \repo. It contains the harness, prompts, task generators, oracles and references, every
+pre-registration with its hash, per-workflow results with model outputs, the campaign tools, and the analysis,
+figure and report sources. A clean clone installs with pip and runs the offline test suite
+(\texttt{python -m pytest}) without model access. From the committed results it regenerates the analyses of
+the first four coding tiers and of the three browser campaigns (after unpacking their run archives), and it
+rebuilds every figure from the report's numbers file. The frontier coding analyses and the pooled coding and
+browser estimate also read raw CLI logs or queue databases that are not published, so their committed outputs
+are kept as produced. Live campaigns additionally need the VM image and signed-in CLIs.
+
+\section*{AI Disclosure}
+This project studies AI models, and AI tools also helped build it. Claude Code (Anthropic) with Claude Opus 5.5,
+signed in through my William \& Mary account, wrote most of the harness code, campaign tools, analysis scripts
+and figures under my direction, and helped draft this report; OpenAI Codex helped build the early harness. I
+reviewed the designs, made every decision recorded in the pre-registrations, and checked every number against
+the stored analysis outputs. My prompts to the assistant were plain task requests, for example ``let's design
+harder browser use also and get that going just the same'' (which started UI-3) and ``create a 2-5 page report
+on the findings \ldots{} then write up the final report'' (which started this document); the session logs are
+kept with the project. The models under study (GPT-6 Luna, Claude Haiku 5.5, Gemini 4 Hydrogen and Claude
+Opus 5.5) and their CLIs are listed in Section~III. The exact experiment prompts are in the repository: the
+coding plan and code prompts in \texttt{src/ai4swe/compact\_protocol.py} and the browser leader and worker
+prompts in \texttt{src/ai4swe/prompts.py}.
+
+\begin{thebibliography}{14}
+\bibitem{autogen}
+Q.~Wu \emph{et al.}, ``AutoGen: Enabling next-gen LLM applications via multi-agent conversation,''
+arXiv:2308.08155, 2023.
+\bibitem{metagpt}
+S.~Hong \emph{et al.}, ``MetaGPT: Meta programming for a multi-agent collaborative framework,'' in
+\emph{Proc. ICLR}, 2024.
+\bibitem{chatdev}
+C.~Qian \emph{et al.}, ``ChatDev: Communicative agents for software development,'' in \emph{Proc. ACL}, 2024.
+\bibitem{agentcoder}
+D.~Huang \emph{et al.}, ``AgentCoder: Multi-agent-based code generation with iterative testing and
+optimisation,'' arXiv:2312.13010, 2023.
+\bibitem{mapcoder}
+M.~A. Islam, M.~E. Ali, and M.~R. Parvez, ``MapCoder: Multi-agent code generation for competitive problem
+solving,'' in \emph{Proc. ACL}, 2024.
+\bibitem{selfplanning}
+X.~Jiang \emph{et al.}, ``Self-planning code generation with large language models,'' \emph{ACM Trans. Softw.
+Eng. Methodol.}, 2024.
+\bibitem{webarena}
+S.~Zhou \emph{et al.}, ``WebArena: A realistic web environment for building autonomous agents,'' in
+\emph{Proc. ICLR}, 2024.
+\bibitem{mind2web}
+X.~Deng \emph{et al.}, ``Mind2Web: Towards a generalist agent for the web,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{agentsmatter}
+S.~Kapoor \emph{et al.}, ``AI agents that matter,'' arXiv:2407.01502, 2024.
+\bibitem{mastfail}
+M.~Cemri \emph{et al.}, ``Why do multi-agent LLM systems fail?'' arXiv:2503.13657, 2025.
+\bibitem{lakens}
+D.~Lakens, ``Equivalence tests: A practical primer for t tests, correlations, and meta-analyses,''
+\emph{Social Psychological and Personality Science}, vol.~8, no.~4, pp.~355--362, 2017.
+\bibitem{efron}
+B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}. New York: Chapman \& Hall, 1993.
+\bibitem{evalplus}
+J.~Liu \emph{et al.}, ``Is your code generated by ChatGPT really correct? Rigorous evaluation of large
+language models for code generation,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{swebench}
+C.~E. Jimenez \emph{et al.}, ``SWE-bench: Can language models resolve real-world GitHub issues?'' in
+\emph{Proc. ICLR}, 2024.
+\end{thebibliography}
+
+\end{document}

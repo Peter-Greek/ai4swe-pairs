@@ -1,0 +1,151 @@
+regexcount r2 public                 3/3 fuel=1.17e9 wall=0.7s
+regexcount r2 syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r2 seeded-small-n         30/30 fuel=1.26e9 wall=0.7s
+regexcount r2 huge-n                 6/6 fuel=1.40e9 wall=0.7s
+regexcount r3 public                 3/3 fuel=1.17e9 wall=0.7s
+regexcount r3 syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r3 seeded-small-n         30/30 fuel=1.25e9 wall=0.7s
+regexcount r3 huge-n                 6/6 fuel=1.31e9 wall=0.7s
+regexcount r4 public                 3/3 fuel=1.17e9 wall=0.7s
+regexcount r4 syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r4 seeded-small-n         30/30 fuel=1.23e9 wall=0.7s
+regexcount r4 huge-n                 6/6 fuel=1.26e9 wall=0.7s
+regexcount r5 public                 3/3 fuel=1.17e9 wall=0.8s
+regexcount r5 syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r5 seeded-small-n         30/30 fuel=1.24e9 wall=0.7s
+regexcount r5 huge-n                 6/6 fuel=1.27e9 wall=0.8s
+regexcount r6 public                 3/3 fuel=1.17e9 wall=0.7s
+regexcount r6 syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r6 seeded-small-n         30/30 fuel=1.24e9 wall=0.8s
+regexcount r6 huge-n                 6/6 fuel=1.39e9 wall=0.8s
+kcover     r2 public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r2 structure-rules        15/15 fuel=1.18e9 wall=0.7s
+kcover     r2 seeded-mixed           24/24 fuel=1.25e9 wall=0.7s
+kcover     r2 holdout-scale          2/2 fuel=1.39e9 wall=0.7s
+kcover     r3 public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r3 structure-rules        15/15 fuel=1.18e9 wall=0.7s
+kcover     r3 seeded-mixed           24/24 fuel=1.25e9 wall=0.7s
+kcover     r3 holdout-scale          2/2 fuel=1.39e9 wall=0.7s
+kcover     r4 public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r4 structure-rules        15/15 fuel=1.18e9 wall=0.7s
+kcover     r4 seeded-mixed           24/24 fuel=1.24e9 wall=0.7s
+kcover     r4 holdout-scale          2/2 fuel=1.39e9 wall=0.7s
+kcover     r5 public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r5 structure-rules        15/15 fuel=1.18e9 wall=0.7s
+kcover     r5 seeded-mixed           24/24 fuel=1.25e9 wall=0.8s
+kcover     r5 holdout-scale          2/2 fuel=1.39e9 wall=0.8s
+kcover     r6 public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r6 structure-rules        15/15 fuel=1.18e9 wall=0.8s
+kcover     r6 seeded-mixed           24/24 fuel=1.25e9 wall=0.8s
+kcover     r6 holdout-scale          2/2 fuel=1.39e9 wall=0.8s
+transit    r2 public                 3/3 fuel=1.13e9 wall=0.8s
+transit    r2 journey-rules          14/14 fuel=1.14e9 wall=0.8s
+transit    r2 seeded-networks        24/24 fuel=1.16e9 wall=0.8s
+transit    r2 holdout-scale          2/2 fuel=1.29e9 wall=0.8s
+transit    r3 public                 3/3 fuel=1.13e9 wall=0.7s
+transit    r3 journey-rules          14/14 fuel=1.14e9 wall=0.7s
+transit    r3 seeded-networks        24/24 fuel=1.15e9 wall=0.7s
+transit    r3 holdout-scale          2/2 fuel=1.29e9 wall=0.7s
+transit    r4 public                 3/3 fuel=1.13e9 wall=0.7s
+transit    r4 journey-rules          14/14 fuel=1.14e9 wall=0.7s
+transit    r4 seeded-networks        24/24 fuel=1.16e9 wall=0.7s
+transit    r4 holdout-scale          2/2 fuel=1.29e9 wall=0.8s
+transit    r5 public                 3/3 fuel=1.13e9 wall=0.7s
+transit    r5 journey-rules          14/14 fuel=1.14e9 wall=0.7s
+transit    r5 seeded-networks        24/24 fuel=1.15e9 wall=0.7s
+transit    r5 holdout-scale          2/2 fuel=1.28e9 wall=0.7s
+transit    r6 public                 3/3 fuel=1.13e9 wall=0.7s
+transit    r6 journey-rules          14/14 fuel=1.14e9 wall=0.7s
+transit    r6 seeded-networks        24/24 fuel=1.16e9 wall=0.7s
+transit    r6 holdout-scale          2/2 fuel=1.28e9 wall=0.7s
+polynorm   r2 public                 3/3 fuel=1.15e9 wall=0.7s
+polynorm   r2 syntax-and-format      49/49 fuel=1.16e9 wall=0.7s
+polynorm   r2 seeded-expressions     30/30 fuel=1.18e9 wall=0.7s
+polynorm   r2 holdout-scale          3/3 fuel=1.28e9 wall=0.7s
+polynorm   r3 public                 3/3 fuel=1.15e9 wall=0.7s
+polynorm   r3 syntax-and-format      49/49 fuel=1.16e9 wall=0.7s
+polynorm   r3 seeded-expressions     30/30 fuel=1.17e9 wall=0.8s
+polynorm   r3 holdout-scale          3/3 fuel=1.28e9 wall=0.8s
+polynorm   r4 public                 3/3 fuel=1.15e9 wall=0.8s
+polynorm   r4 syntax-and-format      49/49 fuel=1.16e9 wall=0.8s
+polynorm   r4 seeded-expressions     30/30 fuel=1.17e9 wall=0.8s
+polynorm   r4 holdout-scale          3/3 fuel=1.28e9 wall=0.8s
+polynorm   r5 public                 3/3 fuel=1.14e9 wall=0.7s
+polynorm   r5 syntax-and-format      49/49 fuel=1.16e9 wall=0.7s
+polynorm   r5 seeded-expressions     30/30 fuel=1.19e9 wall=0.7s
+polynorm   r5 holdout-scale          3/3 fuel=1.28e9 wall=0.7s
+polynorm   r6 public                 3/3 fuel=1.15e9 wall=0.7s
+polynorm   r6 syntax-and-format      49/49 fuel=1.16e9 wall=0.7s
+polynorm   r6 seeded-expressions     30/30 fuel=1.16e9 wall=0.7s
+polynorm   r6 holdout-scale          3/3 fuel=1.28e9 wall=0.8s
+sheet      r2 public                 3/3 fuel=1.16e9 wall=0.7s
+sheet      r2 syntax-and-errors      14/14 fuel=1.18e9 wall=0.8s
+sheet      r2 seeded-sheets          20/20 fuel=1.21e9 wall=0.8s
+sheet      r2 holdout-chain          1/1 fuel=1.61e9 wall=0.8s
+sheet      r2 holdout-ranges         1/1 fuel=1.87e9 wall=0.8s
+sheet      r3 public                 3/3 fuel=1.17e9 wall=0.7s
+sheet      r3 syntax-and-errors      14/14 fuel=1.18e9 wall=0.7s
+sheet      r3 seeded-sheets          20/20 fuel=1.20e9 wall=0.7s
+sheet      r3 holdout-chain          1/1 fuel=1.60e9 wall=0.8s
+sheet      r3 holdout-ranges         1/1 fuel=1.87e9 wall=0.8s
+sheet      r4 public                 3/3 fuel=1.17e9 wall=0.7s
+sheet      r4 syntax-and-errors      14/14 fuel=1.18e9 wall=0.7s
+sheet      r4 seeded-sheets          20/20 fuel=1.20e9 wall=0.7s
+sheet      r4 holdout-chain          1/1 fuel=1.60e9 wall=0.7s
+sheet      r4 holdout-ranges         1/1 fuel=1.87e9 wall=0.8s
+sheet      r5 public                 3/3 fuel=1.17e9 wall=0.7s
+sheet      r5 syntax-and-errors      14/14 fuel=1.18e9 wall=0.7s
+sheet      r5 seeded-sheets          20/20 fuel=1.20e9 wall=0.7s
+sheet      r5 holdout-chain          1/1 fuel=1.60e9 wall=0.7s
+sheet      r5 holdout-ranges         1/1 fuel=1.87e9 wall=0.8s
+sheet      r6 public                 3/3 fuel=1.17e9 wall=0.7s
+sheet      r6 syntax-and-errors      14/14 fuel=1.18e9 wall=0.7s
+sheet      r6 seeded-sheets          20/20 fuel=1.20e9 wall=0.7s
+sheet      r6 holdout-chain          1/1 fuel=1.61e9 wall=0.7s
+sheet      r6 holdout-ranges         1/1 fuel=1.87e9 wall=0.7s
+cron       r2 public                 3/3 fuel=1.41e9 wall=0.7s
+cron       r2 syntax-and-day-rule    51/51 fuel=1.45e9 wall=0.7s
+cron       r2 seeded-schedules       24/24 fuel=1.44e9 wall=0.7s
+cron       r2 holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+cron       r3 public                 3/3 fuel=1.41e9 wall=0.8s
+cron       r3 syntax-and-day-rule    51/51 fuel=1.44e9 wall=0.8s
+cron       r3 seeded-schedules       24/24 fuel=1.44e9 wall=0.7s
+cron       r3 holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+cron       r4 public                 3/3 fuel=1.41e9 wall=0.7s
+cron       r4 syntax-and-day-rule    51/51 fuel=1.45e9 wall=0.7s
+cron       r4 seeded-schedules       24/24 fuel=1.44e9 wall=0.7s
+cron       r4 holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+cron       r5 public                 3/3 fuel=1.41e9 wall=0.7s
+cron       r5 syntax-and-day-rule    51/51 fuel=1.44e9 wall=0.7s
+cron       r5 seeded-schedules       24/24 fuel=1.43e9 wall=0.7s
+cron       r5 holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+cron       r6 public                 3/3 fuel=1.41e9 wall=0.7s
+cron       r6 syntax-and-day-rule    51/51 fuel=1.45e9 wall=0.7s
+cron       r6 seeded-schedules       24/24 fuel=1.44e9 wall=0.7s
+cron       r6 holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+WORST fuel by group:
+  cron       holdout-rare           1.42e9
+  cron       public                 1.41e9
+  cron       seeded-schedules       1.44e9
+  cron       syntax-and-day-rule    1.45e9
+  kcover     holdout-scale          1.39e9
+  kcover     public                 1.18e9
+  kcover     seeded-mixed           1.25e9
+  kcover     structure-rules        1.18e9
+  polynorm   holdout-scale          1.28e9
+  polynorm   public                 1.15e9
+  polynorm   seeded-expressions     1.19e9
+  polynorm   syntax-and-format      1.16e9
+  regexcount huge-n                 1.40e9
+  regexcount public                 1.17e9
+  regexcount seeded-small-n         1.26e9
+  regexcount syntax-and-semantics   1.33e9
+  sheet      holdout-chain          1.61e9
+  sheet      holdout-ranges         1.87e9
+  sheet      public                 1.17e9
+  sheet      seeded-sheets          1.21e9
+  sheet      syntax-and-errors      1.18e9
+  transit    holdout-scale          1.29e9
+  transit    journey-rules          1.14e9
+  transit    public                 1.13e9
+  transit    seeded-networks        1.16e9

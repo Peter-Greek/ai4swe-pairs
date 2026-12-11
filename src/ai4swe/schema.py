@@ -158,8 +158,8 @@ class Batch:
             raise ValueError("unknown tasks: " + str(sorted(set(batch.task_ids) - TASKS.keys())))
         if batch.backend == "wasi" and any(TASKS[t].domain != "coding" for t in batch.task_ids):
             raise ValueError("WASI sandbox batches support coding tasks only; UI tasks need an isolated VM")
-        if batch.backend == 'simulated' and any(TASKS[t].suite == 'ui-1' for t in batch.task_ids):
-            raise ValueError('UI-1 fixtures require the disposable VM backend')
+        if batch.backend == 'simulated' and any(TASKS[t].suite in {'ui-1', 'ui-2', 'ui-2-visual', 'ui-3', 'ui-4'} for t in batch.task_ids):
+            raise ValueError('UI-1/UI-2 fixtures require the disposable VM backend')
         if batch.mode == "scored":
             counts = {d: sum(TASKS[t].domain == d for t in batch.task_ids) for d in ("coding", "browser", "desktop")}
             if set(counts.values()) != {4}:

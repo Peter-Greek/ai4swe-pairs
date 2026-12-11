@@ -1,0 +1,16 @@
+{
+  "job_id": "0036-frontier2-sqlmini-cal2-solo-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 324.0149999999994,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 326.154848,
+  "known_tokens": 98795,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T23:49:20.050647+00:00"
+}

@@ -1,0 +1,64 @@
+........................................................................ [ 10%]
+..F
+================================== FAILURES ===================================
+_ test_full_design_has_balanced_solos_and_all_independent_cross_model_efforts _
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-218/test_full_design_has_balanced_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021425EA7B00>
+
+    def test_full_design_has_balanced_solos_and_all_independent_cross_model_efforts(tmp_path, monkeypatch):
+>       root, plan = prepared(tmp_path, monkeypatch, calibration=False, repeats=3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_campaign.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_campaign.py:30: in prepared
+    campaign.prepare(output, repeats=repeats, calibration=calibration, initial_minutes=90)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-218/test_full_design_has_balanced_0/export')
+repeats = 3, calibration = False, initial_minutes = 90, deadline = None
+tier = 'repair', families = None, band = None
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair",
+                families=None, band=None):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid,
+                   "opus": compact_tasks.build_opus, "frontier": compact_tasks.build_frontier,
+                   "frontier2": compact_tasks.build_frontier2}.get(
+                       tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:167: ValueError
+============================ slowest 15 durations =============================
+37.57s call     tests/test_application.py::test_commands_from_another_process_configure_run_and_inspect_results
+7.70s call     tests/test_application.py::test_live_actions_stop_and_idempotency_use_the_same_controller
+1.90s call     tests/test_coding_protocol.py::test_new_measurement_instances_are_separate_and_reference_solvable[ledger]
+1.89s call     tests/test_coding_protocol.py::test_new_measurement_instances_are_separate_and_reference_solvable[portfolio]
+1.87s call     tests/test_coding_protocol.py::test_new_measurement_instances_are_separate_and_reference_solvable[route]
+1.86s call     tests/test_coding_protocol.py::test_new_measurement_instances_are_separate_and_reference_solvable[packages]
+0.51s teardown tests/test_application.py::test_active_backend_is_not_replaced_or_deleted
+0.51s teardown tests/test_application.py::test_configuration_errors_are_visible_and_do_not_damage_setup[options3-positive]
+0.51s teardown tests/test_application.py::test_live_actions_stop_and_idempotency_use_the_same_controller
+0.50s teardown tests/test_application.py::test_authentication_browser_origins_and_invalid_methods_are_rejected
+0.50s teardown tests/test_application.py::test_configuration_errors_are_visible_and_do_not_damage_setup[options2-repeats]
+0.50s teardown tests/test_application.py::test_configuration_errors_are_visible_and_do_not_damage_setup[options1-unknown tasks]
+0.49s teardown tests/test_application.py::test_configuration_errors_are_visible_and_do_not_damage_setup[options0-nonempty]
+0.49s teardown tests/test_application.py::test_installed_inventory_and_connection_errors_are_observable
+0.49s teardown tests/test_application.py::test_configuration_errors_are_visible_and_do_not_damage_setup[options4-Unknown configuration]
+=========================== short test summary info ===========================
+FAILED tests/test_compact_campaign.py::test_full_design_has_balanced_solos_and_all_independent_cross_model_efforts
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 74 passed, 76 deselected in 61.10s (0:01:01)
+EXIT 1

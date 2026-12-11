@@ -1,0 +1,47 @@
+{
+  "values": {
+    "region": "South",
+    "columns": [
+      "Product",
+      "Units",
+      "Revenue"
+    ],
+    "total": [
+      "Include total row"
+    ],
+    "formats": [
+      "CSV",
+      "Text"
+    ],
+    "filename": "south-week49-29",
+    "checked": "2624"
+  },
+  "events": [
+    {
+      "action": "export",
+      "values": {
+        "region": "South",
+        "columns": [
+          "Product",
+          "Units",
+          "Revenue"
+        ],
+        "total": [
+          "Include total row"
+        ],
+        "formats": [
+          "CSV",
+          "Text"
+        ],
+        "filename": "south-week49-29",
+        "checked": "2624"
+      },
+      "number": 1,
+      "artifacts": {
+        "south-week49-29.csv": "Product,Units,Revenue\nRope,18,612\nGloves,19,608\nCable,24,1224\nCable,36,180\nTotal,97,2624\n",
+        "south-week49-29.txt": "Product | Units | Revenue\nRope | 18 | 612\nGloves | 19 | 608\nCable | 24 | 1224\nCable | 36 | 180\nTotal | 97 | 2624\n"
+      }
+    }
+  ],
+  "data_sha256": "0458feb924ee748d895ab0011fbf1b657fde49853d92317d071191f2774531b2"
+}

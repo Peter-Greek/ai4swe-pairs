@@ -1,0 +1,33 @@
+{
+  "values": {
+    "title": "Vendor shortlist",
+    "owner": "Ana Ruiz",
+    "due": "2026-12-19",
+    "reviewer": "Grace Lin",
+    "classification": "Internal",
+    "distribution": [
+      "Engineering",
+      "Sales",
+      "Support"
+    ]
+  },
+  "events": [
+    {
+      "action": "save",
+      "values": {
+        "title": "Vendor shortlist",
+        "owner": "Ana Ruiz",
+        "due": "2026-12-19",
+        "reviewer": "Grace Lin",
+        "classification": "Internal",
+        "distribution": [
+          "Engineering",
+          "Sales",
+          "Support"
+        ]
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "490c19b27c5a6d6590c714bb7982235d709fd2c0273c31b5f5532ba6f4b6eda4"
+}

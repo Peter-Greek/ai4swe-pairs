@@ -1,0 +1,101 @@
+regexcount r1c public                 3/3 fuel=1.17e9 wall=0.7s
+regexcount r1c syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r1c seeded-small-n         30/30 fuel=1.29e9 wall=0.7s
+regexcount r1c huge-n                 6/6 fuel=1.32e9 wall=0.7s
+regexcount r2c public                 3/3 fuel=1.17e9 wall=0.7s
+regexcount r2c syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r2c seeded-small-n         30/30 fuel=1.26e9 wall=0.7s
+regexcount r2c huge-n                 6/6 fuel=1.30e9 wall=0.7s
+regexcount r3c public                 3/3 fuel=1.17e9 wall=0.7s
+regexcount r3c syntax-and-semantics   50/50 fuel=1.33e9 wall=0.7s
+regexcount r3c seeded-small-n         30/30 fuel=1.32e9 wall=0.7s
+regexcount r3c huge-n                 6/6 fuel=1.56e9 wall=0.7s
+kcover     r1c public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r1c structure-rules        15/15 fuel=1.18e9 wall=0.7s
+kcover     r1c seeded-mixed           24/24 fuel=1.25e9 wall=0.7s
+kcover     r1c holdout-scale          2/2 fuel=1.39e9 wall=0.8s
+kcover     r2c public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r2c structure-rules        15/15 fuel=1.18e9 wall=0.7s
+kcover     r2c seeded-mixed           24/24 fuel=1.23e9 wall=0.7s
+kcover     r2c holdout-scale          2/2 fuel=1.39e9 wall=0.7s
+kcover     r3c public                 3/3 fuel=1.18e9 wall=0.7s
+kcover     r3c structure-rules        15/15 fuel=1.18e9 wall=0.7s
+kcover     r3c seeded-mixed           24/24 fuel=1.24e9 wall=0.7s
+kcover     r3c holdout-scale          2/2 fuel=1.39e9 wall=0.7s
+transit    r1c public                 3/3 fuel=1.13e9 wall=0.7s
+transit    r1c journey-rules          14/14 fuel=1.14e9 wall=0.7s
+transit    r1c seeded-networks        24/24 fuel=1.16e9 wall=0.7s
+transit    r1c holdout-scale          2/2 fuel=1.29e9 wall=0.7s
+transit    r2c public                 3/3 fuel=1.13e9 wall=0.7s
+transit    r2c journey-rules          14/14 fuel=1.14e9 wall=0.8s
+transit    r2c seeded-networks        24/24 fuel=1.16e9 wall=0.7s
+transit    r2c holdout-scale          2/2 fuel=1.28e9 wall=0.8s
+transit    r3c public                 3/3 fuel=1.13e9 wall=0.8s
+transit    r3c journey-rules          14/14 fuel=1.14e9 wall=0.8s
+transit    r3c seeded-networks        24/24 fuel=1.16e9 wall=0.8s
+transit    r3c holdout-scale          2/2 fuel=1.29e9 wall=0.7s
+polynorm   r1c public                 3/3 fuel=1.14e9 wall=0.7s
+polynorm   r1c syntax-and-format      49/49 fuel=1.16e9 wall=0.7s
+polynorm   r1c seeded-expressions     30/30 fuel=1.18e9 wall=0.7s
+polynorm   r1c holdout-scale          3/3 fuel=1.28e9 wall=0.8s
+polynorm   r2c public                 3/3 fuel=1.15e9 wall=0.8s
+polynorm   r2c syntax-and-format      49/49 fuel=1.16e9 wall=0.7s
+polynorm   r2c seeded-expressions     30/30 fuel=1.18e9 wall=0.8s
+polynorm   r2c holdout-scale          3/3 fuel=1.28e9 wall=0.8s
+polynorm   r3c public                 3/3 fuel=1.15e9 wall=0.7s
+polynorm   r3c syntax-and-format      49/49 fuel=1.16e9 wall=0.7s
+polynorm   r3c seeded-expressions     30/30 fuel=1.17e9 wall=0.7s
+polynorm   r3c holdout-scale          3/3 fuel=1.28e9 wall=0.8s
+sheet      r1c public                 3/3 fuel=1.17e9 wall=0.7s
+sheet      r1c syntax-and-errors      14/14 fuel=1.18e9 wall=0.7s
+sheet      r1c seeded-sheets          20/20 fuel=1.19e9 wall=0.7s
+sheet      r1c holdout-chain          1/1 fuel=1.60e9 wall=0.8s
+sheet      r1c holdout-ranges         1/1 fuel=1.86e9 wall=0.8s
+sheet      r2c public                 3/3 fuel=1.17e9 wall=0.8s
+sheet      r2c syntax-and-errors      14/14 fuel=1.18e9 wall=0.7s
+sheet      r2c seeded-sheets          20/20 fuel=1.22e9 wall=0.7s
+sheet      r2c holdout-chain          1/1 fuel=1.60e9 wall=0.8s
+sheet      r2c holdout-ranges         1/1 fuel=1.86e9 wall=0.8s
+sheet      r3c public                 3/3 fuel=1.17e9 wall=0.7s
+sheet      r3c syntax-and-errors      14/14 fuel=1.18e9 wall=0.7s
+sheet      r3c seeded-sheets          20/20 fuel=1.21e9 wall=0.7s
+sheet      r3c holdout-chain          1/1 fuel=1.60e9 wall=0.8s
+sheet      r3c holdout-ranges         1/1 fuel=1.87e9 wall=0.8s
+cron       r1c public                 3/3 fuel=1.41e9 wall=0.8s
+cron       r1c syntax-and-day-rule    51/51 fuel=1.44e9 wall=0.8s
+cron       r1c seeded-schedules       24/24 fuel=1.44e9 wall=0.8s
+cron       r1c holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+cron       r2c public                 3/3 fuel=1.41e9 wall=0.8s
+cron       r2c syntax-and-day-rule    51/51 fuel=1.44e9 wall=0.8s
+cron       r2c seeded-schedules       24/24 fuel=1.43e9 wall=0.7s
+cron       r2c holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+cron       r3c public                 3/3 fuel=1.41e9 wall=0.8s
+cron       r3c syntax-and-day-rule    51/51 fuel=1.45e9 wall=0.8s
+cron       r3c seeded-schedules       24/24 fuel=1.44e9 wall=0.8s
+cron       r3c holdout-rare           5/5 fuel=1.42e9 wall=0.7s
+WORST fuel by group:
+  cron       holdout-rare           1.42e9
+  cron       public                 1.41e9
+  cron       seeded-schedules       1.44e9
+  cron       syntax-and-day-rule    1.45e9
+  kcover     holdout-scale          1.39e9
+  kcover     public                 1.18e9
+  kcover     seeded-mixed           1.25e9
+  kcover     structure-rules        1.18e9
+  polynorm   holdout-scale          1.28e9
+  polynorm   public                 1.15e9
+  polynorm   seeded-expressions     1.18e9
+  polynorm   syntax-and-format      1.16e9
+  regexcount huge-n                 1.56e9
+  regexcount public                 1.17e9
+  regexcount seeded-small-n         1.32e9
+  regexcount syntax-and-semantics   1.33e9
+  sheet      holdout-chain          1.60e9
+  sheet      holdout-ranges         1.87e9
+  sheet      public                 1.17e9
+  sheet      seeded-sheets          1.22e9
+  sheet      syntax-and-errors      1.18e9
+  transit    holdout-scale          1.29e9
+  transit    journey-rules          1.14e9
+  transit    public                 1.13e9
+  transit    seeded-networks        1.16e9

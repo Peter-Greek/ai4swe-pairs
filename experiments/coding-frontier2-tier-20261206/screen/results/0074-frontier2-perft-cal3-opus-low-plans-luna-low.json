@@ -1,0 +1,288 @@
+{
+  "job_id": "0074-frontier2-perft-cal3-opus-low-plans-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 96.8920000000071,
+  "grader_seconds": 4.76600000000326,
+  "queue_to_finish_seconds": 100.047855,
+  "known_tokens": 19904,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28100000000267755,
+      "fuel_used": 1185076448,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 1,
+      "failures": [
+        {
+          "id": "start-d2",
+          "expected": {
+            "id": "start-d2",
+            "value": {
+              "nodes": 400,
+              "captures": 0,
+              "en_passant": 0,
+              "castles": 0,
+              "promotions": 0,
+              "checks": 0,
+              "checkmates": 0
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "start-d2",
+            "value": null,
+            "exception": "ValueError",
+            "mutated": false
+          }
+        },
+        {
+          "id": "castle-ep",
+          "expected": {
+            "id": "castle-ep",
+            "value": {
+              "nodes": 650,
+              "captures": 45,
+              "en_passant": 0,
+              "castles": 49,
+              "promotions": 0,
+              "checks": 38,
+              "checkmates": 0
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "castle-ep",
+            "value": null,
+            "exception": "ValueError",
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "rules-and-invalid": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28199999999196734,
+      "fuel_used": 1272816222,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 50,
+      "passed_cases": 32,
+      "failures": [
+        {
+          "id": "rule-0"
+        },
+        {
+          "id": "rule-1"
+        },
+        {
+          "id": "rule-2"
+        },
+        {
+          "id": "rule-3"
+        },
+        {
+          "id": "rule-4"
+        },
+        {
+          "id": "rule-5"
+        },
+        {
+          "id": "rule-6"
+        },
+        {
+          "id": "rule-7"
+        },
+        {
+          "id": "rule-8"
+        },
+        {
+          "id": "rule-9"
+        },
+        {
+          "id": "rule-12"
+        },
+        {
+          "id": "rule-13"
+        },
+        {
+          "id": "rule-15"
+        },
+        {
+          "id": "rule-16"
+        },
+        {
+          "id": "rule-17"
+        },
+        {
+          "id": "rule-18"
+        },
+        {
+          "id": "rule-19"
+        },
+        {
+          "id": "invalid-24"
+        }
+      ]
+    },
+    "seeded-positions": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.375,
+      "fuel_used": 2960836468,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 16,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "seeded-0"
+        },
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-2"
+        },
+        {
+          "id": "seeded-3"
+        },
+        {
+          "id": "seeded-4"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-6"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-13"
+        },
+        {
+          "id": "seeded-14"
+        },
+        {
+          "id": "seeded-15"
+        }
+      ]
+    },
+    "holdout-deep-a": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28199999999196734,
+      "fuel_used": 1182815624,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 2,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "deep-0"
+        },
+        {
+          "id": "deep-1"
+        }
+      ]
+    },
+    "holdout-deep-b": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.29699999999138527,
+      "fuel_used": 1185809429,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 4,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "deep-2"
+        },
+        {
+          "id": "deep-3"
+        },
+        {
+          "id": "deep-4"
+        },
+        {
+          "id": "deep-5"
+        }
+      ]
+    },
+    "holdout-wide": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3600000000005821,
+      "fuel_used": 2586211816,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "wide-0"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-07T00:46:17.533333+00:00"
+}

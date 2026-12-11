@@ -1,0 +1,154 @@
+{
+  "job_id": "0060-frontier2-perft-cal2-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 78.17200000002049,
+  "grader_seconds": 4.672000000005937,
+  "queue_to_finish_seconds": 81.38143,
+  "known_tokens": 25039,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2659999999887077,
+      "fuel_used": 1280766755,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 2,
+      "failures": [
+        {
+          "id": "castle-ep",
+          "expected": {
+            "id": "castle-ep",
+            "value": {
+              "nodes": 650,
+              "captures": 45,
+              "en_passant": 0,
+              "castles": 49,
+              "promotions": 0,
+              "checks": 38,
+              "checkmates": 0
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "castle-ep",
+            "value": null,
+            "exception": "ValueError",
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "rules-and-invalid": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3120000000053551,
+      "fuel_used": 2277509355,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 50,
+      "passed_cases": 47,
+      "failures": [
+        {
+          "id": "rule-0"
+        },
+        {
+          "id": "rule-1"
+        },
+        {
+          "id": "rule-2"
+        }
+      ]
+    },
+    "seeded-positions": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.4379999999946449,
+      "fuel_used": 4463103857,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 16,
+      "passed_cases": 14,
+      "failures": [
+        {
+          "id": "seeded-2"
+        },
+        {
+          "id": "seeded-14"
+        }
+      ]
+    },
+    "holdout-deep-a": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.46899999999732245,
+      "fuel_used": 5134884510,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    },
+    "holdout-deep-b": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.5,
+      "fuel_used": 5784852267,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 4,
+      "passed_cases": 4,
+      "failures": []
+    },
+    "holdout-wide": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.4529999999940628,
+      "fuel_used": 5115424320,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T23:07:38.981915+00:00"
+}

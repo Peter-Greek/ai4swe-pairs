@@ -1,0 +1,85 @@
+{
+  "job_id": "0122-frontier-cron-cal3-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 42.2970000000023,
+  "grader_seconds": 6.438000000001921,
+  "queue_to_finish_seconds": 45.390451,
+  "known_tokens": 22232,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0: 0x1ec8c2 - python.wasm!_PyEval_EvalFrameDefault\n    1: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    2: 0x27d189 - python.wasm!run_eval_code_obj\n    3: 0x27d611 - python.wasm!run_mod\n    4: 0x27c551 - python.wasm!_PyRun_SimpleFile\n    5: 0x27bf1e - python.wasm!_PyRun_AnyFile\n    6: 0x2a69b2 - python.wasm!pymain_run_file\n    7: 0x2a6300 - python.wasm!Py_RunMain\n    8: 0x2a74a6 - python.wasm!pymain_main\n    9: 0x2a7549 - python.wasm!Py_BytesMain\n   10:   0x62aa - python.wasm!main\n   11: 0x4562b2 - python.wasm!__main_void\n   12:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 1.1870000000017171,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "syntax-and-day-rule": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0: 0x244215 - python.wasm!_PyArg_UnpackKeywords\n    1: 0x3b75fa - python.wasm!delta_new\n    2: 0x10f06a - python.wasm!type_call\n    3:  0x6de2a - python.wasm!_PyObject_MakeTpCall\n    4:  0x6e7ba - python.wasm!PyObject_Vectorcall\n    5: 0x1fde3e - python.wasm!_Py_VectorCall_StackRefSteal\n    6: 0x1f0ef6 - python.wasm!_PyEval_EvalFrameDefault\n    7: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    8: 0x27d189 - python.wasm!run_eval_code_obj\n    9: 0x27d611 - python.wasm!run_mod\n   10: 0x27c551 - python.wasm!_PyRun_SimpleFile\n   11: 0x27bf1e - python.wasm!_PyRun_AnyFile\n   12: 0x2a69b2 - python.wasm!pymain_run_file\n   13: 0x2a6300 - python.wasm!Py_RunMain\n   14: 0x2a74a6 - python.wasm!pymain_main\n   15: 0x2a7549 - python.wasm!Py_BytesMain\n   16:   0x62aa - python.wasm!main\n   17: 0x4562b2 - python.wasm!__main_void\n   18:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 1.1720000000022992,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 51,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "seeded-schedules": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0:  0xbd5cb - python.wasm!setitem_take2_lock_held\n    1:  0xbd570 - python.wasm!_PyDict_FromItems\n    2:  0x6ddac - python.wasm!_PyObject_MakeTpCall\n    3:  0x6e7ba - python.wasm!PyObject_Vectorcall\n    4: 0x1fde3e - python.wasm!_Py_VectorCall_StackRefSteal\n    5: 0x1f0ef6 - python.wasm!_PyEval_EvalFrameDefault\n    6: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    7: 0x27d189 - python.wasm!run_eval_code_obj\n    8: 0x27d611 - python.wasm!run_mod\n    9: 0x27c551 - python.wasm!_PyRun_SimpleFile\n   10: 0x27bf1e - python.wasm!_PyRun_AnyFile\n   11: 0x2a69b2 - python.wasm!pymain_run_file\n   12: 0x2a6300 - python.wasm!Py_RunMain\n   13: 0x2a74a6 - python.wasm!pymain_main\n   14: 0x2a7549 - python.wasm!Py_BytesMain\n   15:   0x62aa - python.wasm!main\n   16: 0x4562b2 - python.wasm!__main_void\n   17:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 1.1869999999980791,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 24,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "holdout-rare": {
+      "returncode": null,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "trap": "error while executing at wasm backtrace:\n    0:  0xbd520 - python.wasm!_PyDict_FromItems\n    1:  0x6ddac - python.wasm!_PyObject_MakeTpCall\n    2:  0x6e7ba - python.wasm!PyObject_Vectorcall\n    3: 0x1fde3e - python.wasm!_Py_VectorCall_StackRefSteal\n    4: 0x1f0ef6 - python.wasm!_PyEval_EvalFrameDefault\n    5: 0x1eaaa9 - python.wasm!PyEval_EvalCode\n    6: 0x27d189 - python.wasm!run_eval_code_obj\n    7: 0x27d611 - python.wasm!run_mod\n    8: 0x27c551 - python.wasm!_PyRun_SimpleFile\n    9: 0x27bf1e - python.wasm!_PyRun_AnyFile\n   10: 0x2a69b2 - python.wasm!pymain_run_file\n   11: 0x2a6300 - python.wasm!Py_RunMain\n   12: 0x2a74a6 - python.wasm!pymain_main\n   13: 0x2a7549 - python.wasm!Py_BytesMain\n   14:   0x62aa - python.wasm!main\n   15: 0x4562b2 - python.wasm!__main_void\n   16:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "seconds": 1.2029999999977008,
+      "fuel_used": 10000000000,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 5,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:13:35.233982+00:00"
+}

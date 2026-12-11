@@ -1,0 +1,61 @@
+{
+  "document": "../../../docs/opus-tier-preregistration.md",
+  "sha256": "85994b59623de4aa19d1bf5b13523ecc90f1c77eaf4a886fe9ecba236389f196",
+  "plan_hash": "556bdeb2c494dc94be911ecc7a3aeca9e19d7fdd09c34157b6195a6315e88ebd",
+  "calibration_plan_hash": "80e5bbcdee27b025289e20b28ac4ec436a1d2126076b3b83782b654782c128e0",
+  "source_hash": "f7698f877851dc92f4f8d5ef9dcbda0b9954c12c9e92a82943c04425d7a6658d",
+  "task_suite": "compact-implement-2",
+  "conditions": [
+    "solo-luna-low",
+    "solo-haiku-low",
+    "solo-hydrogen-low",
+    "opus-low-plans-luna-low",
+    "opus-low-plans-haiku-low",
+    "opus-low-plans-hydrogen-low",
+    "direct-luna-low",
+    "direct-haiku-low",
+    "direct-hydrogen-low",
+    "luna-low-plans-haiku-low",
+    "luna-low-plans-hydrogen-low",
+    "haiku-low-plans-luna-low",
+    "haiku-low-plans-hydrogen-low",
+    "hydrogen-low-plans-luna-low",
+    "hydrogen-low-plans-haiku-low",
+    "solo-opus-low"
+  ],
+  "workflows": 256,
+  "instances": [
+    "implement2-ledger-r1",
+    "implement2-ledger-r2",
+    "implement2-ledger-r3",
+    "implement2-ledger-r4",
+    "implement2-packages-r1",
+    "implement2-packages-r2",
+    "implement2-packages-r3",
+    "implement2-packages-r4",
+    "implement2-portfolio-r1",
+    "implement2-portfolio-r2",
+    "implement2-portfolio-r3",
+    "implement2-portfolio-r4",
+    "implement2-route-r1",
+    "implement2-route-r2",
+    "implement2-route-r3",
+    "implement2-route-r4"
+  ],
+  "calibration_instances": [
+    "implement2-portfolio-cal1",
+    "implement2-route-cal1"
+  ],
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 5000000,
+    "google-subscription": 5000000,
+    "claude-subscription": 4000000
+  },
+  "model_calls_before_registration": 0,
+  "registered_at_utc": "2026-12-04T14:59:29.982872+00:00"
+}

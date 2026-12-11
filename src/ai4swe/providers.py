@@ -18,6 +18,19 @@ class ProviderError(RuntimeError):
         self.delivery = delivery
 
 
+class UsageLimitReached(ProviderError):
+    """A proven zero-usage subscription usage-limit refusal (Claude HTTP 429 `usage_limit_reached`).
+
+    Raised only when the run's permit opts in to provider pauses. The full call reservation stays
+    charged to the model, the global unknown-usage flag is not set, and the provider is paused for the
+    rest of the run. Every other refusal shape keeps the conservative unknown-usage stop.
+    """
+    def __init__(self, message, *, provider, detail):
+        super().__init__(message, native_usage=None, delivery='refused-usage-limit')
+        self.provider = provider
+        self.detail = detail
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise ProviderError("model endpoint redirects are disabled")
@@ -80,6 +93,9 @@ class Reply:
     effort: str | None = None
     transport: str = ""
     transport_warning: str = ""
+    # Set only for an opted-in, charged reply whose action must not be executed (for example a
+    # tool-disabled Claude reply that took 2 native turns). The engine logs a protocol error.
+    protocol_violation: str = ""
 
 
 class Provider:
@@ -123,7 +139,9 @@ class Provider:
                     raise ProviderError("invalid native token counter")
         except BaseException as exc:
             usage = getattr(exc, 'native_usage', None)
-            if (isinstance(usage, tuple) and len(usage) == 2
+            if isinstance(exc, UsageLimitReached):
+                finish_inference(usage_limit={'provider': exc.provider, 'model_id': m.id, 'detail': exc.detail})
+            elif (isinstance(usage, tuple) and len(usage) == 2
                     and all(type(n) is int and n >= 0 for n in usage)):
                 finish_inference(*usage)  # A rejected action can still have terminal native accounting.
             else:

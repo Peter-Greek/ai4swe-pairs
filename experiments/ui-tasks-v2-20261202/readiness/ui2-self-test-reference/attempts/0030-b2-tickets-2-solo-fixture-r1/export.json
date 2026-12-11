@@ -1,0 +1,68 @@
+{
+  "state": {
+    "tickets": {
+      "T-134": {
+        "priority": "P3",
+        "assignee": "Unassigned",
+        "status": "Pending"
+      },
+      "T-283": {
+        "priority": "P4",
+        "assignee": "Hugo Diaz",
+        "status": "Open"
+      },
+      "T-310": {
+        "priority": "P4",
+        "assignee": "Unassigned",
+        "status": "Closed"
+      },
+      "T-408": {
+        "priority": "P3",
+        "assignee": "Hugo Diaz",
+        "status": "Open"
+      },
+      "T-519": {
+        "priority": "P4",
+        "assignee": "Grace Lin",
+        "status": "Open"
+      },
+      "T-526": {
+        "priority": "P4",
+        "assignee": "Unassigned",
+        "status": "Closed"
+      },
+      "T-530": {
+        "priority": "P3",
+        "assignee": "Unassigned",
+        "status": "Open"
+      },
+      "T-545": {
+        "priority": "P1",
+        "assignee": "Hugo Diaz",
+        "status": "Open"
+      },
+      "T-656": {
+        "priority": "P4",
+        "assignee": "Ivy Chen",
+        "status": "Open"
+      },
+      "T-689": {
+        "priority": "P1",
+        "assignee": "Hugo Diaz",
+        "status": "Open"
+      },
+      "T-898": {
+        "priority": "P4",
+        "assignee": "Hugo Diaz",
+        "status": "Open"
+      },
+      "T-957": {
+        "priority": "P1",
+        "assignee": "Hugo Diaz",
+        "status": "Pending"
+      }
+    },
+    "saves": 3
+  },
+  "data_sha256": "17a2f51ae6c46dd46cb7d39d030b074ce55e5be7ce3917e51a0fcbf0dbdd1f2e"
+}

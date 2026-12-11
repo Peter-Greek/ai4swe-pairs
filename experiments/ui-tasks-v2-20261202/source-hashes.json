@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-04",
+  "note": "source after the team-profile switch and desktop.note fix (pilot window 2 step 3 and later plans)",
+  "source_hash": "18789a1836232dbe41181bb3512a37dce545c4f7abe9e87e73f45cb4f5d2982e",
+  "suite_hash": "8bc15e6cdaf9c31e35826dcbe792817a682cce00405320557c488fa4b431349d",
+  "ui_worker_sha256": "efcbf3f4ffca2c53e02acfce595dd8f8b4c17144c187f3a79a4e3bcee23d8aa8",
+  "ui2_worker_sha256": "7b5c5c5f3984e9ccf74fee460c31e10ff7c4b7da88cae325aa5855ff361d629e",
+  "study_bridge_sha256": "f60fa261a39f42308c66e02f89f36adfdd6f599174c194b4a40ebc26bb4d4b68",
+  "history": {
+    "stage1_and_1b": "02c2ebb96b5af25eb69be5b28c7404d4f1279c89f811243c09906bdf4431c8e5",
+    "stage1c": "2944ec006294f1c48d52d60e1f2cb730760abbce97ba5496a68a3f5ac2b2e548",
+    "window2_steps1_2": "47a7ad899f80fc58 (prefix, see plan-browser-haiku-hydrogen-v3/plan.json)"
+  },
+  "files_sha256": {
+    "src/ai4swe/ui2_tasks.py": "7eb39c89dd40163b6a298dbe3162cbbd2ca41842bbd00f039622931a491f2d27",
+    "src/ai4swe/ui2_oracle.py": "5073a13462021f5940b87b86f5146df59b90cf7640d33757a94a16379ec13a76",
+    "src/ai4swe/vm_ui2.py": "1ffe9f73d6553fd42851c4180537cce2be59f09ae22e1413f3f29c0ee0228b77",
+    "src/ai4swe/assets/vm-ui2-worker.py": "7b5c5c5f3984e9ccf74fee460c31e10ff7c4b7da88cae325aa5855ff361d629e",
+    "src/ai4swe/assets/vm-study-client.py": "0f5258e59a4d4b77784f7f7037c184a1e2c707c5bb35d9b6e61de6c36400ebd8",
+    "src/ai4swe/vm_clients.py": "9c7a96901a578788ab2b620766c768869a0ccdb800d66e34e4d1f92e99dee50c",
+    "src/ai4swe/suite.py": "7bec02eb9cf5d2ac273a325d270547120329126a4eb3ddf69fee62263a5dfc6d",
+    "src/ai4swe/cli.py": "02c84c0cb83c53e83d8e95f5f3b2553355b1a92d82dc13cbd80657f5b15923c8",
+    "src/ai4swe/vm_ui.py": "abce4011d24b16c5453df4c77cdd5c2872ffe347ba7afb4b0bcf4da13866ba6b",
+    "src/ai4swe/environments.py": "a15be690bd9ca34f6c2280ba6f826f93262d54fe4c1919db60df4a35aa8655ac",
+    "src/ai4swe/safety.py": "64590d27dc3d465c02cbd6f6e7c818ca40c0ed9119aa6acc31a0617cabbfe53f",
+    "src/ai4swe/schema.py": "274784cbe8371ef963c49de23e2076545bcaecb269692b9d91f5a529eeae1bfb",
+    "src/ai4swe/tasks.py": "e0d34dfaf00063991f11cd7c50de4ae05828fbf222967efa03d87e37516471a8",
+    "tests/test_ui2_tasks.py": "b78b9e4c8c632bcd78acc5f6c0c5ec93c9c5877f430aa9683317da205e9ead7e",
+    "tests/fixtures/ui2_reference.py": "557cdd3beb7795a269891d82f890081e22288f84b9943729b08cc5de4ab98053"
+  }
+}

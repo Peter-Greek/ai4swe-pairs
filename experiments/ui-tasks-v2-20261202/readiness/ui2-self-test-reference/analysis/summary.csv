@@ -1,0 +1,3 @@
+domain,condition,runs,successes,success_rate,success_ci95_by_task,mean_quality,total_seconds,seconds_per_success,total_tokens,tokens_per_success,actual_usd,actual_usd_per_success,estimated_usd,estimated_usd_per_success,leader_tokens,coordination_messages,tool_calls
+browser,solo-fixture,20,20,1.0,"[1.0, 1.0]",1.0,1596.4049999999916,79.82024999999958,0,0.0,,,,,0,0,371
+desktop,solo-fixture,20,20,1.0,"[1.0, 1.0]",1.0,1248.9859999999753,62.449299999998765,0,0.0,,,,,0,0,246

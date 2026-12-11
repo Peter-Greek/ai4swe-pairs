@@ -1,0 +1,143 @@
+{
+  "planned": 126,
+  "done": 126,
+  "passed": 95,
+  "pending": 0,
+  "source_matches": true,
+  "data_role": "calibration",
+  "deadline": "2026-12-09T16:00:00+00:00",
+  "session": {
+    "end_at": "2026-12-06T10:05:54.603359+00:00",
+    "error": null,
+    "finished_at": "2026-12-06T07:01:51.727766+00:00",
+    "owner": {
+      "created": 1796533554.223729,
+      "pid": 57140
+    },
+    "phase": "complete"
+  },
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "gpu": "NVIDIA GeForce GTX 1060 6GB, 6144 MiB, 582.78",
+    "logical_cpus": 32,
+    "machine": "AMD64",
+    "packages": {
+      "ai4swe": "0.1.0",
+      "playwright": "1.65.0",
+      "psutil": "7.2.2",
+      "pywin32": "312",
+      "pywinauto": "0.6.9",
+      "wasmtime": "50.0.1"
+    },
+    "physical_memory_bytes": 68327096320,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "system": "Windows"
+  },
+  "providers": [
+    {
+      "id": "claude-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"2.1.326 (Claude Code)\",\"executable_sha256\":\"ece99c6a042d6a760361e045e63bc87929b449bb25f48bf31387ddfe80605c68\",\"provider\":\"claude-subscription\",\"worker_sha256\":\"f60fa261a39f42308c66e02f89f36adfdd6f599174c194b4a40ebc26bb4d4b68\"}",
+      "consecutive_policy": 0
+    },
+    {
+      "id": "google-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"1.5.9\",\"executable_sha256\":\"917a87fa8be560b2a5fd7eb5c84001c6a819f176f7e955c50187df4dbb8732f3\",\"provider\":\"google-subscription\",\"worker_sha256\":\"f60fa261a39f42308c66e02f89f36adfdd6f599174c194b4a40ebc26bb4d4b68\"}",
+      "consecutive_policy": 0
+    },
+    {
+      "id": "codex-subscription",
+      "state": "ready",
+      "until": 0.0,
+      "reason": null,
+      "pin": "{\"cli_version\":\"codex-cli 0.169.0\",\"executable_sha256\":\"dbb564a83e0c13ad9f05122f54db7a284af7722deb87bffab8070b1ffa65bdf4\",\"provider\":\"codex-subscription\",\"worker_sha256\":\"f60fa261a39f42308c66e02f89f36adfdd6f599174c194b4a40ebc26bb4d4b68\"}",
+      "consecutive_policy": 0
+    }
+  ],
+  "usage": {
+    "claude-subscription": {
+      "known": 1253382,
+      "charged": 1572870,
+      "requests": 144,
+      "unknown": 1
+    },
+    "google-subscription": {
+      "known": 794054,
+      "charged": 1113542,
+      "requests": 54,
+      "unknown": 1
+    },
+    "codex-subscription": {
+      "known": 607066,
+      "charged": 926554,
+      "requests": 54,
+      "unknown": 1
+    }
+  },
+  "updated_at": "2026-12-06T07:02:33.764178+00:00",
+  "active_calls": 0,
+  "failure_counts": {
+    "output_format": 11,
+    "output_limit": 1,
+    "interrupted_native_call": 3
+  },
+  "conditions": [
+    {
+      "condition": "solo-luna-low",
+      "planned": 18,
+      "observed": 18,
+      "passed": 10,
+      "median_active_seconds": 41.6409999999978
+    },
+    {
+      "condition": "solo-haiku-low",
+      "planned": 18,
+      "observed": 18,
+      "passed": 12,
+      "median_active_seconds": 43.83499999999913
+    },
+    {
+      "condition": "solo-hydrogen-low",
+      "planned": 18,
+      "observed": 18,
+      "passed": 16,
+      "median_active_seconds": 37.97650000000067
+    },
+    {
+      "condition": "opus-low-plans-luna-low",
+      "planned": 18,
+      "observed": 18,
+      "passed": 12,
+      "median_active_seconds": 46.03900000000249
+    },
+    {
+      "condition": "opus-low-plans-haiku-low",
+      "planned": 18,
+      "observed": 18,
+      "passed": 12,
+      "median_active_seconds": 43.37550000000192
+    },
+    {
+      "condition": "opus-low-plans-hydrogen-low",
+      "planned": 18,
+      "observed": 18,
+      "passed": 17,
+      "median_active_seconds": 33.02400000000489
+    },
+    {
+      "condition": "solo-opus-low",
+      "planned": 18,
+      "observed": 18,
+      "passed": 16,
+      "median_active_seconds": 34.41500000000451
+    }
+  ],
+  "actual_usage_complete": false,
+  "interpretation": "Four task families, three matched repair variants; cases are not independent trials. Model+CLI configurations, not raw-model rankings."
+}

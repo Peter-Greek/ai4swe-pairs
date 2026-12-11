@@ -1,0 +1,57 @@
+{
+  "stage": 1,
+  "campaign": "screen",
+  "document_sha256": "5beb4cb392a03a0f9115dccf12ba62416463f7367ad910db33272910be4f9aef",
+  "plan_hash": "48ee00baec779d41177c97fdc66840929dcb618942e3d3a4bdf4e8e2ce9796c2",
+  "source_hash": "dba636286dc97cba97d0155b63bcfa90889330cfa30370917fa2a7d5209bd3f2",
+  "task_suite": "compact-frontier-2",
+  "protocol": "plan-code-v6",
+  "plan_chars": 4000,
+  "band": "screen",
+  "families": [
+    "sheet",
+    "sqlmini",
+    "rrule",
+    "perft",
+    "hm"
+  ],
+  "conditions": [
+    "solo-luna-low",
+    "solo-haiku-low",
+    "solo-hydrogen-low",
+    "opus-low-plans-luna-low",
+    "opus-low-plans-haiku-low",
+    "opus-low-plans-hydrogen-low",
+    "solo-opus-low"
+  ],
+  "workflows": 105,
+  "instances": [
+    "frontier2-hm-cal1",
+    "frontier2-hm-cal2",
+    "frontier2-hm-cal3",
+    "frontier2-perft-cal1",
+    "frontier2-perft-cal2",
+    "frontier2-perft-cal3",
+    "frontier2-rrule-cal1",
+    "frontier2-rrule-cal2",
+    "frontier2-rrule-cal3",
+    "frontier2-sheet-cal1",
+    "frontier2-sheet-cal2",
+    "frontier2-sheet-cal3",
+    "frontier2-sqlmini-cal1",
+    "frontier2-sqlmini-cal2",
+    "frontier2-sqlmini-cal3"
+  ],
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 6000000,
+    "google-subscription": 6000000,
+    "claude-subscription": 5000000
+  },
+  "model_calls_before_registration": 0,
+  "registered_at_utc": "2026-12-06T21:39:18.719912+00:00"
+}

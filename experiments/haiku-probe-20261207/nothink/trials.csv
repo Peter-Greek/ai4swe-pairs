@@ -1,0 +1,5 @@
+id,task,condition,repeat,planner,coder,state,success,status,active_seconds,queue_to_finish_seconds,known_tokens,usage_complete,public_passed,private_passed,grader_seconds,failure_kind
+0000-frontier2-sqlmini-cal1-solo-haiku-low,frontier2-sqlmini-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,False,incorrect,249.40599999995902,252.186968,72670,True,True,False,4.389999999984866,
+0001-frontier2-rrule-cal1-solo-haiku-low,frontier2-rrule-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,True,passed,247.8289999999688,250.343098,70746,True,True,True,3.3439999999827705,
+0002-frontier2-perft-cal1-solo-haiku-low,frontier2-perft-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,True,passed,99.85899999999674,102.167984,30828,True,True,True,4.4689999999827705,
+0003-frontier2-hm-cal1-solo-haiku-low,frontier2-hm-cal1,solo-haiku-low,1,haiku-low,haiku-low,done,True,passed,124.375,126.642445,37891,True,True,True,3.7339999999967404,

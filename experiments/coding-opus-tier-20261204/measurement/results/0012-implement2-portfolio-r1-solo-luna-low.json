@@ -1,0 +1,129 @@
+{
+  "job_id": "0012-implement2-portfolio-r1-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 39.67200000000594,
+  "grader_seconds": 3.0,
+  "queue_to_finish_seconds": 42.606486,
+  "known_tokens": 21562,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23400000000401633,
+      "fuel_used": 1145140090,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "closure-conflicts-ties": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1147927395,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 7,
+      "passed_cases": 6,
+      "failures": [
+        {
+          "id": "edge-2"
+        }
+      ]
+    },
+    "seeded-exact-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1224009396,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 32,
+      "passed_cases": 23,
+      "failures": [
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-13"
+        },
+        {
+          "id": "seeded-15"
+        },
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-24"
+        },
+        {
+          "id": "seeded-25"
+        }
+      ]
+    },
+    "scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23500000000058208,
+      "fuel_used": 1273919661,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    },
+    "holdout-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1492898928,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-04T15:40:53.825970+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "values": {
+    "files": [
+      "epsilon-r3.txt",
+      "gamma-r2.txt",
+      "theta-r2.txt"
+    ]
+  },
+  "events": [
+    {
+      "action": "publish",
+      "values": {
+        "files": [
+          "epsilon-r3.txt",
+          "gamma-r2.txt",
+          "theta-r2.txt"
+        ]
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "c571560f33fd44cecdd5e94935c05e168cbb7bc720b5cb68954a818c57fa3ac3"
+}

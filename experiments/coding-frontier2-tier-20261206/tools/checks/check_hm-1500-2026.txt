@@ -1,0 +1,3 @@
+  File "<project>\experiments\coding-frontier2-tier-20261206\tools\checks\check_hm.py", line 341
+    def with_fix(e, env):  # 
+SyntaxError: source code cannot contain null bytes

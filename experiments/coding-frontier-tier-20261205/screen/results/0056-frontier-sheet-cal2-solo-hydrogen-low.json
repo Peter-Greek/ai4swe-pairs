@@ -1,0 +1,16 @@
+{
+  "job_id": "0056-frontier-sheet-cal2-solo-hydrogen-low",
+  "status": "interrupted_native_call",
+  "success": false,
+  "failure_kind": "interrupted_native_call",
+  "active_seconds": 15.484000000000378,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 6543.138378,
+  "known_tokens": 13164,
+  "usage_complete": false,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T04:59:03.986314+00:00"
+}

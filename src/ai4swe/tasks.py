@@ -129,6 +129,9 @@ from .measurement_tasks import build as _build_measurement_tasks  # noqa: E402
 
 TASKS.update(_build_measurement_tasks(TASKS))
 
+from . import ui2_tasks as _ui2_tasks  # noqa: E402,F401 - registers seeded UI-2 fixtures (new version)
+from . import ui3_tasks as _ui3_tasks  # noqa: E402,F401 - registers the harder UI-3 browser fixtures (Dec 7)
+from . import ui4_tasks as _ui4_tasks  # noqa: E402,F401 - registers the second browser frontier design (Dec 8)
 from . import ui_tasks as _ui_tasks  # noqa: E402,F401 - registers public UI fixtures after Task exists
 
 

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task_id": "b2-invoices-cal",
+  "repeat": 1,
+  "condition": "solo-fixture",
+  "leader": null,
+  "worker": "fixture",
+  "index": 0,
+  "run_id": "0000-b2-invoices-cal-solo-fixture-r1",
+  "domain": "browser",
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "status": "completed",
+  "success": false,
+  "quality": 0.25,
+  "checks": {
+    "data-unchanged": {
+      "passed": true
+    },
+    "invoices": {
+      "passed": false
+    },
+    "total": {
+      "passed": false
+    },
+    "count": {
+      "passed": false
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 58.45300000000134,
+  "verification_seconds": 0.875,
+  "agent_seconds": 55.20300000000134,
+  "cleanup_seconds": 2.0309999999954016,
+  "tokens": 0,
+  "known_tokens": 0,
+  "token_usage_complete": true,
+  "model_calls": 16,
+  "tool_calls": 15,
+  "turns": 16,
+  "coordination_messages": 0,
+  "counters": {
+    "solo_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_tokens": 0,
+    "solo_model_seconds": 0
+  },
+  "estimated_usd": null,
+  "actual_usd": null,
+  "peak_harness_and_child_rss_bytes": 1926713344,
+  "peak_ollama_service_rss_bytes": 82526208,
+  "local_monetary_cost": null,
+  "finished_at": "2026-12-03T06:28:18.446077+00:00",
+  "worker_elapsed_seconds": 56.07800000000134,
+  "supervisor_overhead_seconds": 2.375
+}

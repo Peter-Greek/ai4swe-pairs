@@ -1,0 +1,513 @@
+{
+  "version": "unified-vm-suite-v1",
+  "created_at": "2026-12-08T13:04:36.358359+00:00",
+  "config": {
+    "name": "unified-vm-suite",
+    "models": [
+      {
+        "id": "hydrogen-low",
+        "provider": "google-subscription",
+        "model": "gemini-4-hydrogen",
+        "family": "google-gemini-4",
+        "base_url": "https://subscription.invalid",
+        "key_env": "",
+        "context": 262144,
+        "temperature": 0.2,
+        "revision": "mutable-subscription-alias",
+        "think": false,
+        "effort": "low",
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      },
+      {
+        "id": "haiku-low",
+        "provider": "claude-subscription",
+        "model": "claude-haiku-5-5",
+        "family": "anthropic-claude-5.5",
+        "base_url": "https://subscription.invalid",
+        "key_env": "",
+        "context": 262144,
+        "temperature": 0.2,
+        "revision": "mutable-subscription-alias",
+        "think": false,
+        "effort": "low",
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      },
+      {
+        "id": "opus-low",
+        "provider": "claude-subscription",
+        "model": "claude-opus-5-5",
+        "family": "anthropic-claude-5.5",
+        "base_url": "https://subscription.invalid",
+        "key_env": "",
+        "context": 262144,
+        "temperature": 0.2,
+        "revision": "mutable-subscription-alias",
+        "think": false,
+        "effort": "low",
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      }
+    ],
+    "task_ids": [
+      "b4-expenses-cal1",
+      "b4-allocation-cal1",
+      "b4-access-cal1",
+      "b4-rota-cal1",
+      "b4-claims-cal1",
+      "b4-expenses-cal2",
+      "b4-allocation-cal2",
+      "b4-access-cal2",
+      "b4-rota-cal2",
+      "b4-claims-cal2",
+      "b4-expenses-cal3",
+      "b4-allocation-cal3",
+      "b4-access-cal3",
+      "b4-rota-cal3",
+      "b4-claims-cal3"
+    ],
+    "repeats": 1,
+    "seed": 680,
+    "mode": "pilot",
+    "backend": "vm",
+    "limits": {
+      "seconds": 3000,
+      "tokens": 3000000,
+      "turns": 100,
+      "tool_calls": 80,
+      "output_tokens": 32768,
+      "verification_seconds": 40
+    },
+    "sampling": "full",
+    "pairing": "solo",
+    "protocol": "json-actions-v1"
+  },
+  "rows": [
+    {
+      "task_id": "b4-expenses-cal2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 0,
+      "run_id": "0000-b4-expenses-cal2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 1,
+      "run_id": "0001-b4-rota-cal1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 2,
+      "run_id": "0002-b4-allocation-cal1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 3,
+      "run_id": "0003-b4-expenses-cal1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 4,
+      "run_id": "0004-b4-claims-cal3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 5,
+      "run_id": "0005-b4-allocation-cal1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 6,
+      "run_id": "0006-b4-rota-cal1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 7,
+      "run_id": "0007-b4-access-cal1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 8,
+      "run_id": "0008-b4-allocation-cal1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal1",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 9,
+      "run_id": "0009-b4-claims-cal1-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 10,
+      "run_id": "0010-b4-allocation-cal2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 11,
+      "run_id": "0011-b4-expenses-cal2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 12,
+      "run_id": "0012-b4-expenses-cal1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 13,
+      "run_id": "0013-b4-claims-cal1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 14,
+      "run_id": "0014-b4-expenses-cal1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 15,
+      "run_id": "0015-b4-access-cal2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 16,
+      "run_id": "0016-b4-claims-cal2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 17,
+      "run_id": "0017-b4-allocation-cal3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 18,
+      "run_id": "0018-b4-access-cal2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 19,
+      "run_id": "0019-b4-rota-cal1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal1",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 20,
+      "run_id": "0020-b4-access-cal1-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 21,
+      "run_id": "0021-b4-rota-cal3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 22,
+      "run_id": "0022-b4-claims-cal2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 23,
+      "run_id": "0023-b4-claims-cal3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 24,
+      "run_id": "0024-b4-expenses-cal3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 25,
+      "run_id": "0025-b4-expenses-cal2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 26,
+      "run_id": "0026-b4-allocation-cal2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 27,
+      "run_id": "0027-b4-rota-cal2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 28,
+      "run_id": "0028-b4-rota-cal2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 29,
+      "run_id": "0029-b4-claims-cal1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 30,
+      "run_id": "0030-b4-claims-cal3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 31,
+      "run_id": "0031-b4-access-cal3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 32,
+      "run_id": "0032-b4-rota-cal3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-claims-cal2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 33,
+      "run_id": "0033-b4-claims-cal2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal2",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 34,
+      "run_id": "0034-b4-allocation-cal2-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 35,
+      "run_id": "0035-b4-allocation-cal3-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal2",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 36,
+      "run_id": "0036-b4-rota-cal2-solo-hydrogen-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 37,
+      "run_id": "0037-b4-access-cal3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal2",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 38,
+      "run_id": "0038-b4-access-cal2-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-allocation-cal3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 39,
+      "run_id": "0039-b4-allocation-cal3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal3",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 40,
+      "run_id": "0040-b4-expenses-cal3-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal1",
+      "repeat": 1,
+      "condition": "solo-opus-low",
+      "leader": null,
+      "worker": "opus-low",
+      "index": 41,
+      "run_id": "0041-b4-access-cal1-solo-opus-low-r1"
+    },
+    {
+      "task_id": "b4-access-cal3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 42,
+      "run_id": "0042-b4-access-cal3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-expenses-cal3",
+      "repeat": 1,
+      "condition": "solo-haiku-low",
+      "leader": null,
+      "worker": "haiku-low",
+      "index": 43,
+      "run_id": "0043-b4-expenses-cal3-solo-haiku-low-r1"
+    },
+    {
+      "task_id": "b4-rota-cal3",
+      "repeat": 1,
+      "condition": "solo-hydrogen-low",
+      "leader": null,
+      "worker": "hydrogen-low",
+      "index": 44,
+      "run_id": "0044-b4-rota-cal3-solo-hydrogen-low-r1"
+    }
+  ],
+  "source_hash": "1f69617c5aa08587d2378b382c1d02b3324e520c0b8afe4a466ccb244cab8140",
+  "suite_hash": "96550ffb995a8817cd602ad5567199b993ce8a72066cbd970f224aca0a6e36d2",
+  "ui_worker_sha256": "efcbf3f4ffca2c53e02acfce595dd8f8b4c17144c187f3a79a4e3bcee23d8aa8",
+  "baseline_sha256": "f060f818fc994b023c35c6ecddabf0e018f12a0deabce027fe5c9e96b8f8de7b",
+  "ui2_worker_sha256": "898f83e3cbf1541e101b382a08ea4616693a2387cb10fe7964fe43eeb598c1fe",
+  "task_suites": [
+    "ui-4"
+  ],
+  "native_call_seconds": 600,
+  "armed": false,
+  "modalities": {
+    "coding": "WASI Python",
+    "browser": "guest DOM/semantic",
+    "desktop": "guest native GTK, screenshot pixels and coordinates"
+  },
+  "provider_limits": {
+    "google-subscription": "headless stream is text-only; desktop visual unavailable"
+  },
+  "limitations": "pilot aliases, synthetic application fixtures; Google visual requires a separately verified adapter",
+  "plan_hash": "06116787e6331f4ab878e7f1c77945353061d66a5e9fb39b8f9c0232e7203ff3"
+}

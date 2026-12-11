@@ -395,6 +395,34 @@ def claude_stream_result(stdout, response_schema=None):
     return results[0]
 
 
+def claude_usage_limit(stdout):
+    """Return the reset text only for Claude's proven zero-usage usage-limit refusal, else None.
+
+    Matches the exact shape observed on Dec 3, 2026: one JSON result with HTTP 429 `usage_limit_reached`,
+    no model usage, zero counters, zero cost, no denials and one turn. Any other shape returns None and
+    keeps the conservative unknown-usage stop.
+    """
+    try:
+        data = json.loads(stdout)
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    usage = data.get('usage')
+    counters = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
+    if not (data.get('type') == 'result' and data.get('is_error') is True and data.get('api_error_status') == 429
+            and data.get('api_error') == 'usage_limit_reached' and data.get('api_error_type') == 'rate_limit_error'
+            and data.get('api_error_origin') == 'first_party' and data.get('terminal_reason') == 'api_error'
+            and data.get('modelUsage') == {} and data.get('permission_denials') == []
+            and data.get('num_turns') == 1 and data.get('total_cost_usd') == 0
+            and isinstance(usage, dict) and all(type(usage.get(k)) is int and usage[k] == 0 for k in counters)):
+        return None
+    text = data.get('result')
+    if not isinstance(text, str) or not text.startswith("You've hit your ") or 'limit' not in text or len(text) > 300:
+        return None
+    return text
+
+
 def terminal_usage(provider, stdout, requested_model, effort):
     """Recover accounting only. This never authorizes a failed response or tool event."""
     try:
@@ -449,7 +477,11 @@ def terminal_usage(provider, stdout, requested_model, effort):
         return None
 
 
-def parse_reply(provider, stdout, requested_model, effort, strict=False, response_schema=None):
+def parse_reply(provider, stdout, requested_model, effort, strict=False, response_schema=None,
+                recoverable_extra_turn=False):
+    """Validate one native reply. `recoverable_extra_turn` is set by an opted-in caller only when the
+    Claude argv disabled every native tool; a 2-turn reply is then charged but marked as a protocol
+    violation instead of stopping the workflow."""
     if provider == "codex-subscription":
         events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
         turn_started = False
@@ -539,7 +571,17 @@ def parse_reply(provider, stdout, requested_model, effort, strict=False, respons
     else:
         response = data.get('result', '') if provider == 'claude-subscription' else data.get('response', data.get('result', ''))
     if provider == "claude-subscription":
-        if ((response_schema is None and data.get('num_turns') != 1)
+        violation = ""
+        server_tools = usage.get('server_tool_use') or {}
+        subagents = data.get('subagent_stats') or {}
+        if (recoverable_extra_turn and strict and response_schema is None and data.get('num_turns') == 2
+                and data.get('permission_denials') == [] and data.get('is_error') is False
+                and data.get('subtype') == 'success' and isinstance(server_tools, dict)
+                and all(v == 0 for v in server_tools.values()) and subagents.get('spawned', 0) == 0):
+            # Tools were disabled in argv, nothing was denied and nothing ran: the reply is charged,
+            # but its action is not accepted (the engine asks for a valid action instead).
+            violation = 'claude-extra-native-turn'
+        elif ((response_schema is None and data.get('num_turns') != 1)
                 or (response_schema is not None and data.get('num_turns') not in {2, 3})
                 or data.get("permission_denials")):
             raise ProviderError("Claude attempted extra native turns/tools; calibration stopped")
@@ -553,7 +595,8 @@ def parse_reply(provider, stdout, requested_model, effort, strict=False, respons
                      model=requested_model, request_id=data.get("session_id", ""),
                      native_service_seconds=data.get("duration_api_ms", 0) / 1000,
                      native_turns=data.get('num_turns'),
-                     requested_model=requested_model, effort=effort, transport=provider)
+                     requested_model=requested_model, effort=effort, transport=provider,
+                     protocol_violation=violation)
     if data.get("status") != "SUCCESS" or data.get("num_turns") not in ({1, 2} if response_schema is not None else {1}):
         raise ProviderError("Google native turn failed or attempted extra turns/tools; stopped without resubmission")
     inp, cached = usage.get('input_tokens'), usage.get('cache_read_tokens', 0)

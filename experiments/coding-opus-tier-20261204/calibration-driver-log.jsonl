@@ -1,0 +1,7 @@
+{"at": "2026-12-04T15:31:07.129597+00:00", "event": "driver_start", "campaign": "calibration", "end": "2026-12-04 16:31:07.129597+00:00"}
+{"at": "2026-12-04T15:31:08.745791+00:00", "event": "gauge", "label": "calibration-before", "five_hour": 0, "seven_day": 0.1, "five_hour_resets_at": 1796416200, "decision": "ok", "error": null}
+{"at": "2026-12-04T15:31:09.146466+00:00", "event": "status", "done": 0, "planned": 14, "passed": 0, "pending": 14, "phase": null, "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null], "codex-subscription": ["ready", 0.0, null], "google-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-04T15:31:09.146466+00:00", "event": "session_start", "minutes": 45, "log": "calibration-session-01.log"}
+{"at": "2026-12-04T15:36:39.155796+00:00", "event": "session_end", "exit_code": 0}
+{"at": "2026-12-04T15:36:39.541636+00:00", "event": "status", "done": 14, "planned": 14, "passed": 10, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null], "codex-subscription": ["ready", 0.0, null], "google-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-04T15:36:39.928917+00:00", "event": "driver_end", "reason": "complete", "status": {"done": 14, "planned": 14, "passed": 10, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"claude-subscription": ["ready", 0.0, null], "codex-subscription": ["ready", 0.0, null], "google-subscription": ["ready", 0.0, null]}}}

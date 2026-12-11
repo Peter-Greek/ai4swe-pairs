@@ -1,0 +1,16 @@
+{
+  "job_id": "0022-frontier2-sqlmini-r2-solo-opus-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 295.8430000000517,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 298.400695,
+  "known_tokens": 51827,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-07T13:28:55.184243+00:00"
+}

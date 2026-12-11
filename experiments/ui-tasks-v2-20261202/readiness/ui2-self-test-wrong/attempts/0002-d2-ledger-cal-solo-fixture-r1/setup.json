@@ -1,0 +1,10 @@
+{
+  "seconds": 32.90699999999924,
+  "modality": "desktop-visual",
+  "geometry": [
+    1920,
+    1080
+  ],
+  "worker_sha256": "7b5c5c5f3984e9ccf74fee460c31e10ff7c4b7da88cae325aa5855ff361d629e",
+  "suite": "ui-2"
+}

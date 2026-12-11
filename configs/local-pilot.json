@@ -1,0 +1,31 @@
+{
+  "name": "local-coding-pilot",
+  "mode": "pilot",
+  "backend": "wasi",
+  "seed": 680,
+  "repeats": 1,
+  "task_ids": ["code-clamp"],
+  "limits": {"seconds": 240, "tokens": 24000, "turns": 20, "tool_calls": 12, "output_tokens": 1024},
+  "models": [
+    {
+      "id": "qwen-coder",
+      "provider": "ollama",
+      "model": "hf.co/unsloth/Qwen3-Coder-Next-GGUF:UD-IQ1_S",
+      "family": "qwen3-coder-next",
+      "revision": "afe96988066c",
+      "context": 8192,
+      "temperature": 0.2,
+      "think": false
+    },
+    {
+      "id": "qwen-general",
+      "provider": "ollama",
+      "model": "qwen3.8:27b",
+      "family": "qwen35-27b",
+      "revision": "aaee06c39dcf",
+      "context": 8192,
+      "temperature": 0.2,
+      "think": false
+    }
+  ]
+}

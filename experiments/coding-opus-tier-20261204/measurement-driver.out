@@ -1,0 +1,8 @@
+{"at": "2026-12-04T15:36:58.409358+00:00", "event": "driver_start", "campaign": "measurement", "end": "2026-12-04 21:36:58.409358+00:00"}
+{"at": "2026-12-04T15:37:00.045405+00:00", "event": "gauge", "label": "measurement-before", "five_hour": 0.03, "seven_day": 0.1, "five_hour_resets_at": 1796416200, "decision": "ok", "error": null}
+{"at": "2026-12-04T15:37:00.447901+00:00", "event": "status", "done": 0, "planned": 256, "passed": 0, "pending": 256, "phase": null, "session_error": null, "error": null, "providers": {"codex-subscription": ["ready", 0.0, null], "google-subscription": ["ready", 0.0, null], "claude-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-04T15:37:00.448900+00:00", "event": "session_start", "minutes": 240, "log": "measurement-session-01.log"}
+{"at": "2026-12-04T16:17:02.214826+00:00", "event": "gauge", "label": "measurement-during", "five_hour": 0.17, "seven_day": 0.11, "five_hour_resets_at": 1796416200, "decision": "ok", "error": null}
+{"at": "2026-12-04T16:47:02.245958+00:00", "event": "session_end", "exit_code": 0}
+{"at": "2026-12-04T16:47:02.646151+00:00", "event": "status", "done": 256, "planned": 256, "passed": 230, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"codex-subscription": ["ready", 0.0, null], "google-subscription": ["ready", 0.0, null], "claude-subscription": ["ready", 0.0, null]}}
+{"at": "2026-12-04T16:47:03.043904+00:00", "event": "driver_end", "reason": "complete", "status": {"done": 256, "planned": 256, "passed": 230, "pending": 0, "phase": "complete", "session_error": null, "error": null, "providers": {"codex-subscription": ["ready", 0.0, null], "google-subscription": ["ready", 0.0, null], "claude-subscription": ["ready", 0.0, null]}}}

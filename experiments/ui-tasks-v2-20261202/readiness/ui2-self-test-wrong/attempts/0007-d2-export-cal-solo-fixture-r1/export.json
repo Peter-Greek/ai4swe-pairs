@@ -1,0 +1,43 @@
+{
+  "values": {
+    "region": "South",
+    "columns": [
+      "Units",
+      "Unit price",
+      "Revenue"
+    ],
+    "total": [],
+    "formats": [
+      "CSV",
+      "Text"
+    ],
+    "filename": "south-q4-82",
+    "checked": "3076"
+  },
+  "events": [
+    {
+      "action": "export",
+      "values": {
+        "region": "South",
+        "columns": [
+          "Units",
+          "Unit price",
+          "Revenue"
+        ],
+        "total": [],
+        "formats": [
+          "CSV",
+          "Text"
+        ],
+        "filename": "south-q4-82",
+        "checked": "3076"
+      },
+      "number": 1,
+      "artifacts": {
+        "south-q4-82.csv": "Units,Unit price,Revenue\n8,18,144\n19,54,1026\n7,3,21\n6,42,252\n9,23,207\n31,46,1426\n",
+        "south-q4-82.txt": "Units | Unit price | Revenue\n8 | 18 | 144\n19 | 54 | 1026\n7 | 3 | 21\n6 | 42 | 252\n9 | 23 | 207\n31 | 46 | 1426\n"
+      }
+    }
+  ],
+  "data_sha256": "bb4d273cd5e414a487c21accb97577c1364bd10e5dd8ca3b0a9f96730d6d5c9f"
+}

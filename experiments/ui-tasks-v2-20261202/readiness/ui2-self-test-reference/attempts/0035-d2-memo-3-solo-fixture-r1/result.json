@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "task_id": "d2-memo-3",
+  "repeat": 1,
+  "condition": "solo-fixture",
+  "leader": null,
+  "worker": "fixture",
+  "index": 35,
+  "run_id": "0035-d2-memo-3-solo-fixture-r1",
+  "domain": "desktop",
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "status": "completed",
+  "success": true,
+  "quality": 1.0,
+  "checks": {
+    "data-unchanged": {
+      "passed": true
+    },
+    "save-recorded": {
+      "passed": true
+    },
+    "title": {
+      "passed": true
+    },
+    "owner": {
+      "passed": true
+    },
+    "due": {
+      "passed": true
+    },
+    "reviewer": {
+      "passed": true
+    },
+    "classification": {
+      "passed": true
+    },
+    "distribution": {
+      "passed": true
+    },
+    "no-unsaved-changes": {
+      "passed": true
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 49.86000000000058,
+  "verification_seconds": 0.8439999999973224,
+  "agent_seconds": 46.81199999999808,
+  "cleanup_seconds": 1.8590000000040163,
+  "tokens": 0,
+  "known_tokens": 0,
+  "token_usage_complete": true,
+  "model_calls": 11,
+  "tool_calls": 10,
+  "turns": 11,
+  "coordination_messages": 0,
+  "counters": {
+    "solo_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_tokens": 0,
+    "solo_model_seconds": 0
+  },
+  "estimated_usd": null,
+  "actual_usd": null,
+  "peak_harness_and_child_rss_bytes": 1372233728,
+  "peak_ollama_service_rss_bytes": 82280448,
+  "local_monetary_cost": null,
+  "finished_at": "2026-12-03T06:23:51.110463+00:00",
+  "worker_elapsed_seconds": 47.6559999999954,
+  "supervisor_overhead_seconds": 2.2040000000051805
+}

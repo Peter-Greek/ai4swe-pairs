@@ -166,8 +166,8 @@ class Environment:
 class SimulatedEnvironment(Environment):
     """Explicitly synthetic control simulation for deterministic infrastructure tests."""
     def prepare(self):
-        if self.task.suite == 'ui-1':
-            raise ValueError('UI-1 fixtures require the disposable VM backend; state simulation is not admitted')
+        if self.task.suite in {'ui-1', 'ui-2', 'ui-2-visual', 'ui-3', 'ui-4'}:
+            raise ValueError('UI-1/UI-2 fixtures require the disposable VM backend; state simulation is not admitted')
         super().prepare()
         if self.task.domain == "desktop":
             self.write_document(self.state)
@@ -392,6 +392,9 @@ class DesktopEnvironment(Environment):
 def make_environment(task, root, backend):
     if backend == "simulated":
         return SimulatedEnvironment(task, root)
+    if backend == 'vm' and task.domain != 'coding' and task.suite in {'ui-2', 'ui-2-visual', 'ui-3', 'ui-4'}:
+        from .vm_ui2 import VM2Environment
+        return VM2Environment(task, root)
     if backend == 'vm' and task.domain != 'coding':
         from .vm_ui import VMEnvironment
         return VMEnvironment(task, root)

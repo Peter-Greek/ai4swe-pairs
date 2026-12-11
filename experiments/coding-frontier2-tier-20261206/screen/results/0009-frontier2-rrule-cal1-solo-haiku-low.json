@@ -1,0 +1,16 @@
+{
+  "job_id": "0009-frontier2-rrule-cal1-solo-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 311.50000000001455,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 313.827514,
+  "known_tokens": 95224,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T22:55:30.452877+00:00"
+}

@@ -1,0 +1,435 @@
+{
+  "data_role": "calibration",
+  "bands": {
+    "screen": {
+      "instances": 15,
+      "workflows": 105,
+      "by_condition": {
+        "opus-low-plans-haiku-low": {
+          "completed": 15,
+          "missing": 0,
+          "rate": 0.0
+        },
+        "opus-low-plans-hydrogen-low": {
+          "completed": 15,
+          "missing": 0,
+          "rate": 0.7333
+        },
+        "opus-low-plans-luna-low": {
+          "completed": 15,
+          "missing": 0,
+          "rate": 0.2667
+        },
+        "solo-haiku-low": {
+          "completed": 14,
+          "missing": 1,
+          "rate": 0.1429
+        },
+        "solo-hydrogen-low": {
+          "completed": 15,
+          "missing": 0,
+          "rate": 0.7333
+        },
+        "solo-luna-low": {
+          "completed": 14,
+          "missing": 1,
+          "rate": 0.0
+        },
+        "solo-opus-low": {
+          "completed": 15,
+          "missing": 0,
+          "rate": 0.9333
+        }
+      },
+      "primary_delta_opus": {
+        "n_instances": 15,
+        "n_pairs": 43,
+        "estimate": 0.0233,
+        "ci95": [
+          -0.0732,
+          0.119
+        ],
+        "upper95_one_sided": 0.1111,
+        "decision": "inconclusive",
+        "per_coder": {
+          "luna-low": {
+            "n_instances": 14,
+            "n_pairs": 14,
+            "estimate": 0.2143,
+            "ci95": [
+              0.0,
+              0.4286
+            ],
+            "upper95_one_sided": 0.4286
+          },
+          "hydrogen-low": {
+            "n_instances": 15,
+            "n_pairs": 15,
+            "estimate": 0.0,
+            "ci95": [
+              -0.2,
+              0.2
+            ],
+            "upper95_one_sided": 0.1333
+          },
+          "haiku-low": {
+            "n_instances": 14,
+            "n_pairs": 14,
+            "estimate": -0.1429,
+            "ci95": [
+              -0.3571,
+              0.0
+            ],
+            "upper95_one_sided": 0.0
+          }
+        }
+      },
+      "secondary": {
+        "opus_solo_minus_opus_planned_pair": {
+          "n_instances": 15,
+          "n_pairs": 45,
+          "estimate": 0.6,
+          "ci95": [
+            0.4444,
+            0.7333
+          ],
+          "upper95_one_sided": 0.7111
+        },
+        "partial_credit": {
+          "delta_opus": {
+            "n_instances": 15,
+            "n_pairs": 43,
+            "estimate": -0.0694,
+            "ci95": [
+              -0.2019,
+              0.0502
+            ],
+            "upper95_one_sided": 0.0357
+          },
+          "by_condition": {
+            "opus-low-plans-haiku-low": {
+              "completed": 15,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "opus-low-plans-hydrogen-low": {
+              "completed": 15,
+              "missing": 0,
+              "rate": 0.798
+            },
+            "opus-low-plans-luna-low": {
+              "completed": 15,
+              "missing": 0,
+              "rate": 0.5809
+            },
+            "solo-haiku-low": {
+              "completed": 14,
+              "missing": 1,
+              "rate": 0.1429
+            },
+            "solo-hydrogen-low": {
+              "completed": 15,
+              "missing": 0,
+              "rate": 0.8946
+            },
+            "solo-luna-low": {
+              "completed": 14,
+              "missing": 1,
+              "rate": 0.518
+            },
+            "solo-opus-low": {
+              "completed": 15,
+              "missing": 0,
+              "rate": 0.9927
+            }
+          }
+        },
+        "by_family_condition": {
+          "hm": {
+            "opus-low-plans-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "opus-low-plans-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            },
+            "opus-low-plans-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.3333
+            },
+            "solo-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.6667
+            },
+            "solo-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-opus-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            }
+          },
+          "perft": {
+            "opus-low-plans-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "opus-low-plans-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            },
+            "opus-low-plans-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            },
+            "solo-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-opus-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            }
+          },
+          "rrule": {
+            "opus-low-plans-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "opus-low-plans-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.6667
+            },
+            "opus-low-plans-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.3333
+            },
+            "solo-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.6667
+            },
+            "solo-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-opus-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            }
+          },
+          "sheet": {
+            "opus-low-plans-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "opus-low-plans-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            },
+            "opus-low-plans-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.6667
+            },
+            "solo-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.6667
+            },
+            "solo-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            },
+            "solo-luna-low": {
+              "completed": 2,
+              "missing": 1,
+              "rate": 0.0
+            },
+            "solo-opus-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 1.0
+            }
+          },
+          "sqlmini": {
+            "opus-low-plans-haiku-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "opus-low-plans-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "opus-low-plans-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-haiku-low": {
+              "completed": 2,
+              "missing": 1,
+              "rate": 0.0
+            },
+            "solo-hydrogen-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.3333
+            },
+            "solo-luna-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.0
+            },
+            "solo-opus-low": {
+              "completed": 3,
+              "missing": 0,
+              "rate": 0.6667
+            }
+          }
+        },
+        "plan_length": {
+          "haiku-low": {
+            "n": 14,
+            "median_chars": 4000.0,
+            "at_cap_rate": 0.5714
+          },
+          "hydrogen-low": {
+            "n": 14,
+            "median_chars": 3518.5,
+            "at_cap_rate": 0.1429
+          },
+          "luna-low": {
+            "n": 14,
+            "median_chars": 1710.0,
+            "at_cap_rate": 0.0
+          },
+          "opus-low": {
+            "n": 60,
+            "median_chars": 4000.0,
+            "at_cap_rate": 0.5833
+          }
+        },
+        "plan_length_vs_pair_success_spearman": {
+          "opus-low": -0.0768
+        },
+        "correlations_within_coder_spearman": {
+          "n": 43,
+          "planner_solo_vs_pair": -0.1437,
+          "coder_solo_vs_pair": 0.3703
+        },
+        "cost_by_condition": {
+          "opus-low-plans-haiku-low": {
+            "mean_tokens": 91621,
+            "mean_active_seconds": 302.9,
+            "mean_calls": 2.0
+          },
+          "opus-low-plans-hydrogen-low": {
+            "mean_tokens": 39668,
+            "mean_active_seconds": 71.1,
+            "mean_calls": 2.0
+          },
+          "opus-low-plans-luna-low": {
+            "mean_tokens": 21032,
+            "mean_active_seconds": 94.3,
+            "mean_calls": 2.0
+          },
+          "solo-haiku-low": {
+            "mean_tokens": 83960,
+            "mean_active_seconds": 274.1,
+            "mean_calls": 2.0
+          },
+          "solo-hydrogen-low": {
+            "mean_tokens": 42603,
+            "mean_active_seconds": 74.4,
+            "mean_calls": 1.93
+          },
+          "solo-luna-low": {
+            "mean_tokens": 26461,
+            "mean_active_seconds": 93.0,
+            "mean_calls": 2.0
+          },
+          "solo-opus-low": {
+            "mean_tokens": 17538,
+            "mean_active_seconds": 75.8,
+            "mean_calls": 2.0
+          }
+        },
+        "failure_taxonomy": {
+          "opus-low-plans-haiku-low": {
+            "output_token_cap": 14,
+            "output_format": 1
+          },
+          "opus-low-plans-hydrogen-low": {
+            "passed": 11,
+            "output_limit": 3,
+            "incorrect": 1
+          },
+          "opus-low-plans-luna-low": {
+            "incorrect": 11,
+            "passed": 4
+          },
+          "solo-haiku-low": {
+            "output_token_cap": 12,
+            "passed": 2
+          },
+          "solo-hydrogen-low": {
+            "incorrect": 3,
+            "passed": 11,
+            "unverified_native_event": 1
+          },
+          "solo-luna-low": {
+            "incorrect": 14
+          },
+          "solo-opus-low": {
+            "passed": 14,
+            "incorrect": 1
+          }
+        }
+      }
+    }
+  }
+}

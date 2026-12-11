@@ -1,0 +1,1 @@
+Explicit stop by the claude4 session at 2026-12-06T05:03:06Z: restart driver with a hidden console (visible console windows took focus)

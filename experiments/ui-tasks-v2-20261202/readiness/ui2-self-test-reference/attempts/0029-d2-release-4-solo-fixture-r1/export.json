@@ -1,0 +1,23 @@
+{
+  "values": {
+    "files": [
+      "delta-r1.txt",
+      "epsilon-r2.txt",
+      "theta-r1.txt"
+    ]
+  },
+  "events": [
+    {
+      "action": "publish",
+      "values": {
+        "files": [
+          "delta-r1.txt",
+          "epsilon-r2.txt",
+          "theta-r1.txt"
+        ]
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "b3ae520baed9b540e487b25e6b273d8d71304d8062bd1bd4ed737d98addbfe4a"
+}

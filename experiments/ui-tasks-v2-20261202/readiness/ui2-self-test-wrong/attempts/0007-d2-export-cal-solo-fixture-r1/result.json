@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "task_id": "d2-export-cal",
+  "repeat": 1,
+  "condition": "solo-fixture",
+  "leader": null,
+  "worker": "fixture",
+  "index": 7,
+  "run_id": "0007-d2-export-cal-solo-fixture-r1",
+  "domain": "desktop",
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "status": "completed",
+  "success": false,
+  "quality": 0.8,
+  "checks": {
+    "data-unchanged": {
+      "passed": true
+    },
+    "export-recorded": {
+      "passed": true
+    },
+    "region": {
+      "passed": true
+    },
+    "columns": {
+      "passed": true
+    },
+    "total": {
+      "passed": false
+    },
+    "formats": {
+      "passed": true
+    },
+    "filename": {
+      "passed": true
+    },
+    "checked": {
+      "passed": true
+    },
+    "no-unsaved-changes": {
+      "passed": true
+    },
+    "artifacts": {
+      "passed": false
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 62.17199999999866,
+  "verification_seconds": 0.8589999999967404,
+  "agent_seconds": 56.03199999999924,
+  "cleanup_seconds": 4.922000000005937,
+  "tokens": 0,
+  "known_tokens": 0,
+  "token_usage_complete": true,
+  "model_calls": 16,
+  "tool_calls": 15,
+  "turns": 16,
+  "coordination_messages": 0,
+  "counters": {
+    "solo_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_tokens": 0,
+    "solo_model_seconds": 0
+  },
+  "estimated_usd": null,
+  "actual_usd": null,
+  "peak_harness_and_child_rss_bytes": 1386057728,
+  "peak_ollama_service_rss_bytes": 82427904,
+  "local_monetary_cost": null,
+  "finished_at": "2026-12-03T06:35:18.421583+00:00",
+  "worker_elapsed_seconds": 56.890999999995984,
+  "supervisor_overhead_seconds": 5.2810000000026776
+}

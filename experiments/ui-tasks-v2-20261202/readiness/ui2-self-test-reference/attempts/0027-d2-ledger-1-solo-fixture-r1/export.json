@@ -1,0 +1,21 @@
+{
+  "values": {
+    "balance-ash": "105",
+    "balance-birch": "40",
+    "balance-cedar": "215",
+    "balance-dune": "155"
+  },
+  "events": [
+    {
+      "action": "post",
+      "values": {
+        "balance-ash": "105",
+        "balance-birch": "40",
+        "balance-cedar": "215",
+        "balance-dune": "155"
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "18d951ba637c2ed7fa2e2159c35aaf4e9b6e9428a8209c159c8a2950ac07f548"
+}

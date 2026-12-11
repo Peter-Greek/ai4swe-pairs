@@ -34,6 +34,11 @@ def link_google_auth(home):
         (target / name).symlink_to(source / name)
 
 
+# Claude sign-in profile used for study calls. Since Dec 4, 2026: the CSCI 680 team plan in ~/.claude2
+# (the `claude2` guest command). Earlier cohorts used the default ~/.claude profile (frozen in their sources).
+CLAUDE_PROFILE = '.claude2'
+
+
 def safe_env():
     user = Path.home()
     return {'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': str(user), 'LANG': 'C.UTF-8',
@@ -63,12 +68,15 @@ def main():
                 hashes[str(binary)] = hashlib.sha256(binary.read_bytes()).hexdigest()
             account = globals()['codex_account'](exe)
         elif name == 'claude':
-            result = subprocess.run([exe, 'auth', 'status'], env=safe_env(), capture_output=True, text=True, timeout=15)
+            profile = Path.home() / CLAUDE_PROFILE
+            result = subprocess.run([exe, 'auth', 'status'], env={**safe_env(), 'CLAUDE_CONFIG_DIR': str(profile)},
+                                    capture_output=True, text=True, timeout=15)
             auth = json.loads(result.stdout)
-            config = json.loads((Path.home() / '.claude.json').read_text())
+            config = json.loads((profile / '.claude.json').read_text())
             native = config.get('oauthAccount') or {}
-            account = {k: auth.get(k) for k in ['loggedIn', 'authMethod', 'apiProvider']}
-            account.update({k: native.get(k) for k in ['hasExtraUsageEnabled', 'billingType', 'profileFetchedAt']})
+            account = {k: auth.get(k) for k in ['loggedIn', 'authMethod', 'apiProvider', 'subscriptionType']}
+            account.update({k: native.get(k) for k in ['hasExtraUsageEnabled', 'billingType', 'profileFetchedAt', 'seatTier']})
+            account['profile'] = CLAUDE_PROFILE
         else:
             globals()['check_google_customizations']()
             settings = Path.home() / '.gemini/antigravity-cli/settings.json'
@@ -110,7 +118,7 @@ def main():
             raise ValueError('Google tools/paid credit routes must be denied')
         if packet.get('images'):
             raise ValueError('Google headless image input is unsupported; no OCR/text fallback')
-    timeout = min(240, max(1, int(packet['timeout'])))
+    timeout = min(2700, max(1, int(packet['timeout'])))
     unit = packet.get('unit') or 'ai4swe-call-' + uuid.uuid4().hex
     if not __import__('re').fullmatch(r'ai4swe-call-[0-9a-f]{32}', unit):
         raise ValueError('Invalid owned native unit')
@@ -165,12 +173,19 @@ def main():
         env.update(HOME=str(root / 'home'), TMPDIR=str(root / 'temp'),
                    XDG_CONFIG_HOME=str(root / 'home/.config'), XDG_CACHE_HOME=str(root / 'home/.cache'))
         if name in {'codex', 'claude'}:
-            env['CODEX_HOME' if name == 'codex' else 'CLAUDE_CONFIG_DIR'] = str(Path.home() / ('.codex' if name == 'codex' else '.claude'))
+            env['CODEX_HOME' if name == 'codex' else 'CLAUDE_CONFIG_DIR'] = str(Path.home() / ('.codex' if name == 'codex' else CLAUDE_PROFILE))
         output_tokens = packet['max_output']
-        if type(output_tokens) is not int or not 1 <= output_tokens <= 8192:
-            raise ValueError('Requested output bound must be 1..8192')
+        if type(output_tokens) is not int or not 1 <= output_tokens <= 128000:
+            raise ValueError('Requested output bound must be 1..128000')
         if name == 'claude':
             env['CLAUDE_CODE_MAX_OUTPUT_TOKENS'] = str(output_tokens)
+            if packet.get('thinking') == 'off':
+                # Exploratory Haiku probe: Claude Code without thinking (allowed at effort high or below).
+                env['MAX_THINKING_TOKENS'] = '0'
+                env['CLAUDE_CODE_DISABLE_THINKING'] = '1'
+                position = argv.index('--settings') + 1
+                argv = list(argv)
+                argv[position] = json.dumps({**json.loads(argv[position]), 'alwaysThinkingEnabled': False})
         args = ['systemd-run', '--user', '--quiet', '--wait', '--pipe', '--collect', '--unit=' + unit,
                 '--working-directory=' + str(root / 'work'), '-p', f'RuntimeMaxSec={timeout}',
                 '-p', 'KillMode=control-group', '-p', 'MemoryMax=2147483648', '-p', 'CPUQuota=200%',
@@ -183,7 +198,7 @@ def main():
                 process.stdin.close()
                 deadline = time.monotonic() + timeout + 5
                 while process.poll() is None:
-                    if time.monotonic() > deadline or sum((root / p).stat().st_size for p in ['out', 'err']) > 1_000_000:
+                    if time.monotonic() > deadline or sum((root / p).stat().st_size for p in ['out', 'err']) > 6_000_000:
                         raise TimeoutError('Guest client deadline/output bound; no retry')
                     time.sleep(.1)
             print(json.dumps({'exit_code': process.returncode, 'stdout': (root / 'out').read_text(errors='replace'),

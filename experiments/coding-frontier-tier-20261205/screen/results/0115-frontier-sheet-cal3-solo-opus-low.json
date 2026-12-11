@@ -1,0 +1,178 @@
+{
+  "job_id": "0115-frontier-sheet-cal3-solo-opus-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 46.921000000002095,
+  "grader_seconds": 3.389999999999418,
+  "queue_to_finish_seconds": 49.362203,
+  "known_tokens": 12956,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1172016872,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 1,
+      "failures": [
+        {
+          "id": "chain",
+          "expected": {
+            "id": "chain",
+            "value": {
+              "A1": 4,
+              "A2": 12,
+              "B1": 15,
+              "B2": -3
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "chain",
+            "value": {
+              "A1": 4,
+              "A2": 1,
+              "B1": 5,
+              "B2": -3
+            },
+            "exception": null,
+            "mutated": false
+          }
+        },
+        {
+          "id": "cycle",
+          "expected": {
+            "id": "cycle",
+            "value": {
+              "A1": "#CYCLE!",
+              "B1": "#CYCLE!",
+              "C1": "#CYCLE!",
+              "D1": 2
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "cycle",
+            "value": {
+              "A1": "#CYCLE!",
+              "B1": "#CYCLE!",
+              "C1": "#CYCLE!",
+              "D1": 0
+            },
+            "exception": null,
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "syntax-and-errors": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1184315636,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 14,
+      "passed_cases": 9,
+      "failures": [
+        {
+          "id": "edge-0"
+        },
+        {
+          "id": "edge-6"
+        },
+        {
+          "id": "edge-7"
+        },
+        {
+          "id": "edge-10"
+        },
+        {
+          "id": "edge-11"
+        }
+      ]
+    },
+    "seeded-sheets": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26599999999598367,
+      "fuel_used": 1207343901,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 20,
+      "passed_cases": 17,
+      "failures": [
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-2"
+        },
+        {
+          "id": "seeded-12"
+        }
+      ]
+    },
+    "holdout-chain": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28100000000267755,
+      "fuel_used": 1499431571,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "chain-0"
+        }
+      ]
+    },
+    "holdout-ranges": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.31300000000192085,
+      "fuel_used": 1770148661,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:55:28.338422+00:00"
+}

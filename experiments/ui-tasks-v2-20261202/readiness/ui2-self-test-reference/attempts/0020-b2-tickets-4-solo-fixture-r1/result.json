@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "task_id": "b2-tickets-4",
+  "repeat": 1,
+  "condition": "solo-fixture",
+  "leader": null,
+  "worker": "fixture",
+  "index": 20,
+  "run_id": "0020-b2-tickets-4-solo-fixture-r1",
+  "domain": "browser",
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "status": "completed",
+  "success": true,
+  "quality": 1.0,
+  "checks": {
+    "data-unchanged": {
+      "passed": true
+    },
+    "ticket-T-146": {
+      "passed": true
+    },
+    "ticket-T-294": {
+      "passed": true
+    },
+    "ticket-T-374": {
+      "passed": true
+    },
+    "ticket-T-447": {
+      "passed": true
+    },
+    "ticket-T-468": {
+      "passed": true
+    },
+    "ticket-T-526": {
+      "passed": true
+    },
+    "ticket-T-593": {
+      "passed": true
+    },
+    "ticket-T-596": {
+      "passed": true
+    },
+    "ticket-T-623": {
+      "passed": true
+    },
+    "ticket-T-742": {
+      "passed": true
+    },
+    "ticket-T-863": {
+      "passed": true
+    },
+    "ticket-T-922": {
+      "passed": true
+    },
+    "no-unknown-tickets": {
+      "passed": true
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 76.56199999999808,
+  "verification_seconds": 0.9060000000026776,
+  "agent_seconds": 72.60899999999674,
+  "cleanup_seconds": 2.7039999999979045,
+  "tokens": 0,
+  "known_tokens": 0,
+  "token_usage_complete": true,
+  "model_calls": 21,
+  "tool_calls": 20,
+  "turns": 21,
+  "coordination_messages": 0,
+  "counters": {
+    "solo_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_tokens": 0,
+    "solo_model_seconds": 0
+  },
+  "estimated_usd": null,
+  "actual_usd": null,
+  "peak_harness_and_child_rss_bytes": 1921953792,
+  "peak_ollama_service_rss_bytes": 82563072,
+  "local_monetary_cost": null,
+  "finished_at": "2026-12-03T06:07:54.130563+00:00",
+  "worker_elapsed_seconds": 73.51499999999942,
+  "supervisor_overhead_seconds": 3.0469999999986612
+}

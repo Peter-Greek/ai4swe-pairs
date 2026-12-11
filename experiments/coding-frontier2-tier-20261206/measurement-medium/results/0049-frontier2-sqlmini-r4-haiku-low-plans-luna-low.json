@@ -1,0 +1,346 @@
+{
+  "job_id": "0049-frontier2-sqlmini-r4-haiku-low-plans-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 131.48399999999674,
+  "grader_seconds": 4.125,
+  "queue_to_finish_seconds": 134.56702,
+  "known_tokens": 25704,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1243201024,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 1,
+      "failures": [
+        {
+          "id": "join-group",
+          "expected": {
+            "id": "join-group",
+            "value": {
+              "columns": [
+                "cat",
+                "n",
+                "revenue"
+              ],
+              "rows": [
+                [
+                  "office",
+                  2,
+                  45
+                ],
+                [
+                  "home",
+                  1,
+                  16
+                ]
+              ]
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "join-group",
+            "value": null,
+            "exception": "ValueError",
+            "mutated": false
+          }
+        },
+        {
+          "id": "nulls",
+          "expected": {
+            "id": "nulls",
+            "value": {
+              "columns": [
+                "name",
+                "price / 2",
+                "price IS NULL",
+                "cat IN ('home', NULL)"
+              ],
+              "rows": [
+                [
+                  "ink",
+                  null,
+                  1,
+                  null
+                ],
+                [
+                  "pen",
+                  1,
+                  0,
+                  null
+                ],
+                [
+                  "lamp",
+                  12,
+                  0,
+                  1
+                ],
+                [
+                  "mug",
+                  4,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "nulls",
+            "value": {
+              "columns": [
+                "name",
+                "price / 2",
+                "price IS NULL",
+                "cat IN ('home', NULL)"
+              ],
+              "rows": [
+                [
+                  "tape",
+                  1,
+                  0,
+                  null
+                ],
+                [
+                  "ink",
+                  null,
+                  1,
+                  null
+                ],
+                [
+                  "pen",
+                  1,
+                  0,
+                  null
+                ],
+                [
+                  "lamp",
+                  12,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "exception": null,
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "syntax-and-semantics": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1302230484,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 48,
+      "passed_cases": 36,
+      "failures": [
+        {
+          "id": "edge-2"
+        },
+        {
+          "id": "edge-3"
+        },
+        {
+          "id": "edge-4"
+        },
+        {
+          "id": "edge-5"
+        },
+        {
+          "id": "edge-9"
+        },
+        {
+          "id": "edge-10"
+        },
+        {
+          "id": "edge-11"
+        },
+        {
+          "id": "edge-12"
+        },
+        {
+          "id": "edge-13"
+        },
+        {
+          "id": "edge-15"
+        },
+        {
+          "id": "edge-18"
+        },
+        {
+          "id": "edge-46"
+        }
+      ]
+    },
+    "seeded-queries": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2659999999741558,
+      "fuel_used": 1325618408,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 36,
+      "passed_cases": 12,
+      "failures": [
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-3"
+        },
+        {
+          "id": "seeded-4"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-6"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-14"
+        },
+        {
+          "id": "seeded-15"
+        },
+        {
+          "id": "seeded-16"
+        },
+        {
+          "id": "seeded-18"
+        },
+        {
+          "id": "seeded-19"
+        },
+        {
+          "id": "seeded-21"
+        },
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-24"
+        },
+        {
+          "id": "seeded-25"
+        },
+        {
+          "id": "seeded-27"
+        },
+        {
+          "id": "seeded-30"
+        },
+        {
+          "id": "seeded-31"
+        },
+        {
+          "id": "seeded-32"
+        },
+        {
+          "id": "seeded-33"
+        },
+        {
+          "id": "seeded-34"
+        }
+      ]
+    },
+    "holdout-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28099999998812564,
+      "fuel_used": 1393313882,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "join-0"
+        }
+      ]
+    },
+    "holdout-left-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28099999998812564,
+      "fuel_used": 1371976817,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "left-0"
+        }
+      ]
+    },
+    "holdout-mixed": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.5929999999934807,
+      "fuel_used": 6776734642,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-07T14:15:58.133098+00:00"
+}

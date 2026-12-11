@@ -1,0 +1,19 @@
+{
+ "dateutil": {
+  "month-ordinals:impossible-items-dropped": 7,
+  "skipped:year-9999 (hand-checked)": 3,
+  "weekly-setpos:full-week-anchored": 59,
+  "near:ok": 4000,
+  "far:ok": 666,
+  "anchor:ok": 146,
+  "built:ok": 231
+ },
+ "reanchor": {
+  "same-rule": 439,
+  "reanchored": 146
+ },
+ "isocalendar": {
+  "ok": 300,
+  "built-ok": 6
+ }
+}

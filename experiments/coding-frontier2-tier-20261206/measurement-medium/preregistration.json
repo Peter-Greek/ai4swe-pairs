@@ -1,0 +1,63 @@
+{
+  "stage": 2,
+  "campaign": "measurement-medium",
+  "document_sha256": "5beb4cb392a03a0f9115dccf12ba62416463f7367ad910db33272910be4f9aef",
+  "plan_hash": "8737eb7e6458bcccbe9570623d3b9575be0e08c23cda87f138074ae80dcaa46d",
+  "source_hash": "c7124cda60da6a1975b18a93f04a5aacde26d4fdbec1d48dd5275c06f6f3bed0",
+  "task_suite": "compact-frontier-2",
+  "protocol": "plan-code-v6",
+  "plan_chars": 4000,
+  "band": "medium",
+  "families": [
+    "sqlmini"
+  ],
+  "conditions": [
+    "solo-luna-low",
+    "solo-haiku-low",
+    "solo-hydrogen-low",
+    "opus-low-plans-luna-low",
+    "opus-low-plans-haiku-low",
+    "opus-low-plans-hydrogen-low",
+    "direct-luna-low",
+    "direct-haiku-low",
+    "direct-hydrogen-low",
+    "luna-low-plans-haiku-low",
+    "luna-low-plans-hydrogen-low",
+    "haiku-low-plans-luna-low",
+    "haiku-low-plans-hydrogen-low",
+    "hydrogen-low-plans-luna-low",
+    "hydrogen-low-plans-haiku-low",
+    "solo-opus-low"
+  ],
+  "workflows": 64,
+  "instances": [
+    "frontier2-sqlmini-r1",
+    "frontier2-sqlmini-r2",
+    "frontier2-sqlmini-r3",
+    "frontier2-sqlmini-r4"
+  ],
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 6000000,
+    "google-subscription": 6000000,
+    "claude-subscription": 5000000
+  },
+  "model_calls_before_registration": 0,
+  "registered_at_utc": "2026-12-07T12:49:39.627668+00:00",
+  "tier": "frontier2b",
+  "amendment": "frontier2-amendment-1.md",
+  "amendment_sha256": "db38ebd98c8c7ebc3eb0382d3c3a61dc08229abfaeba8e507e220119813cadf5",
+  "code_output_by_model": {
+    "luna-low": 128000,
+    "hydrogen-low": 128000,
+    "haiku-low": 128000
+  },
+  "native_seconds": 2400,
+  "call_lead_seconds": 2700,
+  "bands_file": "bands-amended.json",
+  "bands_sha256": "231cd0ff49d34fd1a3e0e7dfe32562830b81ba23a420ec89ec4677f0c4658954"
+}

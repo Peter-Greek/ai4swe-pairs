@@ -1,0 +1,137 @@
+{
+  "job_id": "0066-implement2-portfolio-r2-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 40.09399999999732,
+  "grader_seconds": 3.625,
+  "queue_to_finish_seconds": 44.60178,
+  "known_tokens": 21504,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2180000000007567,
+      "fuel_used": 1142530898,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 2,
+      "failures": [
+        {
+          "id": "prerequisite",
+          "expected": {
+            "id": "prerequisite",
+            "value": {
+              "ids": [
+                "base",
+                "feature"
+              ],
+              "cost": 4,
+              "value": 8
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "prerequisite",
+            "value": {
+              "ids": [],
+              "cost": 0,
+              "value": 0
+            },
+            "exception": null,
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "closure-conflicts-ties": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1143799288,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 7,
+      "passed_cases": 7,
+      "failures": []
+    },
+    "seeded-exact-oracle": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1180750039,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 32,
+      "passed_cases": 28,
+      "failures": [
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-14"
+        }
+      ]
+    },
+    "scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.5930000000007567,
+      "fuel_used": 7020364935,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    },
+    "holdout-scale": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.5309999999954016,
+      "fuel_used": 6063091936,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 1,
+      "passed_cases": 1,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-04T15:54:21.368854+00:00"
+}

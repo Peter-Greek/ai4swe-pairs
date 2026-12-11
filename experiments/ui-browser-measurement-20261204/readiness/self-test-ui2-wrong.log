@@ -1,0 +1,12 @@
+{"synthetic": true, "count": 1, "total": 2, "task": "b2-shop-1", "success": false, "error": null}
+{"synthetic": true, "count": 2, "total": 2, "task": "b2-tickets-2", "success": false, "error": null}
+{
+  "synthetic": true,
+  "solver": "wrong",
+  "passed": true,
+  "completed": 2,
+  "successes": 0,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\ui-browser-measurement-20261204\\readiness\\self-test-ui2-wrong"
+}
+EXIT 0

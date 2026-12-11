@@ -1,0 +1,41 @@
+{
+  "reviewed_at": "2026-12-08T13:45:00+00:00",
+  "reviewer": "claude4 session (operator)",
+  "infrastructure_attempts": [
+    {
+      "run": "w04",
+      "run_id": "0003-b4-expenses-cal1-solo-hydrogen-low-r1",
+      "reason": "Operator error, not a model outcome: at 13:31:04 UTC the operator ran a sandbox rehearsal of collect.py measurement --dry-run whose exit path stopped the shared account VM (STOP file 'Explicit owned VM stop' in VM run 773869e2). The live workflow then ended with 'TimeoutError: VM manager did not answer' after one model call. Excluded and re-run as infrastructure."
+    },
+    {
+      "run": "w05",
+      "run_id": "0026-b4-allocation-cal2-solo-hydrogen-low-r1",
+      "reason": "Usage-limit refusal with zero usage (registered rule: such refusals pause the provider and the workflow is excluded and re-run). The first native call returned RESOURCE_EXHAUSTED (code 429) \"Individual quota reached ... Resets in 104h12m57s\" at 15:48:34 UTC with 0 tokens (w05 cli hydrogen-low-6b04110d, native.json stderr). The harness recognizes only Claude usage-limit messages, so it ended the workflow as a generic ProviderError; the operator applied the pause to w05 at 15:51:31 UTC."
+    },
+    {
+      "run": "w07",
+      "run_id": "0026-b4-allocation-cal2-solo-hydrogen-low-r1",
+      "reason": "Usage-limit refusal (registered rule: excluded and re-run). After the w07 Hydrogen canary (2 calls) and the first workflow call (10,228 tokens) succeeded, the second call was refused with zero usage at 18:28:57 UTC: RESOURCE_EXHAUSTED (code 429) \"Individual quota reached ... Resets in 101h32m32s\" (w07 cli hydrogen-low-0230b6d7, native.json stderr). The harness ended the workflow as a generic ProviderError (\"VM client exited 3\"); the operator paused Google in w07 at 18:29:30 UTC."
+    }
+  ],
+  "acknowledged_unknown_usage": [
+    {
+      "run": "w04",
+      "reason": "The one unknown-usage call (hydrogen-low) is the call cut off by the operator's VM stop above; its conservative charge (1,002,631 tokens of the Google screen budget) stays in the totals."
+    }
+  ],
+  "reviews": [
+    {
+      "at": "2026-12-08T13:45:00+00:00",
+      "what": "w04 operator VM stop"
+    },
+    {
+      "at": "2026-12-08T15:55:00+00:00",
+      "what": "w05 Google quota refusal; also checked w05 access-cal1 Hydrogen (transport error \"request failed ... EOF\" with known usage 3,581 tokens): stays a valid failure as registered"
+    },
+    {
+      "at": "2026-12-08T18:35:00+00:00",
+      "what": "w07 allocation-cal2 Hydrogen: quota refusal mid-workflow"
+    }
+  ]
+}

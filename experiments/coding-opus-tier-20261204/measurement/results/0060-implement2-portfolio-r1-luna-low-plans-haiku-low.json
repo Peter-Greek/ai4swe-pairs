@@ -1,0 +1,16 @@
+{
+  "job_id": "0060-implement2-portfolio-r1-luna-low-plans-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 79.51600000000326,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 146.728727,
+  "known_tokens": 31796,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-04T15:55:00.308691+00:00"
+}

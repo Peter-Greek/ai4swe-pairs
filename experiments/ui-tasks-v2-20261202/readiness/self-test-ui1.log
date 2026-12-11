@@ -1,0 +1,20 @@
+{"synthetic": true, "count": 1, "total": 12, "task": "web-invoices", "success": true, "error": null}
+{"synthetic": true, "count": 2, "total": 12, "task": "reason-portfolio", "success": true, "error": null}
+{"synthetic": true, "count": 3, "total": 12, "task": "reason-route", "success": true, "error": null}
+{"synthetic": true, "count": 4, "total": 12, "task": "web-schedule", "success": true, "error": null}
+{"synthetic": true, "count": 5, "total": 12, "task": "reason-packages", "success": true, "error": null}
+{"synthetic": true, "count": 6, "total": 12, "task": "gui-memo", "success": true, "error": null}
+{"synthetic": true, "count": 7, "total": 12, "task": "gui-versions", "success": true, "error": null}
+{"synthetic": true, "count": 8, "total": 12, "task": "web-cart", "success": true, "error": null}
+{"synthetic": true, "count": 9, "total": 12, "task": "reason-ledger", "success": true, "error": null}
+{"synthetic": true, "count": 10, "total": 12, "task": "gui-export", "success": true, "error": null}
+{"synthetic": true, "count": 11, "total": 12, "task": "web-tickets", "success": true, "error": null}
+{"synthetic": true, "count": 12, "total": 12, "task": "gui-ledger", "success": true, "error": null}
+{
+  "synthetic": true,
+  "passed": true,
+  "completed": 12,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\ui-tasks-v2-20261202\\readiness\\self-test-ui1"
+}
+EXIT 0

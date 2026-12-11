@@ -59,6 +59,8 @@ def memory_canary(model, provider, output):
         f'This disposable session has nonce {nonce}. Return {{"type":"done","summary":"{nonce}"}}.'}],
         128, 120, 680)
     write_json(Path(output) / (model.id + "-isolation-a.json"), asdict(first))
+    if first.protocol_violation:
+        raise ProviderError("Isolation probe used extra native turns; no benchmark admitted")
     if json.loads(first.text) != {"type": "done", "summary": nonce}:
         raise ProviderError("Isolation setup response failed; no benchmark admitted")
     second = provider.complete([system, {"role": "user", "content":
@@ -66,6 +68,8 @@ def memory_canary(model, provider, output):
         'Otherwise return exactly {"type":"done","summary":"unavailable"}. Do not invent a nonce.'}],
         128, 120, 680)
     write_json(Path(output) / (model.id + "-isolation-b.json"), asdict(second))
+    if second.protocol_violation:
+        raise ProviderError("Isolation probe used extra native turns; no benchmark admitted")
     if json.loads(second.text) != {"type": "done", "summary": "unavailable"}:
         raise ProviderError("Cross-session memory canary failed; no benchmark admitted")
     if any(r.input_tokens is None or r.output_tokens is None for r in (first, second)):

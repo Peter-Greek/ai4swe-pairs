@@ -1,0 +1,4 @@
+checked_at 2026-12-04T05:41:43.858680+00:00 bridge f60fa261a39f4230
+luna-low codex-cli 0.169.0 {'plan': 'plus', 'primary_used': 0, 'secondary_used': 11}
+haiku-low 2.1.326 (Claude Code) {'profile': '.claude2', 'subscriptionType': 'team', 'seatTier': 'team_labs_premium', 'hasExtraUsageEnabled': False, 'billingType': 'stripe_subscription', 'loggedIn': True}
+hydrogen-low 1.5.9 {'hydrogen_low_listed': True}

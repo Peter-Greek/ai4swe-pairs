@@ -1,0 +1,10 @@
+{"synthetic": true, "count": 1, "total": 1, "task": "b4-rota-cal1", "success": false, "error": null}
+{
+  "synthetic": true,
+  "solver": "wrong",
+  "passed": true,
+  "completed": 1,
+  "successes": 0,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\browser-frontier-ui4-20261208\\readiness\\self-test-wrong-rota-b"
+}

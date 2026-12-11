@@ -1,0 +1,158 @@
+{
+  "job_id": "0030-frontier2-hm-cal1-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 77.12499999998545,
+  "grader_seconds": 4.047000000005937,
+  "queue_to_finish_seconds": 79.649241,
+  "known_tokens": 25208,
+  "usage_complete": true,
+  "public_passed": true,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2649999999994179,
+      "fuel_used": 1183704598,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 3,
+      "passed_cases": 3,
+      "failures": []
+    },
+    "syntax-and-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1256623708,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 56,
+      "passed_cases": 54,
+      "failures": [
+        {
+          "id": "edge-20"
+        },
+        {
+          "id": "edge-22"
+        }
+      ]
+    },
+    "seeded-programs": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28100000000267755,
+      "fuel_used": 1337304443,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 40,
+      "passed_cases": 31,
+      "failures": [
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-16"
+        },
+        {
+          "id": "seeded-21"
+        },
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-27"
+        },
+        {
+          "id": "seeded-29"
+        },
+        {
+          "id": "seeded-33"
+        },
+        {
+          "id": "seeded-39"
+        }
+      ]
+    },
+    "holdout-wide": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3130000000091968,
+      "fuel_used": 1724192206,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    },
+    "holdout-chains": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28199999999196734,
+      "fuel_used": 1252256980,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "chain-0"
+        },
+        {
+          "id": "chain-1"
+        },
+        {
+          "id": "chain-2"
+        }
+      ]
+    },
+    "holdout-big-types": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.26600000000325963,
+      "fuel_used": 1197260540,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T22:49:48.345569+00:00"
+}

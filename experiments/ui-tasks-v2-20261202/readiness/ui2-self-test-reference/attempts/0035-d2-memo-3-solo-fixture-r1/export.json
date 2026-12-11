@@ -1,0 +1,33 @@
+{
+  "values": {
+    "title": "Q4 vendor plan",
+    "owner": "Ben Okafor",
+    "due": "2026-12-15",
+    "reviewer": "Jonas Berg",
+    "classification": "Public",
+    "distribution": [
+      "Sales",
+      "Legal",
+      "Support"
+    ]
+  },
+  "events": [
+    {
+      "action": "save",
+      "values": {
+        "title": "Q4 vendor plan",
+        "owner": "Ben Okafor",
+        "due": "2026-12-15",
+        "reviewer": "Jonas Berg",
+        "classification": "Public",
+        "distribution": [
+          "Sales",
+          "Legal",
+          "Support"
+        ]
+      },
+      "number": 1
+    }
+  ],
+  "data_sha256": "882c85bc1cee41f6600ae189aebbf22a24212318695cc29f8743d3687df4edfe"
+}

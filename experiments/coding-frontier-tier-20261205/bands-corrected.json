@@ -1,0 +1,58 @@
+{
+  "document_sha256": "3ca36ea9900f8d5afa1d14a1037df3dff278a49e60f18edb66ac3ff1150c31e0",
+  "screen_plan_hash": "9f3e18898b737576ac691e8713489b1e8c6a73deda52f684483a5bbb96b925ee",
+  "families": {
+    "regexcount": {
+      "small_solo_passes": 5,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "kcover": {
+      "small_solo_passes": 9,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "transit": {
+      "small_solo_passes": 7,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "polynorm": {
+      "small_solo_passes": 9,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    },
+    "sheet": {
+      "small_solo_passes": 1,
+      "small_solo_completed": 6,
+      "opus_solo_passes": 1,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too few completed screen workflows"
+    },
+    "cron": {
+      "small_solo_passes": 7,
+      "small_solo_completed": 9,
+      "opus_solo_passes": 3,
+      "opus_solo_completed": 3,
+      "verdict": "excluded: too easy (small solos pass more than half)"
+    }
+  },
+  "bands": {
+    "medium": [],
+    "hard": []
+  },
+  "assigned_at_utc": "2026-12-06T07:03:15.968020+00:00",
+  "supersedes": {
+    "file": "bands.json",
+    "sha256": "1a27841680cf85c7d84be7288e20e095096fc73168bcda3cb9cf7044ca22afab"
+  },
+  "correction": "bands.json counted interrupted workflows (interrupted_native_call) as completed failures; the pre-registered rule counts workflows lost to infrastructure as missing. Same rule, same data; only the missing-workflow test was fixed."
+}

@@ -1,0 +1,16 @@
+{
+  "job_id": "0048-frontier2-sqlmini-cal2-opus-low-plans-hydrogen-low",
+  "status": "output_limit",
+  "success": false,
+  "failure_kind": "output_limit",
+  "active_seconds": 114.14100000000326,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 117.254075,
+  "known_tokens": 69023,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-07T00:05:35.602376+00:00"
+}

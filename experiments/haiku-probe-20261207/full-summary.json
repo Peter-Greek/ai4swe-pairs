@@ -1,0 +1,200 @@
+{
+  "campaign": "full",
+  "plan_hash": "de97ef8297bd843798eb4cdc8f242ead2cd27c2666ba9a090b8cd0afcca2c3da",
+  "source_hash": "c367ffe4e62eefddbfadbafbfdb1bb1275674fc97b1b3b61a4550ccf822f2583",
+  "output": {
+    "plan": 8192,
+    "code": 128000
+  },
+  "thinking": "default",
+  "workflows": [
+    {
+      "job": "0000-frontier2-sqlmini-cal1-solo-haiku-low",
+      "task": "frontier2-sqlmini-cal1",
+      "thinking": "default",
+      "state": "done",
+      "success": "True",
+      "status": "passed",
+      "failure_kind": "",
+      "partial_credit": 1.0,
+      "groups_graded": 5,
+      "calls": [
+        {
+          "stage": "plan",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "12.875",
+          "known_tokens": "7125",
+          "output_tokens": 2112,
+          "input_tokens": 5013,
+          "responses": 2,
+          "ceiling_hits": 0,
+          "thinking_estimate": 215,
+          "thinking_blocks": 1,
+          "cli_output_tokens": 2112,
+          "cli_seconds": 10.542,
+          "cli_error": null,
+          "stdout_bytes": 25826
+        },
+        {
+          "stage": "code",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "212.93799999999464",
+          "known_tokens": "61185",
+          "output_tokens": 54665,
+          "input_tokens": 6520,
+          "responses": 2,
+          "ceiling_hits": 0,
+          "thinking_estimate": 43200,
+          "thinking_blocks": 1,
+          "cli_output_tokens": 54665,
+          "cli_seconds": 210.594,
+          "cli_error": null,
+          "stdout_bytes": 273783
+        }
+      ]
+    },
+    {
+      "job": "0001-frontier2-rrule-cal1-solo-haiku-low",
+      "task": "frontier2-rrule-cal1",
+      "thinking": "default",
+      "state": "done",
+      "success": "True",
+      "status": "passed",
+      "failure_kind": "",
+      "partial_credit": 1.0,
+      "groups_graded": 4,
+      "calls": [
+        {
+          "stage": "plan",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "14.297000000005937",
+          "known_tokens": "6335",
+          "output_tokens": 2119,
+          "input_tokens": 4216,
+          "responses": 2,
+          "ceiling_hits": 0,
+          "thinking_estimate": 650,
+          "thinking_blocks": 1,
+          "cli_output_tokens": 2119,
+          "cli_seconds": 11.245,
+          "cli_error": null,
+          "stdout_bytes": 22547
+        },
+        {
+          "stage": "code",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "189.68700000000536",
+          "known_tokens": "52603",
+          "output_tokens": 46957,
+          "input_tokens": 5646,
+          "responses": 2,
+          "ceiling_hits": 0,
+          "thinking_estimate": 40900,
+          "thinking_blocks": 1,
+          "cli_output_tokens": 46957,
+          "cli_seconds": 186.923,
+          "cli_error": null,
+          "stdout_bytes": 197830
+        }
+      ]
+    },
+    {
+      "job": "0002-frontier2-perft-cal1-solo-haiku-low",
+      "task": "frontier2-perft-cal1",
+      "thinking": "default",
+      "state": "done",
+      "success": "True",
+      "status": "passed",
+      "failure_kind": "",
+      "partial_credit": 1.0,
+      "groups_graded": 5,
+      "calls": [
+        {
+          "stage": "plan",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "9.062000000005355",
+          "known_tokens": "4519",
+          "output_tokens": 1119,
+          "input_tokens": 3400,
+          "responses": 1,
+          "ceiling_hits": 0,
+          "thinking_estimate": 0,
+          "thinking_blocks": 0,
+          "cli_output_tokens": 1119,
+          "cli_seconds": 6.727,
+          "cli_error": null,
+          "stdout_bytes": 16626
+        },
+        {
+          "stage": "code",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "75.26599999998871",
+          "known_tokens": "23098",
+          "output_tokens": 18599,
+          "input_tokens": 4499,
+          "responses": 2,
+          "ceiling_hits": 0,
+          "thinking_estimate": 13550,
+          "thinking_blocks": 1,
+          "cli_output_tokens": 18599,
+          "cli_seconds": 73.383,
+          "cli_error": null,
+          "stdout_bytes": 98942
+        }
+      ]
+    },
+    {
+      "job": "0003-frontier2-hm-cal1-solo-haiku-low",
+      "task": "frontier2-hm-cal1",
+      "thinking": "default",
+      "state": "done",
+      "success": "False",
+      "status": "incorrect",
+      "failure_kind": "",
+      "partial_credit": 0.23285714285714287,
+      "groups_graded": 5,
+      "calls": [
+        {
+          "stage": "plan",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "20.405999999988126",
+          "known_tokens": "6937",
+          "output_tokens": 3433,
+          "input_tokens": 3504,
+          "responses": 2,
+          "ceiling_hits": 0,
+          "thinking_estimate": 1350,
+          "thinking_blocks": 1,
+          "cli_output_tokens": 3433,
+          "cli_seconds": 17.713,
+          "cli_error": null,
+          "stdout_bytes": 30178
+        },
+        {
+          "stage": "code",
+          "status": "complete",
+          "error_kind": null,
+          "seconds": "90.875",
+          "known_tokens": "27383",
+          "output_tokens": 22330,
+          "input_tokens": 5053,
+          "responses": 2,
+          "ceiling_hits": 0,
+          "thinking_estimate": 16500,
+          "thinking_blocks": 1,
+          "cli_output_tokens": 22330,
+          "cli_seconds": 88.875,
+          "cli_error": null,
+          "stdout_bytes": 121872
+        }
+      ]
+    }
+  ]
+}

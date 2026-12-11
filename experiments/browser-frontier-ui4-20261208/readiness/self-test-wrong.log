@@ -1,0 +1,14 @@
+{"synthetic": true, "count": 1, "total": 5, "task": "b4-allocation-cal1", "success": false, "error": null}
+{"synthetic": true, "count": 2, "total": 5, "task": "b4-expenses-cal1", "success": false, "error": null}
+{"synthetic": true, "count": 3, "total": 5, "task": "b4-access-cal1", "success": false, "error": null}
+{"synthetic": true, "count": 4, "total": 5, "task": "b4-rota-cal1", "success": false, "error": "RuntimeError: UI-2 fixture installation failed: Failed to connect to bus: No such file or directory\n"}
+{"synthetic": true, "count": 5, "total": 5, "task": "b4-claims-cal1", "success": false, "error": null}
+{
+  "synthetic": true,
+  "solver": "wrong",
+  "passed": true,
+  "completed": 5,
+  "successes": 0,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\browser-frontier-ui4-20261208\\readiness\\self-test-wrong"
+}

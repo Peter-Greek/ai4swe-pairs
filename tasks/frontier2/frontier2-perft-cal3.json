@@ -1,0 +1,1028 @@
+{
+  "id": "frontier2-perft-cal3",
+  "domain": "coding",
+  "goal": "Implement perft(fen, depth) in the supplied module: count the leaves of the legal-move tree of a chess\nposition under the standard rules of movement (no draw rules: the fifty-move rule, repetition and\ninsufficient material end nothing). fen is a position in Forsyth-Edwards Notation and depth an int with\n0 <= depth <= 5. Return {\"nodes\": N, \"captures\": C, \"en_passant\": E, \"castles\": K, \"promotions\": P,\n\"checks\": X, \"checkmates\": M}: N is the number of sequences of exactly depth legal moves from the position\n(1 for depth 0), and each other counter counts the sequences whose last move is a capture (en passant\nincluded), an en passant capture, a castling move, a promotion, gives check, or gives checkmate. With depth 0\nevery counter but nodes is 0. Raise ValueError for an invalid fen or depth.\n\nFEN: six fields separated by single spaces: placement, side to move, castling, en passant, halfmove clock,\nfullmove number. Nothing else (no leading or trailing space).\n- Placement: ranks 8 down to 1 separated by \"/\"; each rank lists files a to h with KQRBNP (white), kqrbnp\n  (black) and the digits 1-8 for runs of empty squares; each rank covers exactly 8 files and no two digits\n  are adjacent. Each side has exactly one king. No pawn stands on rank 1 or rank 8.\n- Side to move: w or b. The side not to move must not be in check.\n- Castling: \"-\" or one or more of K, Q, k, q in this order without repeats. K needs the white king on e1 and a\n  white rook on h1; Q the white king on e1 and a white rook on a1; k and q likewise with black on e8, h8, a8.\n- En passant: \"-\" or the square a pawn of the side not to move just skipped with a double step: a square on\n  rank 6 if white is to move (rank 3 if black is), which is empty, whose square behind (rank 7, resp. 2) is\n  empty, and whose square in front (rank 5, resp. 4) holds a pawn of the side not to move. It may be given\n  even if no en passant capture is possible.\n- Halfmove clock: digits, any value. Fullmove number: digits, value at least 1.\n\nMoves. Pieces move as usual: rook, bishop and queen slide until blocked, knight jumps, king steps, pawn\nsteps forward one square to an empty square, two from its starting rank through two empty squares, and\ncaptures diagonally forward. A pawn reaching the last rank promotes to a queen, rook, bishop or knight (four\nmoves, each counted as a promotion; a capturing promotion is also a capture). En passant: right after an\nenemy pawn's double step past a square, a pawn that attacks that square may move there, capturing the pawn\nthat stepped (at the root, the fen's en passant square plays this role). Castling moves the king two squares\ntoward a rook and that rook to the square the king crossed; it needs the right, every square between king and\nrook empty, and the king not in check and not crossing or landing on an attacked square. A king move ends\nboth rights of its side; a move from or a capture on a1, h1, a8 or h8 ends the right that uses that corner.\nA move is legal only if the mover's own king is not attacked afterwards. A move gives check if the opponent's\nking is then attacked, and checkmate if the opponent then also has no legal move.\n\nHidden checks cover every rule above and invalid fens, and include positions with up to 10,000 leaves at the\nrequested depth. Use only the Python standard library.\n\nCompute budget: each group of private tests runs in one deterministic WebAssembly CPython interpreter limited to 10 billion WebAssembly instructions, and the largest stated input sizes occur. A group that exceeds the budget fails as a whole. Plain enumeration of every subset or ordering at the largest size does not fit; prune infeasible branches, memoize, or use an algorithm that scales to the stated sizes.\n",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def perft(fen, depth):\n    raise NotImplementedError('implement the contract')\n"
+  },
+  "public_tests": "[{\"id\": \"start-d2\", \"args\": [\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\", 2], \"expected\": {\"nodes\": 400, \"captures\": 0, \"en_passant\": 0, \"castles\": 0, \"promotions\": 0, \"checks\": 0, \"checkmates\": 0}}, {\"id\": \"castle-ep\", \"args\": [\"r3k2r/8/8/2pP4/8/8/8/R3K2R w KQkq c6 0 1\", 2], \"expected\": {\"nodes\": 650, \"captures\": 45, \"en_passant\": 0, \"castles\": 49, \"promotions\": 0, \"checks\": 38, \"checkmates\": 0}}, {\"id\": \"invalid\", \"args\": [\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq e3 0 1\", 1], \"expected\": null, \"exception\": \"ValueError\"}]",
+  "final_tests": {},
+  "suite": "compact-frontier-2",
+  "entrypoint": "perft",
+  "public_cases": [
+    {
+      "id": "start-d2",
+      "args": [
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        2
+      ],
+      "expected": {
+        "nodes": 400,
+        "captures": 0,
+        "en_passant": 0,
+        "castles": 0,
+        "promotions": 0,
+        "checks": 0,
+        "checkmates": 0
+      }
+    },
+    {
+      "id": "castle-ep",
+      "args": [
+        "r3k2r/8/8/2pP4/8/8/8/R3K2R w KQkq c6 0 1",
+        2
+      ],
+      "expected": {
+        "nodes": 650,
+        "captures": 45,
+        "en_passant": 0,
+        "castles": 49,
+        "promotions": 0,
+        "checks": 38,
+        "checkmates": 0
+      }
+    },
+    {
+      "id": "invalid",
+      "args": [
+        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq e3 0 1",
+        1
+      ],
+      "expected": null,
+      "exception": "ValueError"
+    }
+  ],
+  "private_cases": {
+    "rules-and-invalid": [
+      {
+        "id": "rule-0",
+        "args": [
+          "8/8/8/K2pP2r/8/8/8/7k w - d6 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 6,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-1",
+        "args": [
+          "8/8/8/2k5/3Pp3/8/8/4K3 b - d3 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 9,
+          "captures": 2,
+          "en_passant": 1,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-2",
+        "args": [
+          "8/8/3k4/8/2pP4/8/8/3RK3 b - d3 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 8,
+          "captures": 1,
+          "en_passant": 1,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-3",
+        "args": [
+          "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 26,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 2,
+          "promotions": 0,
+          "checks": 2,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-4",
+        "args": [
+          "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 112,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-5",
+        "args": [
+          "2r1k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 25,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 1,
+          "promotions": 0,
+          "checks": 1,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-6",
+        "args": [
+          "1r2k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 26,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 2,
+          "promotions": 0,
+          "checks": 1,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-7",
+        "args": [
+          "4k3/8/8/8/8/8/8/R3K2r w Q - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 3,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-8",
+        "args": [
+          "r3k2r/8/8/8/8/8/8/R3K2R b kq - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 526,
+          "captures": 41,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 35,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-9",
+        "args": [
+          "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 568,
+          "captures": 41,
+          "en_passant": 0,
+          "castles": 42,
+          "promotions": 0,
+          "checks": 39,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-10",
+        "args": [
+          "4k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 9,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 4,
+          "checks": 2,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-11",
+        "args": [
+          "n3k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 70,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-12",
+        "args": [
+          "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 0,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-13",
+        "args": [
+          "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 0,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-14",
+        "args": [
+          "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+          1
+        ],
+        "expected": {
+          "nodes": 17,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 1,
+          "checkmates": 1
+        }
+      },
+      {
+        "id": "rule-15",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          0
+        ],
+        "expected": {
+          "nodes": 1,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-16",
+        "args": [
+          "4k2r/8/8/8/8/8/8/4K2R w Kk - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 182,
+          "captures": 11,
+          "en_passant": 0,
+          "castles": 11,
+          "promotions": 0,
+          "checks": 11,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-17",
+        "args": [
+          "r3k2r/p6p/8/B7/1pp1p3/3b4/P6P/R3K2R w KQkq - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 341,
+          "captures": 7,
+          "en_passant": 1,
+          "castles": 15,
+          "promotions": 0,
+          "checks": 7,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-18",
+        "args": [
+          "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 191,
+          "captures": 14,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 10,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "rule-19",
+        "args": [
+          "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 264,
+          "captures": 87,
+          "en_passant": 0,
+          "castles": 6,
+          "promotions": 48,
+          "checks": 10,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "invalid-0",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-1",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 ",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-2",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR  w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-3",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-4",
+        "args": [
+          "rnbqkbnr/pppppppp/9/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-5",
+        "args": [
+          "rnbqkbnr/pppppppp/44/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-6",
+        "args": [
+          "rnbqkbnr/ppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-7",
+        "args": [
+          "rnbqkbnr/ppppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-8",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNX w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-9",
+        "args": [
+          "rnbqqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQ - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-10",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKKBNR w kq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-11",
+        "args": [
+          "rnbqkbnP/pppppppp/8/8/8/8/PPPPPPP1/RNBQKBNR w KQq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-12",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR x KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-13",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w QK - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-14",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KKq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-15",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBN1 w KQkq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-16",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQ1BNR w kq - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-17",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq e3 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-18",
+        "args": [
+          "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e3 0 2",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-19",
+        "args": [
+          "rnbqkbnr/pppp1ppp/8/8/4p3/8/PPPPPPPP/RNBQKBNR w KQkq e6 0 2",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-20",
+        "args": [
+          "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq e9 0 2",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-21",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - -1 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-22",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 0",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-23",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 +1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-24",
+        "args": [
+          "4k3/8/8/8/8/8/4R3/4K3 w - - 0 1",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-25",
+        "args": [
+          "4k3/8/8/8/8/8/8/4K3 w - - 0 1 extra",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-26",
+        "args": [
+          "4k3/8/8/8/8/8/8/4K3 w",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "invalid-27",
+        "args": [
+          "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq E6 0 2",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "bad-depth",
+        "args": [
+          "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+          6
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "bool-depth",
+        "args": [
+          "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+          true
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      }
+    ],
+    "seeded-positions": [
+      {
+        "id": "seeded-0",
+        "args": [
+          "rnb1kb1r/3qpp1n/p7/2p3pp/1P2P2P/N6R/P1PPNPP1/R1BQK3 w Qkq g6 1 41",
+          2
+        ],
+        "expected": {
+          "nodes": 1014,
+          "captures": 123,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 26,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          "8/8/8/1K1pP2r/8/8/8/7k w - - 17 25",
+          3
+        ],
+        "expected": {
+          "nodes": 735,
+          "captures": 23,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          "r4k1b/p1p1qp2/B2ppnp1/3nN3/4P3/2p5/PPPB1PPP/R2K1R2 b - - 12 4",
+          2
+        ],
+        "expected": {
+          "nodes": 1086,
+          "captures": 134,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 68,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          "8/3k4/3P2R1/2p5/8/8/7r/6K1 b - - 5 8",
+          2
+        ],
+        "expected": {
+          "nodes": 204,
+          "captures": 10,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 20,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          "rn1qkb1r/1p3pp1/p2p1p2/2P4p/P5bP/8/2PPPPP1/RNBQKB1R b KQkq - 36 8",
+          2
+        ],
+        "expected": {
+          "nodes": 636,
+          "captures": 40,
+          "en_passant": 1,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 3,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          "2K5/4r3/8/3p4/8/8/8/7k b - - 39 33",
+          3
+        ],
+        "expected": {
+          "nodes": 952,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 93,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          "r3r2k/1pp2pp1/B1n2nN1/6P1/4P1b1/q1NP4/1PP2KP1/R4R2 b - - 36 49",
+          2
+        ],
+        "expected": {
+          "nodes": 111,
+          "captures": 12,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 4,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          "rnbqkbnr/p1pppppp/8/1p6/5P2/8/PPPPP1PP/RNBQKBNR w KQkq b6 0 55",
+          2
+        ],
+        "expected": {
+          "nodes": 420,
+          "captures": 2,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          "8/6r1/6k1/8/8/8/8/3K4 w - - 13 33",
+          3
+        ],
+        "expected": {
+          "nodes": 476,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          "5r2/8/8/1P2P1k1/K1R5/5p2/8/8 w - - 22 54",
+          2
+        ],
+        "expected": {
+          "nodes": 309,
+          "captures": 5,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 24,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          "4r3/8/8/3p4/3Q4/K7/7k/8 b - - 10 6",
+          2
+        ],
+        "expected": {
+          "nodes": 465,
+          "captures": 20,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 122,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          "1N6/6k1/8/8/8/8/5K2/6n1 b - - 12 32",
+          3
+        ],
+        "expected": {
+          "nodes": 936,
+          "captures": 0,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 53,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          "1Q6/8/5k2/8/8/5K2/8/8 b - - 39 9",
+          3
+        ],
+        "expected": {
+          "nodes": 968,
+          "captures": 13,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR b KQkq - 35 59",
+          2
+        ],
+        "expected": {
+          "nodes": 440,
+          "captures": 2,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 0,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          "8/2p5/4P3/KP6/5k2/8/2r3P1/8 w - - 9 5",
+          3
+        ],
+        "expected": {
+          "nodes": 941,
+          "captures": 35,
+          "en_passant": 5,
+          "castles": 0,
+          "promotions": 76,
+          "checks": 62,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          "8/7r/K2p4/1Pp3P1/1R2P2k/5p2/8/8 b - - 11 42",
+          2
+        ],
+        "expected": {
+          "nodes": 200,
+          "captures": 5,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 13,
+          "checkmates": 0
+        }
+      }
+    ],
+    "holdout-deep-a": [
+      {
+        "id": "deep-0",
+        "args": [
+          "r2q1rk1/pP1p2pp/Q4n2/bbp1p3/Np6/1B3NBn/pPPP1PPP/R3K2R b KQ - 0 1",
+          3
+        ],
+        "expected": {
+          "nodes": 9467,
+          "captures": 1021,
+          "en_passant": 4,
+          "castles": 0,
+          "promotions": 120,
+          "checks": 38,
+          "checkmates": 22
+        }
+      },
+      {
+        "id": "deep-1",
+        "args": [
+          "8/4p1p1/8/1r3P1K/kp5R/3P4/2P5/8 b - - 0 1",
+          3
+        ],
+        "expected": {
+          "nodes": 2812,
+          "captures": 209,
+          "en_passant": 2,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 267,
+          "checkmates": 0
+        }
+      }
+    ],
+    "holdout-deep-b": [
+      {
+        "id": "deep-2",
+        "args": [
+          "r3k2r/pppbbppp/2n2q1P/1P2p3/3pn3/BN2PNP1/P1PPQPB1/R3K2R b KQkq - 0 1",
+          2
+        ],
+        "expected": {
+          "nodes": 2039,
+          "captures": 351,
+          "en_passant": 1,
+          "castles": 91,
+          "promotions": 0,
+          "checks": 3,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "deep-3",
+        "args": [
+          "rnbqk2r/ppp1nNpp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R b kq - 1 8",
+          2
+        ],
+        "expected": {
+          "nodes": 1486,
+          "captures": 222,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 117,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "deep-4",
+        "args": [
+          "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 b - - 0 10",
+          2
+        ],
+        "expected": {
+          "nodes": 2079,
+          "captures": 203,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 40,
+          "checkmates": 0
+        }
+      },
+      {
+        "id": "deep-5",
+        "args": [
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+          3
+        ],
+        "expected": {
+          "nodes": 8902,
+          "captures": 34,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 12,
+          "checkmates": 0
+        }
+      }
+    ],
+    "holdout-wide": [
+      {
+        "id": "wide-0",
+        "args": [
+          "8/2p4r/8/KP1p2k1/5RP1/4P3/8/8 b - - 24 47",
+          3
+        ],
+        "expected": {
+          "nodes": 4614,
+          "captures": 302,
+          "en_passant": 0,
+          "castles": 0,
+          "promotions": 0,
+          "checks": 137,
+          "checkmates": 1
+        }
+      }
+    ]
+  }
+}

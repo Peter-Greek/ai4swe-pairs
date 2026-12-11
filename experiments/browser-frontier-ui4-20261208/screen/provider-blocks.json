@@ -1,0 +1,6 @@
+{
+  "google": {
+    "until": "2026-12-13T00:01:31+00:00",
+    "reason": "Google refused Hydrogen with zero usage at 15:48:34 UTC Dec 8: RESOURCE_EXHAUSTED (code 429) 'Individual quota reached ... Resets in 104h12m57s' (w05 cli hydrogen-low-6b04110d). The reset (about Dec 13 00:01 UTC) is after the collection cutoff."
+  }
+}

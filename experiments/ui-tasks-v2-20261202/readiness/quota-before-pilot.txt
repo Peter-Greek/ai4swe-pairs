@@ -1,0 +1,8 @@
+checked_at 2026-12-03T05:40:42.452780+00:00
+luna-low {"plan": "plus"}
+haiku-low {'loggedIn': True, 'authMethod': 'claude.ai', 'apiProvider': 'firstParty', 'hasExtraUsageEnabled': False, 'billingType': 'stripe_subscription', 'subscriptionType': None}
+hydrogen-low catalog has ['gemini-4-hydrogen-high', 'gemini-4-hydrogen-xhigh', 'gemini-4-hydrogen-medium', 'gemini-4-hydrogen-low'] {'route': 'native signed-in account', 'use_g1_credits_override': False, 'visual_input': False, 'fresh_home_auth_only': True}
+codex 2026-12-03T05:40:54.615195+00:00 auth chatgpt plan plus
+  primary {'usedPercent': 1, 'windowDurationMins': 300, 'resetsAt': 1796284626}
+  secondary {'usedPercent': 23, 'windowDurationMins': 10080, 'resetsAt': 1796803263}
+  credits {'hasCredits': False, 'unlimited': False, 'balance': '0'} spendControlReached False

@@ -1,0 +1,81 @@
+{
+  "job_id": "0096-frontier-regexcount-cal3-opus-low-plans-hydrogen-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 66.93800000000192,
+  "grader_seconds": 3.3590000000003783,
+  "queue_to_finish_seconds": 70.338275,
+  "known_tokens": 24482,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.4379999999982829,
+      "fuel_used": 2393421818,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "syntax-and-semantics": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.43800000000192085,
+      "fuel_used": 2394036373,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 50,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "seeded-small-n": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.43800000000192085,
+      "fuel_used": 2393158402,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 30,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    },
+    "huge-n": {
+      "returncode": 1,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.4379999999982829,
+      "fuel_used": 2394092391,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 6,
+      "passed_cases": 0,
+      "error": "bounded guest execution failed"
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:44:20.969666+00:00"
+}

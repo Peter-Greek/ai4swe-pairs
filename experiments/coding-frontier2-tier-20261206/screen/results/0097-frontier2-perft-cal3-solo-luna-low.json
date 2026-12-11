@@ -1,0 +1,300 @@
+{
+  "job_id": "0097-frontier2-perft-cal3-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 74.81299999999464,
+  "grader_seconds": 3.6719999999913853,
+  "queue_to_finish_seconds": 77.618918,
+  "known_tokens": 24813,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23500000000058208,
+      "fuel_used": 1181536193,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 1,
+      "failures": [
+        {
+          "id": "start-d2",
+          "expected": {
+            "id": "start-d2",
+            "value": {
+              "nodes": 400,
+              "captures": 0,
+              "en_passant": 0,
+              "castles": 0,
+              "promotions": 0,
+              "checks": 0,
+              "checkmates": 0
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "start-d2",
+            "value": null,
+            "exception": "NameError",
+            "mutated": false
+          }
+        },
+        {
+          "id": "castle-ep",
+          "expected": {
+            "id": "castle-ep",
+            "value": {
+              "nodes": 650,
+              "captures": 45,
+              "en_passant": 0,
+              "castles": 49,
+              "promotions": 0,
+              "checks": 38,
+              "checkmates": 0
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "castle-ep",
+            "value": null,
+            "exception": "TypeError",
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "rules-and-invalid": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1191246974,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 50,
+      "passed_cases": 28,
+      "failures": [
+        {
+          "id": "rule-0"
+        },
+        {
+          "id": "rule-1"
+        },
+        {
+          "id": "rule-2"
+        },
+        {
+          "id": "rule-3"
+        },
+        {
+          "id": "rule-4"
+        },
+        {
+          "id": "rule-5"
+        },
+        {
+          "id": "rule-6"
+        },
+        {
+          "id": "rule-7"
+        },
+        {
+          "id": "rule-8"
+        },
+        {
+          "id": "rule-9"
+        },
+        {
+          "id": "rule-10"
+        },
+        {
+          "id": "rule-11"
+        },
+        {
+          "id": "rule-12"
+        },
+        {
+          "id": "rule-13"
+        },
+        {
+          "id": "rule-14"
+        },
+        {
+          "id": "rule-16"
+        },
+        {
+          "id": "rule-17"
+        },
+        {
+          "id": "rule-18"
+        },
+        {
+          "id": "rule-19"
+        },
+        {
+          "id": "invalid-15"
+        },
+        {
+          "id": "invalid-16"
+        },
+        {
+          "id": "invalid-24"
+        }
+      ]
+    },
+    "seeded-positions": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1180850325,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 16,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "seeded-0"
+        },
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-2"
+        },
+        {
+          "id": "seeded-3"
+        },
+        {
+          "id": "seeded-4"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-6"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-12"
+        },
+        {
+          "id": "seeded-13"
+        },
+        {
+          "id": "seeded-14"
+        },
+        {
+          "id": "seeded-15"
+        }
+      ]
+    },
+    "holdout-deep-a": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23399999999674037,
+      "fuel_used": 1176205906,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 2,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "deep-0"
+        },
+        {
+          "id": "deep-1"
+        }
+      ]
+    },
+    "holdout-deep-b": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1185052364,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 4,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "deep-2"
+        },
+        {
+          "id": "deep-3"
+        },
+        {
+          "id": "deep-4"
+        },
+        {
+          "id": "deep-5"
+        }
+      ]
+    },
+    "holdout-wide": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1175926712,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "wide-0"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T23:24:22.299883+00:00"
+}

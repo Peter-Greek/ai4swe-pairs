@@ -48,7 +48,67 @@ TIERS = {
     # Low effort only; adds no-plan (direct) and identical solo re-run controls, up to four instances.
     "mid": {"output": {"plan": 8192, "code": 8192}, "parallel": 2, "daily_requests": 210,
             "daily_tokens": 6000000, "efforts": ("low",), "max_repeats": 4},
+    # Dec 2026: Opus-low plans for each small coder, next to solos, small cross-model planners, direct
+    # controls and an Opus solo. Opus never codes for another model. Per-provider campaign caps.
+    "opus": {"output": {"plan": 8192, "code": 8192}, "parallel": 2, "daily_requests": 300,
+             "daily_tokens": 5000000, "efforts": ("low",), "max_repeats": 4,
+             "requests": {"codex-subscription": 300, "google-subscription": 300, "claude-subscription": 300},
+             "tokens": {"codex-subscription": 5000000, "google-subscription": 5000000,
+                        "claude-subscription": 4000000}},
+    # Dec 2026 frontier tiers: much harder families (frontier_cases) in calibrated medium/hard bands, the same
+    # sixteen conditions as the Opus tier, and plans of up to 4,000 characters (protocol plan-code-v5).
+    "frontier": {"output": {"plan": 8192, "code": 8192}, "parallel": 2, "daily_requests": 300,
+                 "daily_tokens": 6000000, "efforts": ("low",), "max_repeats": 6,
+                 "requests": {"codex-subscription": 300, "google-subscription": 300, "claude-subscription": 300},
+                 "tokens": {"codex-subscription": 6000000, "google-subscription": 6000000,
+                            "claude-subscription": 5000000},
+                 "bands": ("screen", "medium", "hard")},
+    # Dec 6 second frontier tier: new families (frontier2_cases), the same bands and sixteen conditions; the
+    # coding call may use 16,384 output tokens, so the common context, native call limit and per-workflow
+    # active time grow with it (protocol plan-code-v6).
+    "frontier2": {"output": {"plan": 8192, "code": 16384}, "parallel": 2, "daily_requests": 300,
+                  "daily_tokens": 6000000, "efforts": ("low",), "max_repeats": 6, "context": 98304,
+                  "native_seconds": 420, "workflow_seconds": 900,
+                  "requests": {"codex-subscription": 300, "google-subscription": 300, "claude-subscription": 300},
+                  "tokens": {"codex-subscription": 6000000, "google-subscription": 6000000,
+                             "claude-subscription": 5000000},
+                  "bands": ("screen", "medium", "hard")},
+    # Dec 7 amendment 1 (docs/frontier2-amendment-1.md): frontier2 with a 128,000-token code allowance for the
+    # three small coders (Opus keeps 8,192 / 16,384), their context reservation, and call and workflow time
+    # limits long enough for a Claude call that runs past 128K to end with known usage. Band "rescreen" is
+    # Haiku's solos on the screen's calibration instances; "medium"/"hard" are the registered 16 conditions.
+    "frontier2b": {"output": {"plan": 8192, "code": 16384}, "parallel": 2, "daily_requests": 300,
+                   "daily_tokens": 6000000, "efforts": ("low",), "max_repeats": 6, "context": 98304,
+                   "native_seconds": 2400, "workflow_seconds": 3000, "call_lead_seconds": 2700,
+                   "code_output_by_model": {"luna-low": 128000, "hydrogen-low": 128000, "haiku-low": 128000},
+                   "context_by_model": {"luna-low": 196608, "hydrogen-low": 196608, "haiku-low": 196608},
+                   "rescreen_coders": ("haiku-low",),
+                   "requests": {"codex-subscription": 300, "google-subscription": 300, "claude-subscription": 300},
+                   "tokens": {"codex-subscription": 6000000, "google-subscription": 6000000,
+                              "claude-subscription": 5000000},
+                   "bands": ("rescreen", "medium", "hard")},
+    # Dec 7 exploratory Haiku probe (user request): Haiku-low solo on frontier2 calibration instances with the
+    # model's full 128K output ceiling, to measure what the coding call needs before a measurement cap is
+    # chosen. Exploratory only; never pooled with the screen or measurement.
+    "haiku-probe": {"output": {"plan": 8192, "code": 128000}, "parallel": 1, "daily_requests": 100,
+                    "daily_tokens": 6000000, "efforts": ("low",), "max_repeats": 3, "context": 262144,
+                    "native_seconds": 2700, "workflow_seconds": 3300, "workflow_tokens": 1100000,
+                    "requests": {"codex-subscription": 0, "google-subscription": 0, "claude-subscription": 40},
+                    "tokens": {"codex-subscription": 0, "google-subscription": 0,
+                               "claude-subscription": 5000000},
+                    "coders": ("haiku-low",), "bands": ("probe",)},
+    # The same probe with Claude Code's thinking turned off (Haiku 5.5 allows it at effort high or below).
+    "haiku-probe-nothink": {"output": {"plan": 8192, "code": 128000}, "parallel": 1, "daily_requests": 100,
+                            "daily_tokens": 6000000, "efforts": ("low",), "max_repeats": 3, "context": 262144,
+                            "native_seconds": 2700, "workflow_seconds": 3300, "workflow_tokens": 1100000,
+                            "requests": {"codex-subscription": 0, "google-subscription": 0,
+                                         "claude-subscription": 40},
+                            "tokens": {"codex-subscription": 0, "google-subscription": 0,
+                                       "claude-subscription": 5000000},
+                            "coders": ("haiku-low",), "bands": ("probe",), "thinking": "off"},
 }
+PROBES = ("haiku-probe", "haiku-probe-nothink")
+STRONG = "opus"
 DIRECT = "none"
 NATIVE_SECONDS = 240
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0
@@ -58,12 +118,19 @@ def now():
     return datetime.now(UTC)
 
 
-def models(efforts=("low", "medium")):
-    return tuple(replace(m, context=65536) for m in subscriptions.reasoning_models(NAMES, efforts))
+def models(efforts=("low", "medium"), context=65536):
+    return tuple(replace(m, context=context) for m in subscriptions.reasoning_models(NAMES, efforts))
 
 
-def reservation(model, stage, output=OUTPUT):
-    return (model.context + output[stage] + 32768) * 3
+def allowance(model, stage, output=OUTPUT, by_model=None):
+    """Output tokens for one call: the stage allowance, or the coder's own code allowance (tier frontier2b)."""
+    if stage == "code" and by_model and model.id in by_model:
+        return by_model[model.id]
+    return output[stage]
+
+
+def reservation(model, stage, output=OUTPUT, by_model=None):
+    return (model.context + allowance(model, stage, output, by_model) + 32768) * 3
 
 
 def conditions(variants=None, solos=False, controls=False):
@@ -81,6 +148,24 @@ def conditions(variants=None, solos=False, controls=False):
             if a.id != b.id
         ]
     return result
+
+
+def opus_conditions(coders, strong, calibration=False):
+    """Opus tier: per coder a solo and an Opus-planned pair; measurement adds direct controls, every small
+    cross-model planner and an Opus solo."""
+    result = [{"id": "solo-" + m.id, "planner": m.id, "coder": m.id} for m in coders]
+    result += [{"id": strong.id + "-plans-" + m.id, "planner": strong.id, "coder": m.id} for m in coders]
+    if not calibration:
+        result += [{"id": "direct-" + m.id, "planner": DIRECT, "coder": m.id} for m in coders]
+        result += [{"id": a.id + "-plans-" + b.id, "planner": a.id, "coder": b.id}
+                   for a in coders for b in coders if a.id != b.id]
+    result.append({"id": "solo-" + strong.id, "planner": strong.id, "coder": strong.id})
+    return result
+
+
+def operator_paused(root, provider):
+    """An operator pause file (account usage gauge) stops new calls for one provider."""
+    return (Path(root) / ("PAUSE-" + provider)).exists()
 
 
 def next_window(plan, clock):
@@ -103,7 +188,8 @@ def next_window(plan, clock):
     return None
 
 
-def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair",
+            families=None, band=None):
     root = Path(output).resolve()
     if tier not in TIERS:
         raise ValueError("Unknown compact task tier")
@@ -112,17 +198,58 @@ def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=N
         raise ValueError("Use a fresh output and a prespecified number of repetitions")
     if not 5 <= initial_minutes <= 480:
         raise ValueError("Initial execution window must be 5..480 minutes")
-    builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+    builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid,
+               "opus": compact_tasks.build_opus, "frontier": compact_tasks.build_frontier,
+               "frontier2": compact_tasks.build_frontier2, "frontier2b": compact_tasks.build_frontier2,
+               **{probe: compact_tasks.build_frontier2 for probe in PROBES}}.get(
+                   tier, compact_tasks.build)
     clock = now()
     end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
     if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
         raise ValueError("Campaign deadline must be aware, future, and within eleven days")
     runtime = Path.home() / "AppData/Local/AI4SWE/campaigns" / (root.name + "-" + uuid.uuid4().hex[:12])
-    variants = models(limits.get("efforts", ("low", "medium")))
+    context = limits.get("context", 65536)
+    variants = models(limits.get("efforts", ("low", "medium")), context)
     cells, tasks = [], {}
     names = compact_tasks.MID_NAMES if tier == "mid" else compact_tasks.NAMES
     kinds = (names[0] if tier == "mid" else "route",) if calibration else names
     cs = conditions(variants, solos=calibration, controls=tier == "mid")
+    if tier == "opus":
+        strong = replace(subscriptions.reasoning_models((STRONG,), ("low",))[0], context=65536)
+        cs = opus_conditions(variants, strong, calibration)
+        kinds = ("portfolio", "route") if calibration else names
+        variants = (*variants, strong)
+    if tier in {"frontier", "frontier2", "frontier2b"}:
+        from . import frontier2_cases, frontier_cases
+
+        known = frontier_cases.FAMILIES if tier == "frontier" else frontier2_cases.FAMILIES
+        families = tuple(families or ())
+        if not families or len(set(families)) != len(families) or not set(families) <= set(known):
+            raise ValueError("Name each frontier family once; unknown families are refused")
+        first = "rescreen" if tier == "frontier2b" else "screen"
+        if band not in limits["bands"] or (band == first) != bool(calibration):
+            raise ValueError(f"Frontier bands: {first} (calibration only), medium or hard (measurement)")
+        strong = replace(subscriptions.reasoning_models((STRONG,), ("low",))[0], context=context)
+        if "context_by_model" in limits:
+            variants = tuple(replace(m, context=limits["context_by_model"].get(m.id, context)) for m in variants)
+        cs = opus_conditions(variants, strong, calibration)
+        kinds = families
+        variants = (*variants, strong)
+        if tier == "frontier2b" and calibration:
+            # Amendment 1 re-screen: only Haiku's solos are rerun; the other screen solos are kept.
+            variants = tuple(m for m in variants if m.id in limits["rescreen_coders"])
+            cs = [{"id": "solo-" + m.id, "planner": m.id, "coder": m.id} for m in variants]
+    if tier in PROBES:
+        from . import frontier2_cases
+
+        families = tuple(families or ())
+        if not families or len(set(families)) != len(families) or not set(families) <= set(frontier2_cases.FAMILIES):
+            raise ValueError("Name each frontier2 family once; unknown families are refused")
+        if not calibration or band not in limits["bands"]:
+            raise ValueError("The Haiku probe uses calibration instances only, band 'probe'")
+        variants = tuple(m for m in variants if m.id in limits["coders"])
+        cs = [{"id": "solo-" + m.id, "planner": m.id, "coder": m.id} for m in variants]
+        kinds = families
     rng = random.Random(261124119)
     for repeat in range(1, repeats + 1):
         for round_number in range(len(kinds)):
@@ -161,7 +288,7 @@ def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=N
         "max_parallel_calls": limits["parallel"],
         "max_parallel_per_provider": 1,
         "max_workflow_tokens": 300000,
-        "max_workflow_active_seconds": 480,
+        "max_workflow_active_seconds": limits.get("workflow_seconds", 480),
         "daily_tokens_per_provider": limits["daily_tokens"],
         "campaign_tokens_per_provider": 8000000,
         "daily_requests_per_provider": limits["daily_requests"],
@@ -178,6 +305,32 @@ def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=N
     if tier != "repair":
         # Older repair plans omit these keys; their hashes and the runner defaults are unchanged.
         value.update(tier=tier, task_suite=compact_tasks.HARD_VERSION, output=limits["output"])
+    if tier == "opus":
+        value.update(task_suite=compact_tasks.OPUS_VERSION, campaign_requests_by_provider=limits["requests"],
+                     campaign_tokens_by_provider=limits["tokens"],
+                     operator_pause="a PAUSE-<provider> file in the campaign folder stops new calls for that provider")
+    if tier in {"frontier", "frontier2", "frontier2b"}:
+        second = tier in {"frontier2", "frontier2b"}
+        value.update(task_suite=compact_tasks.FRONTIER2_VERSION if second else compact_tasks.FRONTIER_VERSION,
+                     protocol=compact_protocol.FRONTIER2_VERSION if second else compact_protocol.FRONTIER_VERSION,
+                     plan_chars=compact_protocol.FRONTIER_PLAN_CHARS, families=list(kinds), band=band,
+                     campaign_requests_by_provider=limits["requests"], campaign_tokens_by_provider=limits["tokens"],
+                     operator_pause="a PAUSE-<provider> file in the campaign folder stops new calls for that provider")
+        if second:
+            value.update(native_seconds=limits["native_seconds"])
+        if tier == "frontier2b":
+            value.update(amendment="docs/frontier2-amendment-1.md", call_lead_seconds=limits["call_lead_seconds"],
+                         code_output_by_model=limits["code_output_by_model"])
+    if tier in PROBES:
+        if limits.get("thinking"):
+            value.update(thinking=limits["thinking"])
+        value.update(task_suite=compact_tasks.FRONTIER2_VERSION, protocol=compact_protocol.FRONTIER2_VERSION,
+                     plan_chars=compact_protocol.FRONTIER_PLAN_CHARS, families=list(kinds), band=band,
+                     data_role="exploratory-probe", native_seconds=limits["native_seconds"],
+                     # A fresh VM's deadline counts from before boot, so 5 minutes of headroom per call.
+                     call_lead_seconds=limits["native_seconds"] + 300, max_workflow_tokens=limits["workflow_tokens"],
+                     campaign_requests_by_provider=limits["requests"], campaign_tokens_by_provider=limits["tokens"],
+                     operator_pause="a PAUSE-<provider> file in the campaign folder stops new calls for that provider")
     value["plan_hash"] = digest(value)
     root.mkdir(parents=True)
     runtime.mkdir(parents=True)
@@ -403,6 +556,12 @@ class Runner:
         )
         self.max_jobs = max_jobs
         self.output = self.plan.get("output", OUTPUT)
+        self.by_model = self.plan.get("code_output_by_model")  # amendment 1: per-coder code allowance
+        self.plan_chars = self.plan.get("plan_chars", compact_protocol.PLAN_CHARS)
+        self.native_seconds = self.plan.get("native_seconds", NATIVE_SECONDS)
+        # No call starts unless this many seconds remain before the window, session and VM end. 280 s for
+        # every registered tier; the exploratory Haiku probe needs a full 45-minute call to fit.
+        self.lead = self.plan.get("call_lead_seconds", 280)
         self.initial_done = self.store.rows("SELECT COUNT(*) n FROM jobs WHERE state='done'")[0]["n"]
         self.lock = self.runtime / "controller.lock"
         self.last_export = 0
@@ -450,7 +609,7 @@ class Runner:
             if current["run"] != self.vm_run and current["run"] != saved:
                 raise SafetyError("An unrelated VM is open; campaign will not take it over")
             self.vm_run = current["run"]
-            if current["deadline_epoch"] < time.time() + 280:
+            if current["deadline_epoch"] < time.time() + self.lead:
                 if self.active:
                     return False
                 vm.request(vm.home(), "stop")
@@ -521,12 +680,13 @@ class Runner:
 
     def budget_available(self, model, stage):
         day = now().astimezone(EASTERN).date().isoformat()
-        need = reservation(model, stage, self.output)
+        need = reservation(model, stage, self.output, self.by_model)
         total, daily = self.store.usage(model.provider), self.store.usage(model.provider, day)
-        if (
-            total["charged"] + need > self.plan["campaign_tokens_per_provider"]
-            or total["requests"] >= self.plan["campaign_requests_per_provider"]
-        ):
+        tokens = self.plan.get("campaign_tokens_by_provider", {}).get(
+            model.provider, self.plan["campaign_tokens_per_provider"])
+        requests = self.plan.get("campaign_requests_by_provider", {}).get(
+            model.provider, self.plan["campaign_requests_per_provider"])
+        if total["charged"] + need > tokens or total["requests"] >= requests:
             self.store.defer(
                 model.provider, 0, "fixed campaign allowance cannot cover a full reservation", attention=True
             )
@@ -561,19 +721,22 @@ class Runner:
             compact_tasks.public_packet(task),
             self.store.phase_value(item["id"], "plan") if stage == "code" and not direct else None,
             direct=direct,
+            plan_chars=self.plan_chars,
         )
         supplied = sum(len(m["content"].encode("utf-8")) for m in messages)
-        if supplied + 32768 + self.output[stage] > model.context:
+        if supplied + 32768 + allowance(model, stage, self.output, self.by_model) > model.context:
             raise SafetyError("Inline prompt cannot fit the declared common context")
         folder = self.runtime / "attempts" / uuid.uuid4().hex
         folder.mkdir(parents=True)
         day = now().astimezone(EASTERN).date().isoformat()
         attempt = self.store.allocate(
-            item["id"], stage, model.provider, day, folder, reservation(model, stage, self.output), engine.now()
+            item["id"], stage, model.provider, day, folder, reservation(model, stage, self.output, self.by_model),
+            engine.now()
         )
         state = vm.active(vm.home())
         stop_at = min(
-            end, datetime.fromtimestamp(state["deadline_epoch"] - 30, UTC), now() + timedelta(seconds=260)
+            end, datetime.fromtimestamp(state["deadline_epoch"] - 30, UTC),
+            now() + timedelta(seconds=self.native_seconds + 20),
         )
         packet = {
             "source_hash": self.plan["source_hash"],
@@ -581,8 +744,8 @@ class Runner:
             "identity": identity,
             "messages": messages,
             "stage": stage,
-            "max_output": self.output[stage],
-            "reservation": reservation(model, stage, self.output),
+            "max_output": allowance(model, stage, self.output, self.by_model),
+            "reservation": reservation(model, stage, self.output, self.by_model),
             "seed": item["repeat"],
             "not_before": engine.now(),
             "not_after": stop_at.isoformat(),
@@ -593,6 +756,12 @@ class Runner:
             "stop_file": str(self.root / "STOP"),
             "native_unit": "ai4swe-call-" + attempt,
         }
+        if self.plan_chars != compact_protocol.PLAN_CHARS:
+            packet["plan_chars"] = self.plan_chars
+        if self.native_seconds != NATIVE_SECONDS:
+            packet["native_seconds"] = self.native_seconds
+        if self.plan.get("thinking"):
+            packet["thinking"] = self.plan["thinking"]
         write_json(folder / "packet.json", packet)
         handles = [(folder / name).open("wb") for name in ("worker.stdout", "worker.stderr")]
         process = subprocess.Popen(
@@ -667,8 +836,9 @@ class Runner:
                         strict=True,
                         response_schema=compact_protocol.schema(attempt["stage"]),
                     )
-                    value = compact_protocol.decode(reply.text, attempt["stage"])
-                    if native["exit_code"] != 0 or reply.output_tokens > self.output[attempt["stage"]]:
+                    value = compact_protocol.decode(reply.text, attempt["stage"], self.plan_chars)
+                    if native["exit_code"] != 0 or reply.output_tokens > allowance(
+                            model, attempt["stage"], self.output, self.by_model):
                         raise ValueError("Native failure/overrun")
                     result.update(status="complete", value=value, reply=asdict(reply))
                 except (ValueError, ProviderError, TypeError, KeyError):
@@ -844,7 +1014,7 @@ class Runner:
     def collect(self):
         for identifier, active in list(self.active.items()):
             process = active["process"]
-            overdue = time.monotonic() - active["started"] > 285
+            overdue = time.monotonic() - active["started"] > self.native_seconds + 45
             if process.poll() is None and not overdue:
                 continue
             attempt = self.store.rows("SELECT * FROM attempts WHERE id=?", (identifier,))[0]
@@ -915,7 +1085,7 @@ class Runner:
                 ):
                     phase = "paused-at-job-limit"
                     break
-                if now() + timedelta(seconds=280) >= end and not self.active:
+                if now() + timedelta(seconds=self.lead) >= end and not self.active:
                     phase = "paused-at-window-end"
                     break
                 eligible = [
@@ -941,7 +1111,7 @@ class Runner:
                         break
                 if (
                     len(self.active) < self.plan["max_parallel_calls"]
-                    and now() + timedelta(seconds=280) < end
+                    and now() + timedelta(seconds=self.lead) < end
                     and psutil.virtual_memory().available >= 8 * 1024**3
                 ):
                     for item in self.store.candidates():
@@ -952,6 +1122,8 @@ class Runner:
                             model.provider in busy
                             or state["state"] == "attention"
                             or state["until"] > time.time()
+                            # Operator pause (account usage gauge): no new call; running calls finish.
+                            or operator_paused(self.root, model.provider)
                         ):
                             continue
                         if not self.ensure_vm(end):

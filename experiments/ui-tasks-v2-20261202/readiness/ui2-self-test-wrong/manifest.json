@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "harness_version": "0.1.0",
+  "created_at": "2026-12-03T06:27:19.748669+00:00",
+  "config": {
+    "name": "unified-vm-self-test",
+    "models": [
+      {
+        "id": "fixture",
+        "provider": "scripted",
+        "model": "fixture",
+        "family": "synthetic",
+        "base_url": "http://127.0.0.1:11434",
+        "key_env": "",
+        "context": 65536,
+        "temperature": 0.2,
+        "revision": "",
+        "think": false,
+        "effort": null,
+        "input_usd_per_million": null,
+        "output_usd_per_million": null
+      }
+    ],
+    "task_ids": [
+      "b2-invoices-cal",
+      "b2-shop-cal",
+      "b2-calendar-cal",
+      "b2-tickets-cal",
+      "d2-release-cal",
+      "d2-ledger-cal",
+      "d2-memo-cal",
+      "d2-export-cal"
+    ],
+    "repeats": 1,
+    "seed": 680,
+    "mode": "synthetic",
+    "backend": "vm",
+    "limits": {
+      "seconds": 420,
+      "tokens": 200000,
+      "turns": 70,
+      "tool_calls": 60,
+      "output_tokens": 2048,
+      "verification_seconds": 30
+    },
+    "sampling": "full",
+    "pairing": "solo",
+    "protocol": "json-actions-v1"
+  },
+  "suite_hash": "4b2399c67d913ef5f5dd697428609aae78d603b66098bc0d4482e9274b7eaf54",
+  "source_hash": "02c2ebb96b5af25eb69be5b28c7404d4f1279c89f811243c09906bdf4431c8e5",
+  "prompts_hash": "2d09f4abedcff00d05843b2b96361ca4a5392a7ea324d6d6988e076a73f64708",
+  "model_identities": {
+    "fixture": {
+      "synthetic": true
+    }
+  },
+  "machine": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "system": "Windows",
+    "machine": "AMD64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "logical_cpus": 32,
+    "packages": {
+      "ai4swe": "0.1.0",
+      "playwright": "1.65.0",
+      "psutil": "7.2.2",
+      "pywinauto": "0.6.9",
+      "wasmtime": "50.0.1",
+      "pywin32": "312"
+    },
+    "physical_memory_bytes": 68327096320,
+    "gpu": "NVIDIA GeForce GTX 1060 6GB, 6144 MiB, 582.78"
+  },
+  "rows": [
+    {
+      "task_id": "b2-invoices-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 0,
+      "run_id": "0000-b2-invoices-cal-solo-fixture-r1"
+    },
+    {
+      "task_id": "b2-tickets-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 1,
+      "run_id": "0001-b2-tickets-cal-solo-fixture-r1"
+    },
+    {
+      "task_id": "d2-ledger-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 2,
+      "run_id": "0002-d2-ledger-cal-solo-fixture-r1"
+    },
+    {
+      "task_id": "b2-calendar-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 3,
+      "run_id": "0003-b2-calendar-cal-solo-fixture-r1"
+    },
+    {
+      "task_id": "b2-shop-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 4,
+      "run_id": "0004-b2-shop-cal-solo-fixture-r1"
+    },
+    {
+      "task_id": "d2-release-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 5,
+      "run_id": "0005-d2-release-cal-solo-fixture-r1"
+    },
+    {
+      "task_id": "d2-memo-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 6,
+      "run_id": "0006-d2-memo-cal-solo-fixture-r1"
+    },
+    {
+      "task_id": "d2-export-cal",
+      "repeat": 1,
+      "condition": "solo-fixture",
+      "leader": null,
+      "worker": "fixture",
+      "index": 7,
+      "run_id": "0007-d2-export-cal-solo-fixture-r1"
+    }
+  ],
+  "manifest_hash": "a891267748029b76cbecd2246dfe256e9a479493143bd80ce421d226d5ae2d4c"
+}

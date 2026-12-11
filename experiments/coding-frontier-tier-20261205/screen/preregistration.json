@@ -1,0 +1,61 @@
+{
+  "stage": 1,
+  "campaign": "screen",
+  "document_sha256": "3ca36ea9900f8d5afa1d14a1037df3dff278a49e60f18edb66ac3ff1150c31e0",
+  "plan_hash": "9f3e18898b737576ac691e8713489b1e8c6a73deda52f684483a5bbb96b925ee",
+  "source_hash": "08b9f36dc374f77d1e9617869def9001a76fe30ab767c3009df73f5b79c3586a",
+  "task_suite": "compact-frontier-1",
+  "protocol": "plan-code-v5",
+  "plan_chars": 4000,
+  "band": "screen",
+  "families": [
+    "regexcount",
+    "kcover",
+    "transit",
+    "polynorm",
+    "sheet",
+    "cron"
+  ],
+  "conditions": [
+    "solo-luna-low",
+    "solo-haiku-low",
+    "solo-hydrogen-low",
+    "opus-low-plans-luna-low",
+    "opus-low-plans-haiku-low",
+    "opus-low-plans-hydrogen-low",
+    "solo-opus-low"
+  ],
+  "workflows": 126,
+  "instances": [
+    "frontier-cron-cal1",
+    "frontier-cron-cal2",
+    "frontier-cron-cal3",
+    "frontier-kcover-cal1",
+    "frontier-kcover-cal2",
+    "frontier-kcover-cal3",
+    "frontier-polynorm-cal1",
+    "frontier-polynorm-cal2",
+    "frontier-polynorm-cal3",
+    "frontier-regexcount-cal1",
+    "frontier-regexcount-cal2",
+    "frontier-regexcount-cal3",
+    "frontier-sheet-cal1",
+    "frontier-sheet-cal2",
+    "frontier-sheet-cal3",
+    "frontier-transit-cal1",
+    "frontier-transit-cal2",
+    "frontier-transit-cal3"
+  ],
+  "campaign_requests_by_provider": {
+    "codex-subscription": 300,
+    "google-subscription": 300,
+    "claude-subscription": 300
+  },
+  "campaign_tokens_by_provider": {
+    "codex-subscription": 6000000,
+    "google-subscription": 6000000,
+    "claude-subscription": 5000000
+  },
+  "model_calls_before_registration": 0,
+  "registered_at_utc": "2026-12-06T02:53:28.512223+00:00"
+}

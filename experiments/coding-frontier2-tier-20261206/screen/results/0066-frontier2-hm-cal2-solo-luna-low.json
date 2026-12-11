@@ -1,0 +1,197 @@
+{
+  "job_id": "0066-frontier2-hm-cal2-solo-luna-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 88.98499999998603,
+  "grader_seconds": 3.7660000000032596,
+  "queue_to_finish_seconds": 91.893334,
+  "known_tokens": 25818,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1191723416,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 2,
+      "failures": [
+        {
+          "id": "compose",
+          "expected": {
+            "id": "compose",
+            "value": "('a -> 'b) -> ('c -> 'a) -> 'c -> 'b",
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "compose",
+            "value": "(('a -> 'b)) -> (('c -> 'a)) -> 'c -> 'b",
+            "exception": null,
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "syntax-and-rules": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1258998813,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 56,
+      "passed_cases": 45,
+      "failures": [
+        {
+          "id": "edge-0"
+        },
+        {
+          "id": "edge-2"
+        },
+        {
+          "id": "edge-8"
+        },
+        {
+          "id": "edge-9"
+        },
+        {
+          "id": "edge-11"
+        },
+        {
+          "id": "edge-16"
+        },
+        {
+          "id": "edge-17"
+        },
+        {
+          "id": "edge-18"
+        },
+        {
+          "id": "edge-19"
+        },
+        {
+          "id": "edge-21"
+        },
+        {
+          "id": "edge-22"
+        }
+      ]
+    },
+    "seeded-programs": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.25,
+      "fuel_used": 1332274816,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 40,
+      "passed_cases": 37,
+      "failures": [
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-30"
+        },
+        {
+          "id": "seeded-32"
+        }
+      ]
+    },
+    "holdout-wide": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.28199999999196734,
+      "fuel_used": 1731948371,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 2,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "wide-0"
+        },
+        {
+          "id": "wide-1"
+        }
+      ]
+    },
+    "holdout-chains": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.2649999999994179,
+      "fuel_used": 1289233999,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "chain-0"
+        },
+        {
+          "id": "chain-1"
+        },
+        {
+          "id": "chain-2"
+        }
+      ]
+    },
+    "holdout-big-types": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.23500000000058208,
+      "fuel_used": 1208451382,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 2,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "big-0"
+        },
+        {
+          "id": "big-1"
+        }
+      ]
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T23:11:24.199806+00:00"
+}

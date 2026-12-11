@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-04",
+  "note": "source after merging the Opus-planner coding tier (tier opus, task version compact-implement-2, per-provider caps, operator pause file); browser campaign source was c12d902d...",
+  "previous_source_hash": "c12d902d65f2ac9af4f049cad6ab9cb2333d2ff3fea26ea9e8a83954b327b55a",
+  "source_hash": "f7698f877851dc92f4f8d5ef9dcbda0b9954c12c9e92a82943c04425d7a6658d",
+  "study_bridge_sha256": "f60fa261a39f42308c66e02f89f36adfdd6f599174c194b4a40ebc26bb4d4b68",
+  "files_sha256": {
+    "src/ai4swe/compact_tasks.py": "8b23bae6a6554ab1cd7b511571c9d51d7b288c9a3b35e3964b30327b185db7bd",
+    "src/ai4swe/compact_campaign.py": "4740d555daa227c0c333bd913f34f0e9be971628bb0d03941b69957ca80fe021",
+    "src/ai4swe/cli.py": "83f48f8d9493447f2a1d479b6a5ef86bf8a14d0dbeda4b576af1e7242d40dfe2",
+    "tests/test_compact_opus_tier.py": "f8e1b957c142e00da2c11d1a98d12f6fc02eae61ad05a9647ff977f50fc70be4",
+    "scripts/analyze_opus_tier.py": "47bff4a616655a8878a75e1a7efe098882cc2a4d7b36692e278a3d846c1396bd",
+    "docs/opus-tier-preregistration.md": "85994b59623de4aa19d1bf5b13523ecc90f1c77eaf4a886fe9ecba236389f196"
+  }
+}

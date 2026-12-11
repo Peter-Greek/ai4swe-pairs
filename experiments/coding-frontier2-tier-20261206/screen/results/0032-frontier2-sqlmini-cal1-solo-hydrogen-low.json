@@ -1,0 +1,256 @@
+{
+  "job_id": "0032-frontier2-sqlmini-cal1-solo-hydrogen-low",
+  "status": "incorrect",
+  "success": false,
+  "failure_kind": null,
+  "active_seconds": 87.04700000002049,
+  "grader_seconds": 6.078000000008615,
+  "queue_to_finish_seconds": 90.768676,
+  "known_tokens": 56770,
+  "usage_complete": true,
+  "public_passed": false,
+  "private_passed": false,
+  "checks": {
+    "public": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.40600000000267755,
+      "fuel_used": 1266122767,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 3,
+      "passed_cases": 2,
+      "failures": [
+        {
+          "id": "join-group",
+          "expected": {
+            "id": "join-group",
+            "value": {
+              "columns": [
+                "cat",
+                "n",
+                "revenue"
+              ],
+              "rows": [
+                [
+                  "office",
+                  2,
+                  45
+                ],
+                [
+                  "home",
+                  1,
+                  16
+                ]
+              ]
+            },
+            "exception": null,
+            "mutated": false
+          },
+          "actual": {
+            "id": "join-group",
+            "value": null,
+            "exception": "ValueError",
+            "mutated": false
+          }
+        }
+      ]
+    },
+    "syntax-and-semantics": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.39100000000325963,
+      "fuel_used": 1321480862,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 48,
+      "passed_cases": 41,
+      "failures": [
+        {
+          "id": "edge-2"
+        },
+        {
+          "id": "edge-3"
+        },
+        {
+          "id": "edge-4"
+        },
+        {
+          "id": "edge-5"
+        },
+        {
+          "id": "edge-10"
+        },
+        {
+          "id": "edge-12"
+        },
+        {
+          "id": "edge-18"
+        }
+      ]
+    },
+    "seeded-queries": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.375,
+      "fuel_used": 1327588295,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 36,
+      "passed_cases": 10,
+      "failures": [
+        {
+          "id": "seeded-1"
+        },
+        {
+          "id": "seeded-3"
+        },
+        {
+          "id": "seeded-4"
+        },
+        {
+          "id": "seeded-5"
+        },
+        {
+          "id": "seeded-7"
+        },
+        {
+          "id": "seeded-8"
+        },
+        {
+          "id": "seeded-9"
+        },
+        {
+          "id": "seeded-10"
+        },
+        {
+          "id": "seeded-11"
+        },
+        {
+          "id": "seeded-13"
+        },
+        {
+          "id": "seeded-14"
+        },
+        {
+          "id": "seeded-15"
+        },
+        {
+          "id": "seeded-18"
+        },
+        {
+          "id": "seeded-19"
+        },
+        {
+          "id": "seeded-21"
+        },
+        {
+          "id": "seeded-22"
+        },
+        {
+          "id": "seeded-23"
+        },
+        {
+          "id": "seeded-24"
+        },
+        {
+          "id": "seeded-25"
+        },
+        {
+          "id": "seeded-28"
+        },
+        {
+          "id": "seeded-29"
+        },
+        {
+          "id": "seeded-30"
+        },
+        {
+          "id": "seeded-31"
+        },
+        {
+          "id": "seeded-33"
+        },
+        {
+          "id": "seeded-34"
+        },
+        {
+          "id": "seeded-35"
+        }
+      ]
+    },
+    "holdout-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.39100000000325963,
+      "fuel_used": 1416067570,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "join-0"
+        }
+      ]
+    },
+    "holdout-left-join": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.40600000000267755,
+      "fuel_used": 1395816644,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": false,
+      "cases": 1,
+      "passed_cases": 0,
+      "failures": [
+        {
+          "id": "left-0"
+        }
+      ]
+    },
+    "holdout-mixed": {
+      "returncode": 0,
+      "sandbox": "wasi",
+      "output_limited": false,
+      "seconds": 0.3600000000005821,
+      "fuel_used": 1325497445,
+      "guest_memory_limit_bytes": 268435456,
+      "mounts": {
+        "/python": "readonly",
+        "/input": "readonly"
+      },
+      "passed": true,
+      "cases": 2,
+      "passed_cases": 2,
+      "failures": []
+    }
+  },
+  "model_calls": 2,
+  "finished_at": "2026-12-06T22:54:04.999885+00:00"
+}

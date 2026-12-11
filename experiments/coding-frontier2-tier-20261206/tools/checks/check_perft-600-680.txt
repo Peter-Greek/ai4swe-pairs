@@ -1,0 +1,17 @@
+{
+ "verdicts": {
+  "published:ok": 18,
+  "published-mirrored:ok": 18,
+  "random:ok": 600,
+  "built:ok": 129
+ },
+ "leaves_compared": 545118,
+ "cases_exercising": {
+  "captures": 584,
+  "checks": 558,
+  "promotions": 83,
+  "en_passant": 80,
+  "castles": 78,
+  "checkmates": 30
+ }
+}

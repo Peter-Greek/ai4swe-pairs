@@ -1,0 +1,42 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 41%]
+........................................................................ [ 52%]
+........................................................................ [ 62%]
+.......................................................................F [ 73%]
+........................................................................ [ 83%]
+........................................................................ [ 94%]
+.........................................                                [100%]
+================================== FAILURES ===================================
+_____ test_native_watchdog_stops_hung_call_and_preserves_partial_evidence _____
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-225/test_native_watchdog_stops_hun0')
+
+    def test_native_watchdog_stops_hung_call_and_preserves_partial_evidence(tmp_path):
+        batch = replace(demo_batch(1, backend="native", task_ids=["code-clamp"]), limits=Limits(seconds=1.5))
+        row = next(r for r in plan(batch) if r["condition"] == "solo-a")
+        root = tmp_path / "hung"
+        result = supervised_run(batch, row, root, HangingProvider)
+>       assert result["status"] == "watchdog_timeout"
+E       AssertionError: assert 'cancelled' == 'watchdog_timeout'
+E         
+E         - watchdog_timeout
+E         + cancelled
+
+tests\test_supervisor.py:32: AssertionError
+============================ slowest 10 durations =============================
+182.95s call     tests/test_frontier2_cases.py::test_frontier2_prepare_screen_plan_without_any_model_call
+65.10s call     tests/test_application.py::test_commands_from_another_process_configure_run_and_inspect_results
+17.76s call     tests/test_native_coding_protocol.py::test_selected_frozen_row_cannot_execute_neighboring_conditions
+17.40s call     tests/test_compact_recovery.py::test_complete_unattended_queue_resumes_a_saved_plan_grades_and_exports
+17.38s call     tests/test_native_coding_protocol.py::test_solo_cannot_finish_without_testing_the_current_candidate[True]
+16.64s call     tests/test_engine.py::test_pair_trajectory_preserves_roles_and_charges_both_agents
+16.61s call     tests/test_frontier2_cases.py::test_cases_are_deterministic_json_and_fit_the_guest_output_limit[perft]
+15.67s call     tests/test_engine.py::test_final_checks_override_false_completion_claim
+15.22s call     tests/test_tasks.py::test_coding_bugs_fail_and_correct_solutions_pass[code-slug]
+14.82s call     tests/test_native_coding_protocol.py::test_overlong_native_output_cannot_execute_a_pending_action
+=========================== short test summary info ===========================
+FAILED tests/test_supervisor.py::test_native_watchdog_stops_hung_call_and_preserves_partial_evidence
+1 failed, 688 passed, 76 deselected in 1066.36s (0:17:46)
+EXIT 1

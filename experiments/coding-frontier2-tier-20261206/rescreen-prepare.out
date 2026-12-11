@@ -1,0 +1,8 @@
+{
+  "output": "<project>\\experiments\\coding-frontier2-tier-20261206\\rescreen",
+  "workflows": 15,
+  "conditions": 1,
+  "max_model_calls": 30,
+  "armed": false,
+  "deadline": "2026-12-09T17:00:00+00:00"
+}

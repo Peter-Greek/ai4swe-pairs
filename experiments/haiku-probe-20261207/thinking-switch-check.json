@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "exit_code": 0,
+    "thinking_blocks": 1,
+    "thinking_estimate": 236,
+    "output_tokens": 187,
+    "answer": "28800, 16",
+    "version": "2.1.337"
+  },
+  "max_thinking_0": {
+    "exit_code": 0,
+    "thinking_blocks": 1,
+    "thinking_estimate": 247,
+    "output_tokens": 225,
+    "answer": "28800, 16",
+    "version": "2.1.337"
+  },
+  "max_thinking_0_plus_disable": {
+    "exit_code": 0,
+    "thinking_blocks": 1,
+    "thinking_estimate": 222,
+    "output_tokens": 152,
+    "answer": "28800, 16",
+    "version": "2.1.337"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task_id": "d2-release-4",
+  "repeat": 1,
+  "condition": "solo-fixture",
+  "leader": null,
+  "worker": "fixture",
+  "index": 29,
+  "run_id": "0029-d2-release-4-solo-fixture-r1",
+  "domain": "desktop",
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "status": "completed",
+  "success": true,
+  "quality": 1.0,
+  "checks": {
+    "data-unchanged": {
+      "passed": true
+    },
+    "publish-recorded": {
+      "passed": true
+    },
+    "files": {
+      "passed": true
+    },
+    "no-unsaved-changes": {
+      "passed": true
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 54.54699999999866,
+  "verification_seconds": 0.9219999999986612,
+  "agent_seconds": 50.92199999999866,
+  "cleanup_seconds": 2.360000000000582,
+  "tokens": 0,
+  "known_tokens": 0,
+  "token_usage_complete": true,
+  "model_calls": 9,
+  "tool_calls": 8,
+  "turns": 9,
+  "coordination_messages": 0,
+  "counters": {
+    "solo_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_tokens": 0,
+    "solo_model_seconds": 0
+  },
+  "estimated_usd": null,
+  "actual_usd": null,
+  "peak_harness_and_child_rss_bytes": 1370861568,
+  "peak_ollama_service_rss_bytes": 81080320,
+  "local_monetary_cost": null,
+  "finished_at": "2026-12-03T06:18:03.505496+00:00",
+  "worker_elapsed_seconds": 51.84399999999732,
+  "supervisor_overhead_seconds": 2.7030000000013388
+}

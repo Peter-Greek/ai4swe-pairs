@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "task_id": "b2-shop-cal",
+  "repeat": 1,
+  "condition": "solo-fixture",
+  "leader": null,
+  "worker": "fixture",
+  "index": 25,
+  "run_id": "0025-b2-shop-cal-solo-fixture-r1",
+  "domain": "browser",
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "status": "completed",
+  "success": true,
+  "quality": 1.0,
+  "checks": {
+    "data-unchanged": {
+      "passed": true
+    },
+    "exactly-one-order": {
+      "passed": true
+    },
+    "items": {
+      "passed": true
+    },
+    "coupon": {
+      "passed": true
+    },
+    "shipping": {
+      "passed": true
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 62.875,
+  "verification_seconds": 0.9530000000013388,
+  "agent_seconds": 59.25,
+  "cleanup_seconds": 2.3280000000013388,
+  "tokens": 0,
+  "known_tokens": 0,
+  "token_usage_complete": true,
+  "model_calls": 15,
+  "tool_calls": 14,
+  "turns": 15,
+  "coordination_messages": 0,
+  "counters": {
+    "solo_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_tokens": 0,
+    "solo_model_seconds": 0
+  },
+  "estimated_usd": null,
+  "actual_usd": null,
+  "peak_harness_and_child_rss_bytes": 1954349056,
+  "peak_ollama_service_rss_bytes": 81244160,
+  "local_monetary_cost": null,
+  "finished_at": "2026-12-03T06:13:51.054270+00:00",
+  "worker_elapsed_seconds": 60.20300000000134,
+  "supervisor_overhead_seconds": 2.6719999999986612
+}

@@ -1,0 +1,478 @@
+............................................F.............FFFF.......... [ 13%]
+.F................F..FFFFF.............................................. [ 27%]
+........................................................................ [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 67%]
+........................................................................ [ 81%]
+........................................................................ [ 95%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+_ test_full_design_has_balanced_solos_and_all_independent_cross_model_efforts _
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_full_design_has_balanced_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFFF1A0>
+
+    def test_full_design_has_balanced_solos_and_all_independent_cross_model_efforts(tmp_path, monkeypatch):
+>       root, plan = prepared(tmp_path, monkeypatch, calibration=False, repeats=3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_campaign.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_campaign.py:30: in prepared
+    campaign.prepare(output, repeats=repeats, calibration=calibration, initial_minutes=90)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_full_design_has_balanced_0/export')
+repeats = 3, calibration = False, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+____ test_budget_reservation_is_conservative_and_settlement_is_idempotent _____
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_budget_reservation_is_con0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFA3DA0>
+
+    def test_budget_reservation_is_conservative_and_settlement_is_idempotent(tmp_path, monkeypatch):
+>       _, plan = prepared(tmp_path, monkeypatch)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_campaign.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_campaign.py:30: in prepared
+    campaign.prepare(output, repeats=repeats, calibration=calibration, initial_minutes=90)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_budget_reservation_is_con0/export')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+______ test_database_enforces_two_global_calls_and_one_per_subscription _______
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_database_enforces_two_glo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFFD250>
+
+    def test_database_enforces_two_global_calls_and_one_per_subscription(tmp_path, monkeypatch):
+>       _, plan = prepared(tmp_path, monkeypatch)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_campaign.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_campaign.py:30: in prepared
+    campaign.prepare(output, repeats=repeats, calibration=calibration, initial_minutes=90)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_database_enforces_two_glo0/export')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+________ test_quota_defer_keeps_the_phase_pending_and_does_not_deliver ________
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_quota_defer_keeps_the_pha0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFFD610>
+
+    def test_quota_defer_keeps_the_phase_pending_and_does_not_deliver(tmp_path, monkeypatch):
+>       root, plan = prepared(tmp_path, monkeypatch)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_campaign.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_campaign.py:30: in prepared
+    campaign.prepare(output, repeats=repeats, calibration=calibration, initial_minutes=90)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_quota_defer_keeps_the_pha0/export')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+_ test_unknown_call_is_never_queued_again_and_its_full_charge_survives_restart _
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_unknown_call_is_never_que0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFFFCE0>
+
+    def test_unknown_call_is_never_queued_again_and_its_full_charge_survives_restart(tmp_path, monkeypatch):
+>       root, plan = prepared(tmp_path, monkeypatch)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_campaign.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_campaign.py:30: in prepared
+    campaign.prepare(output, repeats=repeats, calibration=calibration, initial_minutes=90)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_unknown_call_is_never_que0/export')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+_____ test_implementation_tier_uses_its_own_prompts_limits_and_plan_keys ______
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_implementation_tier_uses_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553D4075F0>
+
+    def test_implementation_tier_uses_its_own_prompts_limits_and_plan_keys(tmp_path, monkeypatch):
+        repair = compact_protocol.messages("plan", compact_tasks.public_packet(compact_tasks.build("route")))
+        hard = compact_protocol.messages("code", compact_tasks.public_packet(compact_tasks.build_hard("route")), "p")
+        assert "likely defects" in repair[0]["content"] and hard[0]["content"].count("Implement the entire") == 1
+        output = tmp_path / "hard"
+        with monkeypatch.context() as m:
+            m.setattr(Path, "home", lambda: tmp_path / "local-profile")
+>           campaign.prepare(output, repeats=2, initial_minutes=90, tier="implement")
+
+tests\test_compact_campaign.py:308: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_implementation_tier_uses_0/hard')
+repeats = 2, calibration = False, initial_minutes = 90, deadline = None
+tier = 'implement'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+_______ test_mid_tier_plan_has_direct_and_rerun_controls_at_low_effort ________
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_mid_tier_plan_has_direct_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFA36B0>
+
+    def test_mid_tier_plan_has_direct_and_rerun_controls_at_low_effort(tmp_path, monkeypatch):
+        output = tmp_path / "mid"
+        with monkeypatch.context() as m:
+            m.setattr(Path, "home", lambda: tmp_path / "local-profile")
+>           campaign.prepare(output, repeats=4, initial_minutes=90, tier="mid")
+
+tests\test_compact_campaign.py:345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_mid_tier_plan_has_direct_0/mid')
+repeats = 4, calibration = False, initial_minutes = 90, deadline = None
+tier = 'mid'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+___ test_complete_unattended_queue_resumes_a_saved_plan_grades_and_exports ____
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_complete_unattended_queue0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CD29460>
+
+    def test_complete_unattended_queue_resumes_a_saved_plan_grades_and_exports(tmp_path, monkeypatch):
+>       runner = runner_at(tmp_path, monkeypatch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_recovery.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_recovery.py:57: in runner_at
+    campaign.prepare(tmp_path / "study", repeats=1, calibration=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_complete_unattended_queue0/study')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+_______ test_terminal_envelope_recovers_usage_and_output_without_replay _______
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_terminal_envelope_recover0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFF7590>
+
+    def test_terminal_envelope_recovers_usage_and_output_without_replay(tmp_path, monkeypatch):
+>       runner = runner_at(tmp_path, monkeypatch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_recovery.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_recovery.py:57: in runner_at
+    campaign.prepare(tmp_path / "study", repeats=1, calibration=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_terminal_envelope_recover0/study')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+______________ test_source_or_stop_switch_blocks_before_vm_start ______________
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_source_or_stop_switch_blo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFF74A0>
+
+    def test_source_or_stop_switch_blocks_before_vm_start(tmp_path, monkeypatch):
+>       runner = runner_at(tmp_path, monkeypatch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_recovery.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_recovery.py:57: in runner_at
+    campaign.prepare(tmp_path / "study", repeats=1, calibration=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_source_or_stop_switch_blo0/study')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+______________ test_daily_limit_defers_and_preserves_past_charge ______________
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_daily_limit_defers_and_pr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFF59A0>
+
+    def test_daily_limit_defers_and_preserves_past_charge(tmp_path, monkeypatch):
+>       runner = runner_at(tmp_path, monkeypatch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_recovery.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_recovery.py:57: in runner_at
+    campaign.prepare(tmp_path / "study", repeats=1, calibration=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_daily_limit_defers_and_pr0/study')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+_ test_native_execution_halts_campaign_and_missing_tool_error_is_proven_denial _
+
+tmp_path = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_native_execution_halts_ca0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002553CFDD2B0>
+
+    def test_native_execution_halts_campaign_and_missing_tool_error_is_proven_denial(tmp_path, monkeypatch):
+        events = [
+            {"type": "system", "subtype": "init", "tools": ["StructuredOutput"], "mcp_servers": []},
+            {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "x", "name": "Read"}]}},
+            {
+                "type": "user",
+                "message": {
+                    "content": [
+                        {
+                            "type": "tool_result",
+                            "tool_use_id": "x",
+                            "content": "<tool_use_error>Error: No such tool available: Read</tool_use_error>",
+                        }
+                    ]
+                },
+            },
+        ]
+        wire = "\n".join(map(json.dumps, events))
+        assert compact_audit.denied_only("claude-subscription", wire)
+        assert not compact_audit.executed_native("claude-subscription", wire)
+        events[-1]["message"]["content"][0]["content"] = "Actual file contents"
+        assert compact_audit.executed_native("claude-subscription", "\n".join(map(json.dumps, events)))
+>       runner = runner_at(tmp_path, monkeypatch)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_compact_recovery.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_compact_recovery.py:57: in runner_at
+    campaign.prepare(tmp_path / "study", repeats=1, calibration=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = WindowsPath('%LOCALAPPDATA%/Temp/pytest-of-<user>/pytest-164/test_native_execution_halts_ca0/study')
+repeats = 1, calibration = True, initial_minutes = 90, deadline = None
+tier = 'repair'
+
+    def prepare(output, repeats=3, calibration=False, initial_minutes=90, deadline=None, tier="repair"):
+        root = Path(output).resolve()
+        if tier not in TIERS:
+            raise ValueError("Unknown compact task tier")
+        limits = TIERS[tier]
+        if root.exists() or type(repeats) is not int or not 1 <= repeats <= limits.get("max_repeats", 3):
+            raise ValueError("Use a fresh output and a prespecified number of repetitions")
+        if not 5 <= initial_minutes <= 480:
+            raise ValueError("Initial execution window must be 5..480 minutes")
+        builder = {"implement": compact_tasks.build_hard, "mid": compact_tasks.build_mid}.get(tier, compact_tasks.build)
+        clock = now()
+        end = datetime.fromisoformat(deadline) if deadline else datetime(2026, 12, 2, 16, tzinfo=UTC)
+        if end.tzinfo is None or not clock < end <= clock + timedelta(days=11):
+>           raise ValueError("Campaign deadline must be aware, future, and within eleven days")
+E           ValueError: Campaign deadline must be aware, future, and within eleven days
+
+src\ai4swe\compact_campaign.py:119: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_compact_campaign.py::test_full_design_has_balanced_solos_and_all_independent_cross_model_efforts
+FAILED tests/test_compact_campaign.py::test_budget_reservation_is_conservative_and_settlement_is_idempotent
+FAILED tests/test_compact_campaign.py::test_database_enforces_two_global_calls_and_one_per_subscription
+FAILED tests/test_compact_campaign.py::test_quota_defer_keeps_the_phase_pending_and_does_not_deliver
+FAILED tests/test_compact_campaign.py::test_unknown_call_is_never_queued_again_and_its_full_charge_survives_restart
+FAILED tests/test_compact_campaign.py::test_implementation_tier_uses_its_own_prompts_limits_and_plan_keys
+FAILED tests/test_compact_campaign.py::test_mid_tier_plan_has_direct_and_rerun_controls_at_low_effort
+FAILED tests/test_compact_recovery.py::test_complete_unattended_queue_resumes_a_saved_plan_grades_and_exports
+FAILED tests/test_compact_recovery.py::test_terminal_envelope_recovers_usage_and_output_without_replay
+FAILED tests/test_compact_recovery.py::test_source_or_stop_switch_blocks_before_vm_start
+FAILED tests/test_compact_recovery.py::test_daily_limit_defers_and_preserves_past_charge
+FAILED tests/test_compact_recovery.py::test_native_execution_halts_campaign_and_missing_tool_error_is_proven_denial
+12 failed, 518 passed, 56 deselected in 358.32s (0:05:58)
+EXIT 1

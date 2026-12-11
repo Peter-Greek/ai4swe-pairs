@@ -1,0 +1,71 @@
+{
+  "evidence_kind": "synthetic",
+  "backend": "vm",
+  "completed": 2,
+  "planned": 2,
+  "coverage_complete": true,
+  "groups": [
+    {
+      "domain": "browser",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95_by_task": null,
+      "mean_quality": 1.0,
+      "total_seconds": 75.21900000000096,
+      "seconds_per_success": 75.21900000000096,
+      "total_tokens": 0,
+      "tokens_per_success": 0.0,
+      "actual_usd": null,
+      "actual_usd_per_success": null,
+      "estimated_usd": null,
+      "estimated_usd_per_success": null,
+      "leader_tokens": 0,
+      "coordination_messages": 0,
+      "tool_calls": 14
+    },
+    {
+      "domain": "desktop",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95_by_task": null,
+      "mean_quality": 1.0,
+      "total_seconds": 70.84300000000076,
+      "seconds_per_success": 70.84300000000076,
+      "total_tokens": 0,
+      "tokens_per_success": 0.0,
+      "actual_usd": null,
+      "actual_usd_per_success": null,
+      "estimated_usd": null,
+      "estimated_usd_per_success": null,
+      "leader_tokens": 0,
+      "coordination_messages": 0,
+      "tool_calls": 16
+    }
+  ],
+  "paired_comparisons": [],
+  "task_cells": [
+    {
+      "task_id": "b2-shop-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    },
+    {
+      "task_id": "d2-ledger-cal",
+      "condition": "solo-fixture",
+      "runs": 1,
+      "successes": 1,
+      "repeats": [
+        1
+      ]
+    }
+  ],
+  "manifest_hash": "26a34e5c269ada97a253ae6fa3cd40521fc9bd853385f78c767266a224f35e24"
+}

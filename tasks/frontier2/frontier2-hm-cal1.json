@@ -1,0 +1,821 @@
+{
+  "id": "frontier2-hm-cal1",
+  "domain": "coding",
+  "goal": "Implement infer(source) in the supplied module: the principal type of a closed expression of a small ML-like\nlanguage under Hindley-Milner inference with let-polymorphism. Return the type as a string in the canonical\nform below. Raise ValueError for a syntax error, an unbound variable, or an expression that has no type.\n\nLexical rules. Whitespace is space, tab and newline. Integer literals are ASCII digit strings; a literal\ndirectly followed by a letter, _ or ' is a syntax error. Identifiers are a lowercase\nletter a-z or _ followed by any of a-z A-Z 0-9 _ ' and must not be a keyword. Keywords: let rec in fun if\nthen else true false. Symbols: ( ) [ ] , ; -> :: + - * < = && ||. Anything else is a syntax error.\n\nGrammar, from loosest to tightest:\n  expr  := let x p ... = expr in expr  |  let rec f p p ... = expr in expr  |  fun p p ... -> expr\n         | if expr then expr else expr  |  or\n  or    := or || and  | and              and   := and && cmp | cmp\n  cmp   := cons < cons | cons = cons | cons      (non-associative: a < b < c is a syntax error)\n  cons  := add :: cons | add                     add   := add + mul | add - mul | mul\n  mul   := mul * app | app                       app   := app atom | atom      (application)\n  atom  := integer | true | false | x | ( ) | ( expr ) | ( expr , expr ) | [ ] | [ expr ; ... ; expr ]\nx, f and p are identifiers. The parameters p of one let or fun are distinct; let rec needs at least one; a\nplain let may have none. A let, fun or if cannot be an operand or an argument without parentheses\n(f fun x -> x and 1 + if c then 2 else 3 are syntax errors). Pairs have exactly two components and lists\nhave no trailing \";\". There is no unary minus.\n\nTypes: int, bool, unit, t list, t1 * t2 and t1 -> t2.\n- An integer literal is int, true and false are bool, ( ) is unit, [ ] is 'a list for a fresh 'a.\n- + - * take two ints and give int; < and = take two ints and give bool; && and || take two bools and give\n  bool; e1 :: e2 needs e2 : t list where e1 : t and gives t list. A list literal's elements share one type\n  t and it is t list; ( e1 , e2 ) is t1 * t2. if needs a bool condition and two branches of one type.\n- fun p1 ... pn -> e is t1 -> ... -> tn -> t where the parameters are monomorphic in e. Application needs\n  a function whose parameter type equals the argument's type.\n- let x p1 ... pn = e1 in e2 means let x = fun p1 ... pn -> e1 in e2 (just let x = e1 in e2 for n = 0); x is\n  generalized over every type variable of e1's type that is not free in the types of the enclosing\n  environment, and every use of x in e2 instantiates those variables afresh.\n- let rec f p1 ... pn = e1 in e2: f is monomorphic while typing fun p1 ... pn -> e1 (it is visible there,\n  shadowed by a parameter of the same name), and its type is then generalized for e2 as for let.\n- Inner bindings shadow outer ones. The initial environment holds fst : 'a * 'b -> 'a, snd : 'a * 'b -> 'b,\n  hd : 'a list -> 'a, tl : 'a list -> 'a list and null : 'a list -> bool, each polymorphic.\n- Unification includes the occurs check: no type equals a larger type containing it.\n\nCanonical form. list binds tightest, then *, then -> (right-associative). Parenthesize a * or -> type that\nis the argument of list or an operand of *, and a -> type on the left of ->; no other parentheses. Write\n\"t list\", \"t1 * t2\" and \"t1 -> t2\" with single spaces. Type variables are named 'a, 'b, ..., 'z, 'a1, 'b1,\n..., 'z1, 'a2, ... in order of first appearance, reading the text left to right.\n\nScale: hidden programs have up to 8000 tokens; their syntax trees are at most 30 levels deep.\nUse only the Python standard library.\n\nCompute budget: each group of private tests runs in one deterministic WebAssembly CPython interpreter limited to 10 billion WebAssembly instructions, and the largest stated input sizes occur. A group that exceeds the budget fails as a whole. Plain enumeration of every subset or ordering at the largest size does not fit; prune infeasible branches, memoize, or use an algorithm that scales to the stated sizes.\n",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def infer(source):\n    raise NotImplementedError('implement the contract')\n"
+  },
+  "public_tests": "[{\"id\": \"compose\", \"args\": [\"let compose f g x = f (g x) in compose\"], \"expected\": \"('a -> 'b) -> ('c -> 'a) -> 'c -> 'b\"}, {\"id\": \"let-poly\", \"args\": [\"let id = fun x -> x in (id 1, id [true])\"], \"expected\": \"int * bool list\"}, {\"id\": \"occurs\", \"args\": [\"fun x -> x x\"], \"expected\": null, \"exception\": \"ValueError\"}]",
+  "final_tests": {},
+  "suite": "compact-frontier-2",
+  "entrypoint": "infer",
+  "public_cases": [
+    {
+      "id": "compose",
+      "args": [
+        "let compose f g x = f (g x) in compose"
+      ],
+      "expected": "('a -> 'b) -> ('c -> 'a) -> 'c -> 'b"
+    },
+    {
+      "id": "let-poly",
+      "args": [
+        "let id = fun x -> x in (id 1, id [true])"
+      ],
+      "expected": "int * bool list"
+    },
+    {
+      "id": "occurs",
+      "args": [
+        "fun x -> x x"
+      ],
+      "expected": null,
+      "exception": "ValueError"
+    }
+  ],
+  "private_cases": {
+    "syntax-and-rules": [
+      {
+        "id": "edge-0",
+        "args": [
+          "fun f g x -> f x (g x)"
+        ],
+        "expected": "('a -> 'b -> 'c) -> ('a -> 'b) -> 'a -> 'c"
+      },
+      {
+        "id": "edge-1",
+        "args": [
+          "fun x -> let y = x in y"
+        ],
+        "expected": "'a -> 'a"
+      },
+      {
+        "id": "edge-2",
+        "args": [
+          "fun x -> let f = fun y -> (x, y) in (f 1, f true)"
+        ],
+        "expected": "'a -> ('a * int) * ('a * bool)"
+      },
+      {
+        "id": "edge-3",
+        "args": [
+          "let rec f x = f x in f"
+        ],
+        "expected": "'a -> 'b"
+      },
+      {
+        "id": "edge-4",
+        "args": [
+          "let rec len xs = if null xs then 0 else 1 + len (tl xs) in len"
+        ],
+        "expected": "'a list -> int"
+      },
+      {
+        "id": "edge-5",
+        "args": [
+          "let rec f f = f + 1 in f"
+        ],
+        "expected": "int -> int"
+      },
+      {
+        "id": "edge-6",
+        "args": [
+          "let hd = fun x -> x in hd [1]"
+        ],
+        "expected": "int list"
+      },
+      {
+        "id": "edge-7",
+        "args": [
+          "let x = 1 in let x = true in x"
+        ],
+        "expected": "bool"
+      },
+      {
+        "id": "edge-8",
+        "args": [
+          "fun x -> ((x, 1), [x])"
+        ],
+        "expected": "'a -> ('a * int) * 'a list"
+      },
+      {
+        "id": "edge-9",
+        "args": [
+          "fun x -> fun y -> (x, (y, x))"
+        ],
+        "expected": "'a -> 'b -> 'a * ('b * 'a)"
+      },
+      {
+        "id": "edge-10",
+        "args": [
+          "fun f -> (f, [f])"
+        ],
+        "expected": "'a -> 'a * 'a list"
+      },
+      {
+        "id": "edge-11",
+        "args": [
+          "[fun x -> x; fun y -> y + 1]"
+        ],
+        "expected": "(int -> int) list"
+      },
+      {
+        "id": "edge-12",
+        "args": [
+          "1 + 2 * 3 :: 4 - 5 :: []"
+        ],
+        "expected": "int list"
+      },
+      {
+        "id": "edge-13",
+        "args": [
+          "1 < 2 && true || false = false"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-14",
+        "args": [
+          "1 = 2 || 3 < 4 && 5 = 5"
+        ],
+        "expected": "bool"
+      },
+      {
+        "id": "edge-15",
+        "args": [
+          "(fun x -> x) (fun y -> y) 3"
+        ],
+        "expected": "int"
+      },
+      {
+        "id": "edge-16",
+        "args": [
+          "let pair x y = (x, y) in pair (pair 1 true) (pair [] ())"
+        ],
+        "expected": "(int * bool) * ('a list * unit)"
+      },
+      {
+        "id": "edge-17",
+        "args": [
+          "let compose f g x = f (g x) in compose compose compose"
+        ],
+        "expected": "('a -> 'b) -> ('c -> 'd -> 'a) -> 'c -> 'd -> 'b"
+      },
+      {
+        "id": "edge-18",
+        "args": [
+          "fun a b c d e f g h i j k l m n o p q r s t u v w x y z a' b' c' -> (z, (a', (b', c')))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'd -> 'e -> 'f -> 'g -> 'h -> 'i -> 'j -> 'k -> 'l -> 'm -> 'n -> 'o -> 'p -> 'q -> 'r -> 's -> 't -> 'u -> 'v -> 'w -> 'x -> 'y -> 'z -> 'a1 -> 'b1 -> 'c1 -> 'z * ('a1 * ('b1 * 'c1))"
+      },
+      {
+        "id": "edge-19",
+        "args": [
+          "fun x'' _y y_' -> [(x'', _y); (x'', y_')]"
+        ],
+        "expected": "'a -> 'b -> 'b -> ('a * 'b) list"
+      },
+      {
+        "id": "edge-20",
+        "args": [
+          "let rec map f xs = if null xs then [] else f (hd xs) :: map f (tl xs) in map (fun p -> fst p) [(1, true)]"
+        ],
+        "expected": "int list"
+      },
+      {
+        "id": "edge-21",
+        "args": [
+          "let id x = x in let twice f x = f (f x) in (twice id, twice (fun n -> n * 2) 5)"
+        ],
+        "expected": "('a -> 'a) * int"
+      },
+      {
+        "id": "edge-22",
+        "args": [
+          "fun p -> if fst p then snd p else (fun x -> x)"
+        ],
+        "expected": "bool * ('a -> 'a) -> 'a -> 'a"
+      },
+      {
+        "id": "edge-23",
+        "args": [
+          "  fun\tx\n->\n x "
+        ],
+        "expected": "'a -> 'a"
+      },
+      {
+        "id": "edge-24",
+        "args": [
+          "(())"
+        ],
+        "expected": "unit"
+      },
+      {
+        "id": "edge-25",
+        "args": [
+          "[[]; [[]]; [[[]]]]"
+        ],
+        "expected": "'a list list list list"
+      },
+      {
+        "id": "edge-26",
+        "args": [
+          "fun x -> x x"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-27",
+        "args": [
+          "(fun id -> (id 1, id true)) (fun x -> x)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-28",
+        "args": [
+          "let rec f x = (f 1, f true) in f"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-29",
+        "args": [
+          "fun f -> f (f 1) true"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-30",
+        "args": [
+          "let rec g x = g in g"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-31",
+        "args": [
+          "1 < 2 < 3"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-32",
+        "args": [
+          "1 = 2 = true"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-33",
+        "args": [
+          "f fun x -> x"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-34",
+        "args": [
+          "1 + if true then 1 else 2"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-35",
+        "args": [
+          "(1, 2, 3)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-36",
+        "args": [
+          "[1;]"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-37",
+        "args": [
+          "[1; true]"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-38",
+        "args": [
+          "fun x x -> x"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-39",
+        "args": [
+          "let f x x = x in f"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-40",
+        "args": [
+          "let rec f = 1 in f"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-41",
+        "args": [
+          "fun -> 1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-42",
+        "args": [
+          "unknown"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-43",
+        "args": [
+          "12ab"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-44",
+        "args": [
+          "Fun x -> x"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-45",
+        "args": [
+          "let in = 1 in in"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-46",
+        "args": [
+          "let x = 1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-47",
+        "args": [
+          "1 +"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-48",
+        "args": [
+          "()()"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-49",
+        "args": [
+          "- 1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-50",
+        "args": [
+          "fun x -> x ;"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-51",
+        "args": [
+          "let rec f x = f in 1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-52",
+        "args": [
+          "if 1 then 2 else 3"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-53",
+        "args": [
+          "fun x -> (x, x) :: [(1, true)]"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-54",
+        "args": [
+          "tl 1"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-55",
+        "args": [
+          "let x = 0x1 in x"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      }
+    ],
+    "seeded-programs": [
+      {
+        "id": "seeded-0",
+        "args": [
+          "fun g acc q -> let v = fun q -> q q in let fn2 = fun v k -> v in fn2 (let ys = let fn2 = g in [] in fun b -> b) 0"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          "fun b n -> if true then n else let p = fun x -> x in p n"
+        ],
+        "expected": "'a -> 'b -> 'b"
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          "fun z w x -> let fn2 = fun ys -> if true then z else hd (hd []) in let ys = let n = if null [] then let xs = 98 in [] else w :: [] in fun _t -> () in (fun _t -> z, 55 = 45) :: [(fun xs -> z, false); ((fun _t -> z), false); (fun b -> z, true)]"
+        ],
+        "expected": "'a -> 'b -> 'c -> (('d -> 'a) * bool) list"
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          "(fun ys g f -> fun acc -> let n = fun v -> v in n (hd (true ([], (ys, ())))))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          "fun g -> let p = (fun y -> y) in p (fst (g :: g :: [], let z = true in if true then (zz, g) else (zz, g)))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          "fun w ys -> fst (fun go a -> w, fst (fun q -> (q q), ys))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          "fun go p h -> hd (fst (fst (fst (let w = fun x k -> x in w ((([], []), []), (go, h)) 0))))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'd"
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          "fun a -> fun go -> if 55 = 94 then if true then ((true, a), (fun xs -> false)) else ((false, a), fun f -> false) else ((false, a), fun xs -> false)"
+        ],
+        "expected": "'a -> 'b -> (bool * 'a) * ('c -> bool)"
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          "fun _t g y -> fun h -> (g, hd h)"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'd list -> 'b * 'd"
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          "fun xs -> fst (fst (let z = (fun w -> w) (let x' = zz in zz) in if fst (false, z) then ((fun x q _t -> x, []), fun fn2 -> false) else ((fun h v -> fun v -> h, []), fun q -> q q)))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          "fun g a k -> (let go = tl [] in k, hd ((fun go -> go) :: []))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'c * ('d -> 'd)"
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          "fun p b -> fst (tl (let acc = (false, b) in missing), b)"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          "fun z x -> 39 - (let h = fun y -> y in h (80 - 75))"
+        ],
+        "expected": "'a -> 'b -> int"
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          "fun xs -> hd [true; if 99 < 20 then null [] else 82 = 22; 48 + 20 < fst (74, fun y -> false)] || ()"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          "fun acc _t q -> let xs = (fun y k -> y) in xs (let go = fun x k -> x in go (fst (fst ((69, fun x -> _t), []))) missing) 0"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          "fun go f -> [[true] :: [] :: []; fst ([], (fun z -> go)); true ([], []) :: fst ([], fun q -> 1)]"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-16",
+        "args": [
+          "(fun fn2 k -> (fst (fun p -> p, (k, 81 < 48))))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'c"
+      },
+      {
+        "id": "seeded-17",
+        "args": [
+          "fun v a -> (let f = let x' = let h = fun p -> 41 < 97 in if fst (true, []) then v else hd [] in let b = fun v -> v in b (let f = fun x k -> x in f (zz :: []) 0) in (), hd ((if true then [46 = 46; true || true] else [fst (fun q -> q q, (v, 13))]) :: (let _t = (if false then 7 else 85) + hd [] in [false; false] :: fst ([], v))))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-18",
+        "args": [
+          "fun n go q -> let a = fun y -> y in a (null [n; fst (n, fun ys -> ys)] && (let acc = n in fst (fst ((false, fun k -> acc), []))))"
+        ],
+        "expected": "'a -> 'b -> 'c -> bool"
+      },
+      {
+        "id": "seeded-19",
+        "args": [
+          "(fun _t v f -> ((if hd (96 :: (if true then [] else [])) = (let w = let p = if false then [] else [] in () in if null [] then (let n = fun acc -> _t in 89) else if true then 70 else 43) then (fun z -> z) :: [let acc = fun x -> x in fun x' -> _t; (fun y -> y)] else fst (hd (hd []), fun ys -> let z = ys in true)), 60 * (43 * fst (61, fun go -> _t) - (let q = fun x -> x in q ((let xs = () in 85) + 97)))))"
+        ],
+        "expected": "'a -> 'b -> 'c -> ('a -> 'a) list * int"
+      },
+      {
+        "id": "seeded-20",
+        "args": [
+          "fun ys p a -> tl (let n = fst (fun q -> ys, missing) in (false, p) :: [])"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-21",
+        "args": [
+          "fun ys b -> (fun acc -> 93, 38 - 40 = fst (6, fun w -> b) && (if true then false else let h = fun w -> false in false) && fst (let y = fun v k -> v in y (true, fun q -> ()) 0)) :: (hd (let y = fun v k -> v in (y ((fun q -> 97, true) :: fst ([], fun p -> ()))) 0)) :: (let x' = if hd (fst ([], [])) then true else fst ((ys, true), fun z -> ()) in [(fun f -> 66, false); let q = 47 * 55 in fst ((fun v -> q, false), [])])"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-22",
+        "args": [
+          "fun f p k -> null ((fun _t -> let ys = fun x -> x in ys (null [])) :: (let z = fun y -> y in z ((fun n -> true) :: fst ([], true))))"
+        ],
+        "expected": "'a -> 'b -> 'c -> bool"
+      },
+      {
+        "id": "seeded-23",
+        "args": [
+          "fun p xs -> fst (if fst (if false then 68 else 37, tl []) = (if false then 15 else 46) then fst (hd (((fun g -> [], fun x -> p), (fun h -> h)) :: ((fun z -> [], fun ys -> ys), fun fn2 -> xs) :: [])) else (fun f -> let b = fun b -> false in fst ([], b), if true then fun go -> go else let go = fst (fun w -> (), []) in fun ys -> p))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'd list"
+      },
+      {
+        "id": "seeded-24",
+        "args": [
+          "fun x' w x -> [fst (fst ((true, fun _t -> false), (x', x'))); if 68 = 88 then (let k = x' in true) else fst (false, true); fst (75, x) < 83 + 63]"
+        ],
+        "expected": "'a -> 'b -> 'c -> bool list"
+      },
+      {
+        "id": "seeded-25",
+        "args": [
+          "fun z xs -> [hd [hd []; let f = [] in fun ys -> fun _t -> z]; hd ((fun q k -> z) :: (let x' = [] in [])); fun k -> fun v -> z]"
+        ],
+        "expected": "'a -> 'b -> ('c -> 'd -> 'a) list"
+      },
+      {
+        "id": "seeded-26",
+        "args": [
+          "fun n v _t -> (let q = (fst (false, (fun a -> v)), if false then _t else _t) in 56 * 93 = 99)"
+        ],
+        "expected": "'a -> 'b -> 'c -> bool"
+      },
+      {
+        "id": "seeded-27",
+        "args": [
+          "fun y w p -> hd [(let b = (fun y k -> y) in (b (if null [] then let f = fun g -> p in false else false && false) 0), y); (true, y); ((fst (57, fun acc -> false)) + (fst (27, (y, false))) = (let b = y in 59), y)]"
+        ],
+        "expected": "'a -> 'b -> 'c -> bool * 'a"
+      },
+      {
+        "id": "seeded-28",
+        "args": [
+          "fun w -> [fst (hd (if () then [([], []); ([], [])] else ([], []) :: (fst ([], (zz, zz))))); tl ((fun g -> w) :: (let n = [(fst (zz, []))] in (fun h -> w) :: [fun v -> w]))]"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-29",
+        "args": [
+          "fun ys go x -> tl (if if true then let w = 12 in false else hd [] then let v = false || true in [ys; ys] else let n = fun y -> y in n (fst ([], (go, go))))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'a list"
+      },
+      {
+        "id": "seeded-30",
+        "args": [
+          "fun ys acc f -> (ys, 44 :: tl (tl (11 :: [])))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'a * int list"
+      },
+      {
+        "id": "seeded-31",
+        "args": [
+          "fun xs w -> fun q -> if null (() :: missing) then () else ()"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-32",
+        "args": [
+          "fun g z fn2 -> (fun x' -> () :: (let a = (g, 10) in []))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'd -> unit list"
+      },
+      {
+        "id": "seeded-33",
+        "args": [
+          "fun p go -> hd [(46, ()); ((if false && false then 15 else 12) - (37 + 67), ())]"
+        ],
+        "expected": "'a -> 'b -> int * unit"
+      },
+      {
+        "id": "seeded-34",
+        "args": [
+          "fun p w -> (hd (let f = (p, p) in tl []) = fst (31, []) * fst (if true then (1, 1) else (41, 57))) :: [let ys = tl (p :: []) in let y = fun z -> false in if true then true else false]"
+        ],
+        "expected": "'a -> 'b -> bool list"
+      },
+      {
+        "id": "seeded-35",
+        "args": [
+          "fun f -> (fst (hd (if hd [] then [(1, 2)] else fst ([], (zz, true))), [()]))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-36",
+        "args": [
+          "fun f q -> let b = let fn2 = null [let fn2 = () in fst ((q, zz), fun go -> f)] in f in (hd (([fun x -> f] :: fst ([], (73, f))) :: ((let ys = zz in tl []) :: (hd (tl ())))))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-37",
+        "args": [
+          "fun _t n -> fst ((fst (_t, fun p -> p), null []), missing (fst ([], (zz, n))))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-38",
+        "args": [
+          "fun _t v -> fst ((fst (fst ((((), zz), []), v)), (zz, ())), fst true :: (let z = (fst (((), _t), (_t, _t))) in fst ([], [])))"
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "seeded-39",
+        "args": [
+          "fun a p fn2 -> hd (hd ((let z = fst ((p, p), fun f -> a) in [] :: []) :: [[[]]]))"
+        ],
+        "expected": "'a -> 'b -> 'c -> 'd list"
+      }
+    ],
+    "holdout-wide": [
+      {
+        "id": "wide-0",
+        "args": [
+          "[(fun b -> fun fn2 q -> (q, b fn2)) (fun _t -> _t); fun b n -> (n, b); fun q -> fun acc -> (snd (q, acc), fst (q, acc)); fun ys -> fun h -> (snd (ys, h), fst (ys, h)); fun v fn2 -> let z = fn2 in (z, v); fun n -> fun _t -> (snd (n, _t), fst (n, _t)); fun _t xs -> let fn2 = xs in (fn2, _t); fun xs x' -> let w = x' in (w, xs); fun p q -> (q, p); fun q z -> let h = z in (h, q); fun x p -> (p, x); fun f -> fun x -> (snd (f, x), fst (f, x)); fun p x -> (x, p); fun x' n -> (n, x'); fun x' f -> let fn2 = f in (fn2, x'); (fun k -> fun n z -> (z, k n)) (fun y -> y); fun _t -> fun x' -> (snd (_t, x'), fst (_t, x')); (fun y -> fun h p -> (p, y h)) (fun xs -> xs); fun x' -> fun acc -> (snd (x', acc), fst (x', acc)); fun f a -> (a, f); fun _t h -> (h, _t); fun p -> fun v -> (snd (p, v), fst (p, v)); fun a _t -> let q = _t in (q, a); (fun g -> fun xs acc -> (acc, g xs)) (fun x -> x); fun b -> fun ys -> (snd (b, ys), fst (b, ys)); fun f -> fun v -> (snd (f, v), fst (f, v)); fun xs v -> let g = v in (g, xs); fun x q -> (q, x); fun x -> fun z -> (snd (x, z), fst (x, z)); fun g -> fun n -> (snd (g, n), fst (g, n)); fun k go -> (go, k); fun b x -> (x, b); fun y -> fun v -> (snd (y, v), fst (y, v)); fun fn2 -> fun xs -> (snd (fn2, xs), fst (fn2, xs)); fun g b -> let fn2 = b in (fn2, g); (fun v -> fun h n -> (n, v h)) (fun p -> p); fun v x -> (x, v); (fun xs -> fun fn2 a -> (a, xs fn2)) (fun p -> p); fun x -> fun b -> (snd (x, b), fst (x, b)); fun w go -> let x' = go in (x', w); fun f -> fun xs -> (snd (f, xs), fst (f, xs)); fun acc -> fun q -> (snd (acc, q), fst (acc, q)); (fun b -> fun fn2 p -> (p, b fn2)) (fun xs -> xs); fun fn2 f -> (f, fn2); (fun g -> fun k q -> (q, g k)) (fun y -> y); fun b f -> let q = f in (q, b); fun y k -> (k, y); fun x' -> fun y -> (snd (x', y), fst (x', y)); fun z -> fun y -> (snd (z, y), fst (z, y)); (fun n -> fun f k -> (k, n f)) (fun q -> q); fun go acc -> (acc, go); fun _t -> fun x -> (snd (_t, x), fst (_t, x)); fun q z -> (z, q); fun n -> fun acc -> (snd (n, acc), fst (n, acc)); fun y -> fun v -> (snd (y, v), fst (y, v)); (fun acc -> fun z a -> (a, acc z)) (fun f -> f); (fun g -> fun z go -> (go, g z)) (fun _t -> _t); fun g -> fun f -> (snd (g, f), fst (g, f)); (fun y -> fun w ys -> (ys, y w)) (fun k -> k); (fun x' -> fun p f -> (f, x' p)) (fun w -> w); fun w go -> (go, w); fun h w -> (w, h); fun z g -> (g, z); fun z -> fun acc -> (snd (z, acc), fst (z, acc)); fun v k -> let h = k in (h, v); fun q -> fun x -> (snd (q, x), fst (q, x)); (fun y -> fun x go -> (go, y x)) (fun n -> n); fun g b -> (b, g); (fun y -> fun xs g -> (g, y xs)) (fun f -> f); (fun x' -> fun f w -> (w, x' f)) (fun x -> x); fun w -> fun b -> (snd (w, b), fst (w, b)); (fun y -> fun ys k -> (k, y ys)) (fun x' -> x'); fun k b -> let fn2 = b in (fn2, k); fun g w -> let p = w in (p, g); fun f -> fun v -> (snd (f, v), fst (f, v)); fun n y -> let go = y in (go, n); fun h b -> let fn2 = b in (fn2, h); (fun q -> fun n w -> (w, q n)) (fun x -> x); fun k b -> (b, k); fun go _t -> (_t, go); fun z acc -> (acc, z); fun f -> fun xs -> (snd (f, xs), fst (f, xs)); (fun n -> fun y k -> (k, n y)) (fun g -> g); fun z y -> let go = y in (go, z); (fun go -> fun h w -> (w, go h)) (fun y -> y); (fun w -> fun x' n -> (n, w x')) (fun z -> z); (fun ys -> fun xs acc -> (acc, ys xs)) (fun _t -> _t); (fun k -> fun n v -> (v, k n)) (fun q -> q); fun h -> fun n -> (snd (h, n), fst (h, n)); (fun g -> fun go z -> (z, g go)) (fun f -> f); (fun k -> fun f v -> (v, k f)) (fun g -> g); fun fn2 f -> (f, fn2); (fun xs -> fun g a -> (a, xs g)) (fun k -> k); fun _t x -> let f = x in (f, _t); fun x a -> let n = a in (n, x); fun fn2 v -> let g = v in (g, fn2); fun f -> fun k -> (snd (f, k), fst (f, k)); fun x' q -> let g = q in (g, x'); fun b _t -> (_t, b); fun k y -> let f = y in (f, k); fun k -> fun xs -> (snd (k, xs), fst (k, xs)); (fun p -> fun x go -> (go, p x)) (fun n -> n); fun h q -> let fn2 = q in (fn2, h); fun ys -> fun y -> (snd (ys, y), fst (ys, y)); fun acc xs -> (xs, acc); fun go acc -> (acc, go); fun w v -> (v, w); fun h -> fun b -> (snd (h, b), fst (h, b)); fun acc g -> let ys = g in (ys, acc); fun g -> fun _t -> (snd (g, _t), fst (g, _t)); fun xs -> fun x' -> (snd (xs, x'), fst (xs, x')); fun x' -> fun n -> (snd (x', n), fst (x', n)); fun acc v -> let w = v in (w, acc); fun y v -> let go = v in (go, y); (fun fn2 -> fun y p -> (p, fn2 y)) (fun z -> z); fun go g -> let a = g in (a, go); fun q -> fun p -> (snd (q, p), fst (q, p)); (fun h -> fun a g -> (g, h a)) (fun n -> n); fun p -> fun q -> (snd (p, q), fst (p, q)); fun h -> fun _t -> (snd (h, _t), fst (h, _t)); fun fn2 w -> let n = w in (n, fn2); fun _t -> fun w -> (snd (_t, w), fst (_t, w)); fun w x -> let z = x in (z, w); fun a acc -> let _t = acc in (_t, a); fun k h -> (h, k); fun f -> fun k -> (snd (f, k), fst (f, k)); (fun q -> fun z fn2 -> (fn2, q z)) (fun _t -> _t); (fun x -> fun a g -> (g, x a)) (fun x' -> x'); fun acc -> fun p -> (snd (acc, p), fst (acc, p)); fun go z -> (z, go); fun xs fn2 -> let acc = fn2 in (acc, xs); fun q _t -> let xs = _t in (xs, q); fun _t w -> let v = w in (v, _t); (fun acc -> fun x xs -> (xs, acc x)) (fun z -> z); fun _t -> fun f -> (snd (_t, f), fst (_t, f)); fun a -> fun fn2 -> (snd (a, fn2), fst (a, fn2)); (fun k -> fun acc x -> (x, k acc)) (fun w -> w); fun h fn2 -> (fn2, h); fun g ys -> (ys, g); (fun n -> fun f z -> (z, n f)) (fun ys -> ys); fun x g -> (g, x); fun xs acc -> let w = acc in (w, xs); (fun fn2 -> fun acc x' -> (x', fn2 acc)) (fun v -> v); fun b xs -> let y = xs in (y, b); fun h -> fun acc -> (snd (h, acc), fst (h, acc)); fun go k -> (k, go); (fun _t -> fun x n -> (n, _t x)) (fun v -> v); fun ys z -> let b = z in (b, ys); fun z -> fun k -> (snd (z, k), fst (z, k)); (fun xs -> fun h v -> (v, xs h)) (fun b -> b); fun v b -> (b, v); fun p h -> let acc = h in (acc, p); fun v x' -> (x', v); (fun ys -> fun y a -> (a, ys y)) (fun w -> w); fun b k -> let x' = k in (x', b); (fun p -> fun n y -> (y, p n)) (fun h -> h); fun k x -> (x, k); (fun b -> fun x' a -> (a, b x')) (fun xs -> xs); fun ys -> fun x -> (snd (ys, x), fst (ys, x)); fun a -> fun x' -> (snd (a, x'), fst (a, x')); (fun b -> fun a x' -> (x', b a)) (fun p -> p); fun b -> fun y -> (snd (b, y), fst (b, y)); fun p k -> let f = k in (f, p); fun x z -> let q = z in (q, x); fun f -> fun z -> (snd (f, z), fst (f, z)); (fun n -> fun k fn2 -> (fn2, n k)) (fun xs -> xs); fun g -> fun ys -> (snd (g, ys), fst (g, ys)); (fun a -> fun h v -> (v, a h)) (fun b -> b); fun b k -> (k, b); (fun fn2 -> fun acc x -> (x, fn2 acc)) (fun w -> w); fun a -> fun y -> (snd (a, y), fst (a, y)); fun xs -> fun q -> (snd (xs, q), fst (xs, q)); fun q x -> (x, q); fun x' fn2 -> (fn2, x'); (fun x -> fun f w -> (w, x f)) (fun ys -> ys); fun n v -> (v, n); fun q acc -> let x = acc in (x, q); fun w -> fun b -> (snd (w, b), fst (w, b)); (fun fn2 -> fun v g -> (g, fn2 v)) (fun ys -> ys); fun y a -> let go = a in (go, y); fun z f -> (f, z); (fun q -> fun z xs -> (xs, q z)) (fun y -> y); fun q w -> (w, q); fun z h -> (h, z); fun fn2 -> fun b -> (snd (fn2, b), fst (fn2, b)); fun p _t -> (_t, p); fun x -> fun v -> (snd (x, v), fst (x, v)); fun go f -> let y = f in (y, go); fun n x -> (x, n); (fun w -> fun y k -> (k, w y)) (fun b -> b); fun k p -> (p, k); fun x -> fun b -> (snd (x, b), fst (x, b)); (fun ys -> fun x k -> (k, ys x)) (fun q -> q); fun xs -> fun _t -> (snd (xs, _t), fst (xs, _t)); fun xs a -> let ys = a in (ys, xs); fun ys -> fun q -> (snd (ys, q), fst (ys, q)); fun a -> fun x -> (snd (a, x), fst (a, x)); (fun f -> fun acc g -> (g, f acc)) (fun p -> p); fun a n -> (n, a); (fun f -> fun q x' -> (x', f q)) (fun fn2 -> fn2); fun v y -> let fn2 = y in (fn2, v); (fun q -> fun w fn2 -> (fn2, q w)) (fun b -> b); fun h k -> let v = k in (v, h); fun _t go -> let y = go in (y, _t); fun b y -> let h = y in (h, b); fun h -> fun x' -> (snd (h, x'), fst (h, x')); (fun q -> fun n x' -> (x', q n)) (fun y -> y); (fun acc -> fun h xs -> (xs, acc h)) (fun go -> go); fun x' p -> (p, x'); (fun v -> fun acc x' -> (x', v acc)) (fun g -> g); fun xs g -> let k = g in (k, xs); fun acc fn2 -> let xs = fn2 in (xs, acc); fun go k -> let x' = k in (x', go); fun _t k -> (k, _t); fun q x -> let g = x in (g, q); (fun z -> fun ys a -> (a, z ys)) (fun w -> w); fun y -> fun f -> (snd (y, f), fst (y, f)); fun k go -> let w = go in (w, k); fun y x' -> (x', y); fun g h -> (h, g); (fun acc -> fun h x' -> (x', acc h)) (fun v -> v); (fun fn2 -> fun g _t -> (_t, fn2 g)) (fun b -> b); fun xs -> fun n -> (snd (xs, n), fst (xs, n)); fun w -> fun x -> (snd (w, x), fst (w, x)); fun y -> fun b -> (snd (y, b), fst (y, b)); fun ys g -> (g, ys); (fun ys -> fun f z -> (z, ys f)) (fun q -> q); fun xs g -> (g, xs); fun x -> fun x' -> (snd (x, x'), fst (x, x')); (fun q -> fun x n -> (n, q x)) (fun x' -> x'); fun x' -> fun v -> (snd (x', v), fst (x', v)); (fun _t -> fun a acc -> (acc, _t a)) (fun p -> p); fun g -> fun fn2 -> (snd (g, fn2), fst (g, fn2)); (fun x' -> fun z h -> (h, x' z)) (fun ys -> ys); fun n q -> (q, n); fun f x' -> (x', f); fun a xs -> let p = xs in (p, a); (fun xs -> fun fn2 k -> (k, xs fn2)) (fun q -> q); fun ys x' -> (x', ys); fun x acc -> let w = acc in (w, x); fun w n -> (n, w); fun b go -> (go, b); fun acc -> fun f -> (snd (acc, f), fst (acc, f)); fun z k -> (k, z); fun xs -> fun f -> (snd (xs, f), fst (xs, f)); fun x -> fun f -> (snd (x, f), fst (x, f)); fun g -> fun n -> (snd (g, n), fst (g, n)); fun y -> fun x -> (snd (y, x), fst (y, x)); fun x' a -> (a, x'); fun _t -> fun z -> (snd (_t, z), fst (_t, z)); fun acc h -> let v = h in (v, acc); (fun x' -> fun k go -> (go, x' k)) (fun g -> g); fun go x -> let p = x in (p, go); fun go y -> (y, go); fun v ys -> let acc = ys in (acc, v); fun x b -> (b, x); fun xs _t -> (_t, xs); fun fn2 n -> let xs = n in (xs, fn2); fun _t -> fun x -> (snd (_t, x), fst (_t, x)); (fun x -> fun k f -> (f, x k)) (fun n -> n); (fun go -> fun w ys -> (ys, go w)) (fun n -> n); fun x' acc -> let n = acc in (n, x'); fun acc w -> (w, acc); fun fn2 _t -> let x' = _t in (x', fn2); fun y fn2 -> let x = fn2 in (x, y); fun w x -> let acc = x in (acc, w); fun x' b -> let acc = b in (acc, x'); fun k -> fun ys -> (snd (k, ys), fst (k, ys)); (fun go -> fun h k -> (k, go h)) (fun _t -> _t); fun v g -> (g, v); fun xs h -> (h, xs); fun k x -> let h = x in (h, k); (fun ys -> fun x' g -> (g, ys x')) (fun _t -> _t); fun v -> fun xs -> (snd (v, xs), fst (v, xs)); fun z g -> let go = g in (go, z); fun f v -> let g = v in (g, f); (fun n -> fun xs acc -> (acc, n xs)) (fun y -> y); fun y k -> let n = k in (n, y); fun g -> fun f -> (snd (g, f), fst (g, f)); fun v n -> let b = n in (b, v); fun h -> fun ys -> (snd (h, ys), fst (h, ys)); (fun fn2 -> fun h z -> (z, fn2 h)) (fun xs -> xs); fun z go -> (go, z); fun _t -> fun ys -> (snd (_t, ys), fst (_t, ys)); (fun b -> fun xs f -> (f, b xs)) (fun p -> p); fun h -> fun x' -> (snd (h, x'), fst (h, x')); (fun acc -> fun go k -> (k, acc go)) (fun h -> h); fun z a -> (a, z); (fun k -> fun h acc -> (acc, k h)) (fun q -> q); fun go w -> let p = w in (p, go); fun ys k -> let n = k in (n, ys); (fun q -> fun z _t -> (_t, q z)) (fun x -> x); fun fn2 ys -> (ys, fn2); fun xs -> fun f -> (snd (xs, f), fst (xs, f)); (fun k -> fun acc x -> (x, k acc)) (fun b -> b); fun q -> fun g -> (snd (q, g), fst (q, g)); (fun acc -> fun p n -> (n, acc p)) (fun x -> x); fun y fn2 -> (fn2, y); fun n v -> let f = v in (f, n); fun ys -> fun acc -> (snd (ys, acc), fst (ys, acc)); fun u v -> (v + 1, u)]"
+        ],
+        "expected": "('a -> int -> int * 'a) list"
+      },
+      {
+        "id": "wide-1",
+        "args": [
+          "[fun n a -> let p = a in (p, n); fun p -> fun z -> (snd (p, z), fst (p, z)); (fun q -> fun xs x' -> (x', q xs)) (fun a -> a); fun k xs -> let y = xs in (y, k); fun go -> fun v -> (snd (go, v), fst (go, v)); (fun acc -> fun b g -> (g, acc b)) (fun xs -> xs); fun a x' -> (x', a); fun a -> fun f -> (snd (a, f), fst (a, f)); fun g a -> let v = a in (v, g); (fun x -> fun k xs -> (xs, x k)) (fun a -> a); fun n v -> (v, n); fun k h -> (h, k); (fun xs -> fun b fn2 -> (fn2, xs b)) (fun w -> w); (fun v -> fun q n -> (n, v q)) (fun y -> y); (fun g -> fun _t a -> (a, g _t)) (fun ys -> ys); fun n g -> (g, n); fun p acc -> let k = acc in (k, p); fun f k -> (k, f); fun x' v -> (v, x'); fun ys xs -> (xs, ys); (fun ys -> fun go q -> (q, ys go)) (fun acc -> acc); (fun acc -> fun y q -> (q, acc y)) (fun p -> p); (fun acc -> fun w x -> (x, acc w)) (fun p -> p); fun acc -> fun ys -> (snd (acc, ys), fst (acc, ys)); fun xs -> fun p -> (snd (xs, p), fst (xs, p)); fun xs -> fun _t -> (snd (xs, _t), fst (xs, _t)); fun n g -> (g, n); fun a go -> let y = go in (y, a); (fun f -> fun n x' -> (x', f n)) (fun q -> q); fun acc b -> (b, acc); fun f v -> (v, f); (fun w -> fun xs x' -> (x', w xs)) (fun v -> v); fun k x' -> (x', k); fun acc -> fun xs -> (snd (acc, xs), fst (acc, xs)); fun ys -> fun v -> (snd (ys, v), fst (ys, v)); (fun h -> fun x' f -> (f, h x')) (fun v -> v); fun p x' -> let n = x' in (n, p); fun xs _t -> let go = _t in (go, xs); fun h f -> let x' = f in (x', h); fun k f -> let fn2 = f in (fn2, k); fun go n -> let k = n in (k, go); fun k -> fun ys -> (snd (k, ys), fst (k, ys)); fun q g -> (g, q); fun xs y -> let f = y in (f, xs); (fun _t -> fun n z -> (z, _t n)) (fun g -> g); fun x ys -> (ys, x); fun w -> fun q -> (snd (w, q), fst (w, q)); fun k q -> let z = q in (z, k); (fun xs -> fun q x' -> (x', xs q)) (fun x -> x); (fun k -> fun g y -> (y, k g)) (fun x -> x); fun y n -> (n, y); fun p -> fun _t -> (snd (p, _t), fst (p, _t)); fun f go -> (go, f); fun go acc -> (acc, go); (fun y -> fun x b -> (b, y x)) (fun g -> g); fun ys -> fun z -> (snd (ys, z), fst (ys, z)); fun g q -> let k = q in (k, g); fun xs -> fun _t -> (snd (xs, _t), fst (xs, _t)); (fun x -> fun fn2 z -> (z, x fn2)) (fun f -> f); (fun xs -> fun z q -> (q, xs z)) (fun x' -> x'); fun h ys -> (ys, h); fun g z -> let x = z in (x, g); (fun p -> fun a x' -> (x', p a)) (fun go -> go); (fun q -> fun go h -> (h, q go)) (fun p -> p); fun w h -> let b = h in (b, w); (fun g -> fun v y -> (y, g v)) (fun acc -> acc); fun y v -> (v, y); (fun q -> fun z acc -> (acc, q z)) (fun ys -> ys); fun fn2 z -> let x = z in (x, fn2); fun p -> fun fn2 -> (snd (p, fn2), fst (p, fn2)); fun go _t -> let xs = _t in (xs, go); fun b -> fun f -> (snd (b, f), fst (b, f)); fun go h -> (h, go); (fun b -> fun _t go -> (go, b _t)) (fun x -> x); fun w -> fun h -> (snd (w, h), fst (w, h)); fun go b -> let p = b in (p, go); fun q a -> let xs = a in (xs, q); fun _t go -> (go, _t); (fun h -> fun k fn2 -> (fn2, h k)) (fun g -> g); fun acc f -> (f, acc); fun v acc -> (acc, v); (fun ys -> fun h p -> (p, ys h)) (fun f -> f); (fun n -> fun acc f -> (f, n acc)) (fun x -> x); fun a -> fun ys -> (snd (a, ys), fst (a, ys)); fun a -> fun acc -> (snd (a, acc), fst (a, acc)); fun b -> fun g -> (snd (b, g), fst (b, g)); fun v z -> (z, v); (fun z -> fun q p -> (p, z q)) (fun acc -> acc); fun a _t -> (_t, a); (fun v -> fun n _t -> (_t, v n)) (fun f -> f); fun xs q -> (q, xs); fun go y -> let b = y in (b, go); fun x xs -> (xs, x); fun a f -> (f, a); fun y z -> let g = z in (g, y); fun y p -> let b = p in (b, y); fun z k -> (k, z); fun acc -> fun n -> (snd (acc, n), fst (acc, n)); fun xs z -> (z, xs); fun acc a -> (a, acc); (fun y -> fun w go -> (go, y w)) (fun x -> x); fun go p -> (p, go); fun xs -> fun acc -> (snd (xs, acc), fst (xs, acc)); fun k -> fun z -> (snd (k, z), fst (k, z)); fun h fn2 -> let k = fn2 in (k, h); fun h a -> (a, h); (fun g -> fun n y -> (y, g n)) (fun xs -> xs); fun b a -> let acc = a in (acc, b); fun z ys -> let x' = ys in (x', z); fun h w -> (w, h); fun p g -> let b = g in (b, p); fun go n -> let y = n in (y, go); fun v -> fun n -> (snd (v, n), fst (v, n)); (fun n -> fun h fn2 -> (fn2, n h)) (fun a -> a); (fun fn2 -> fun ys _t -> (_t, fn2 ys)) (fun go -> go); fun acc -> fun go -> (snd (acc, go), fst (acc, go)); fun fn2 -> fun w -> (snd (fn2, w), fst (fn2, w)); (fun k -> fun h y -> (y, k h)) (fun z -> z); fun k acc -> let z = acc in (z, k); fun ys f -> (f, ys); fun g _t -> (_t, g); fun x' -> fun g -> (snd (x', g), fst (x', g)); fun _t f -> (f, _t); (fun ys -> fun fn2 n -> (n, ys fn2)) (fun go -> go); fun n f -> (f, n); fun f -> fun q -> (snd (f, q), fst (f, q)); fun acc q -> (q, acc); fun q -> fun x' -> (snd (q, x'), fst (q, x')); fun xs x -> let y = x in (y, xs); (fun ys -> fun x h -> (h, ys x)) (fun z -> z); fun f fn2 -> (fn2, f); fun go f -> let x' = f in (x', go); fun p x' -> let b = x' in (b, p); fun b q -> (q, b); fun v fn2 -> (fn2, v); fun p _t -> (_t, p); (fun p -> fun fn2 x' -> (x', p fn2)) (fun a -> a); fun ys _t -> let acc = _t in (acc, ys); fun x' -> fun p -> (snd (x', p), fst (x', p)); (fun ys -> fun b acc -> (acc, ys b)) (fun n -> n); (fun a -> fun f n -> (n, a f)) (fun w -> w); (fun h -> fun b fn2 -> (fn2, h b)) (fun v -> v); (fun go -> fun w n -> (n, go w)) (fun z -> z); fun f go -> let b = go in (b, f); fun go -> fun n -> (snd (go, n), fst (go, n)); fun fn2 -> fun z -> (snd (fn2, z), fst (fn2, z)); (fun ys -> fun x' g -> (g, ys x')) (fun p -> p); fun n -> fun x -> (snd (n, x), fst (n, x)); fun q ys -> (ys, q); fun w z -> let g = z in (g, w); fun x z -> let k = z in (k, x); fun y xs -> (xs, y); fun n acc -> (acc, n); (fun v -> fun n g -> (g, v n)) (fun x -> x); fun fn2 f -> (f, fn2); fun _t -> fun p -> (snd (_t, p), fst (_t, p)); fun f x -> let y = x in (y, f); (fun p -> fun w a -> (a, p w)) (fun z -> z); fun x acc -> (acc, x); fun h _t -> let acc = _t in (acc, h); fun acc x -> let _t = x in (_t, acc); fun g -> fun f -> (snd (g, f), fst (g, f)); fun n h -> let a = h in (a, n); fun v q -> (q, v); fun k x -> let b = x in (b, k); fun y ys -> (ys, y); (fun y -> fun f go -> (go, y f)) (fun _t -> _t); fun h -> fun p -> (snd (h, p), fst (h, p)); fun xs -> fun w -> (snd (xs, w), fst (xs, w)); fun v h -> (h, v); fun q z -> let a = z in (a, q); fun p -> fun go -> (snd (p, go), fst (p, go)); fun z a -> (a, z); fun ys -> fun go -> (snd (ys, go), fst (ys, go)); fun x' k -> (k, x'); fun xs f -> (f, xs); fun a -> fun f -> (snd (a, f), fst (a, f)); fun go b -> (b, go); (fun v -> fun xs w -> (w, v xs)) (fun h -> h); fun x' q -> let a = q in (a, x'); fun b q -> (q, b); fun a -> fun q -> (snd (a, q), fst (a, q)); fun xs q -> let b = q in (b, xs); fun xs y -> (y, xs); (fun go -> fun x x' -> (x', go x)) (fun g -> g); (fun h -> fun g a -> (a, h g)) (fun w -> w); fun z n -> (n, z); fun x -> fun f -> (snd (x, f), fst (x, f)); fun h -> fun w -> (snd (h, w), fst (h, w)); (fun g -> fun _t b -> (b, g _t)) (fun xs -> xs); fun q -> fun k -> (snd (q, k), fst (q, k)); fun v ys -> (ys, v); fun z -> fun v -> (snd (z, v), fst (z, v)); fun f w -> (w, f); fun k -> fun a -> (snd (k, a), fst (k, a)); fun x -> fun y -> (snd (x, y), fst (x, y)); fun v z -> let p = z in (p, v); fun g b -> let x = b in (x, g); fun xs q -> let h = q in (h, xs); fun w x' -> let y = x' in (y, w); fun y -> fun _t -> (snd (y, _t), fst (y, _t)); fun xs -> fun b -> (snd (xs, b), fst (xs, b)); fun fn2 f -> (f, fn2); fun x -> fun z -> (snd (x, z), fst (x, z)); fun k go -> (go, k); fun acc w -> (w, acc); fun x -> fun k -> (snd (x, k), fst (x, k)); fun _t y -> (y, _t); (fun b -> fun ys v -> (v, b ys)) (fun x' -> x'); (fun n -> fun b xs -> (xs, n b)) (fun q -> q); fun p fn2 -> (fn2, p); (fun b -> fun ys z -> (z, b ys)) (fun w -> w); fun x' -> fun acc -> (snd (x', acc), fst (x', acc)); (fun a -> fun ys h -> (h, a ys)) (fun n -> n); fun g acc -> let go = acc in (go, g); fun xs q -> let y = q in (y, xs); fun p xs -> (xs, p); fun v -> fun go -> (snd (v, go), fst (v, go)); fun h w -> let x = w in (x, h); fun go -> fun b -> (snd (go, b), fst (go, b)); fun v q -> let go = q in (go, v); fun p -> fun xs -> (snd (p, xs), fst (p, xs)); (fun k -> fun w x -> (x, k w)) (fun a -> a); fun y ys -> let w = ys in (w, y); fun ys v -> (v, ys); (fun acc -> fun xs w -> (w, acc xs)) (fun p -> p); fun k -> fun fn2 -> (snd (k, fn2), fst (k, fn2)); fun f -> fun h -> (snd (f, h), fst (f, h)); (fun g -> fun v n -> (n, g v)) (fun acc -> acc); fun x' -> fun a -> (snd (x', a), fst (x', a)); fun n z -> (z, n); fun p q -> (q, p); fun xs g -> (g, xs); (fun y -> fun go p -> (p, y go)) (fun z -> z); fun a _t -> (_t, a); (fun _t -> fun n h -> (h, _t n)) (fun k -> k); fun h _t -> let x' = _t in (x', h); fun g n -> let x = n in (x, g); fun z -> fun fn2 -> (snd (z, fn2), fst (z, fn2)); fun g -> fun ys -> (snd (g, ys), fst (g, ys)); fun _t v -> let z = v in (z, _t); fun acc b -> let ys = b in (ys, acc); fun y xs -> let z = xs in (z, y); fun k z -> let x' = z in (x', k); (fun w -> fun q acc -> (acc, w q)) (fun n -> n); (fun v -> fun k h -> (h, v k)) (fun x' -> x'); fun _t xs -> (xs, _t); fun ys -> fun p -> (snd (ys, p), fst (ys, p)); fun q k -> (k, q); fun b q -> let ys = q in (ys, b)]"
+        ],
+        "expected": "('a -> 'b -> 'b * 'a) list"
+      }
+    ],
+    "holdout-chains": [
+      {
+        "id": "chain-0",
+        "args": [
+          "let d0 = fun x -> [x] in let d1 = fun x -> d0 (d0 x) in let d2 = fun x -> d0 (d0 x) in let d3 = fun x -> let y = d2 x in fst (y, d2 true) in let d4 = fun x -> d0 (d0 x) in let d5 = fun x -> if null [d0 x] then d0 x else d0 x in let d6 = fun x -> d0 (d5 x) in let d7 = fun x -> (x, 0) in let d8 = fun x -> let y = d2 x in fst (y, d2 true) in let d9 = fun x -> let y = d1 x in fst (y, d1 true) in let d10 = fun x -> d0 (d7 x) in let d11 = fun x -> let y = d0 x in fst (y, d0 true) in let d12 = fun x -> let y = d0 x in fst (y, d0 true) in let d13 = fun x -> let y = d7 x in fst (y, d7 true) in let d14 = fun x -> snd (d2 1, d6 x) in let d15 = fun x -> let y = d1 x in fst (y, d1 true) in let d16 = fun x -> [x] in let d17 = fun x -> snd (d10 1, d13 x) in (d17 [true], (d13 (), d17))"
+        ],
+        "expected": "(bool list * int) * ((unit * int) * ('a -> 'a * int))"
+      },
+      {
+        "id": "chain-1",
+        "args": [
+          "let d0 = fun x -> [x] in let d1 = fun x -> snd (d0 1, d0 x) in let d2 = fun x -> if null [d1 x] then d1 x else d1 x in let d3 = fun x -> snd (d0 1, d1 x) in let d4 = fun x -> snd (d2 1, d0 x) in let d5 = fun x -> let y = d1 x in fst (y, d1 true) in let d6 = fun x -> d1 (d2 x) in let d7 = fun x -> d6 (d1 x) in let d8 = fun x -> x in let d9 = fun x -> let y = d0 x in fst (y, d0 true) in let d10 = fun x -> let y = d6 x in fst (y, d6 true) in let d11 = fun x -> d8 (d8 x) in let d12 = fun x -> let y = d6 x in fst (y, d6 true) in let d13 = fun x -> d5 (d12 x) in let d14 = fun x -> let y = d7 x in fst (y, d7 true) in let d15 = fun x -> fun k -> x in let d16 = fun x -> let y = d4 x in fst (y, d4 true) in let d17 = fun x -> snd (d11 1, d4 x) in (d17 [true], (d10 (), d17))"
+        ],
+        "expected": "bool list list * (unit list list * ('a -> 'a list))"
+      },
+      {
+        "id": "chain-2",
+        "args": [
+          "let d0 = fun x -> [x] in let d1 = fun x -> let y = d0 x in fst (y, d0 true) in let d2 = fun x -> x in let d3 = fun x -> d0 (d2 x) in let d4 = fun x -> d1 (d1 x) in let d5 = fun x -> let y = d4 x in fst (y, d4 true) in let d6 = fun x -> if null [d2 x] then d2 x else d2 x in let d7 = fun x -> d3 (d5 x) in let d8 = fun x -> d4 (d5 x) in let d9 = fun x -> snd (d7 1, d7 x) in let d10 = fun x -> [x] in let d11 = fun x -> d4 (d7 x) in let d12 = fun x -> fun k -> x in let d13 = fun x -> d7 (d0 x) in let d14 = fun x -> snd (d1 1, d12 x) in let d15 = fun x -> snd (d4 1, d0 x) in (d15 [true], (d12 (), d15))"
+        ],
+        "expected": "bool list list * (('a -> unit) * ('b -> 'b list))"
+      }
+    ],
+    "holdout-big-types": [
+      {
+        "id": "big-0",
+        "args": [
+          "fun f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22 f23 f24 f25 x -> f0 (f1 (f2 (f3 (f4 (f5 (f6 (f7 (f8 (f9 (f10 (f11 (f12 (f13 (f14 (f15 (f16 (f17 (f18 (f19 (f20 (f21 (f22 (f23 (f24 (f25 (x))))))))))))))))))))))))))"
+        ],
+        "expected": "('a -> 'b) -> ('c -> 'a) -> ('d -> 'c) -> ('e -> 'd) -> ('f -> 'e) -> ('g -> 'f) -> ('h -> 'g) -> ('i -> 'h) -> ('j -> 'i) -> ('k -> 'j) -> ('l -> 'k) -> ('m -> 'l) -> ('n -> 'm) -> ('o -> 'n) -> ('p -> 'o) -> ('q -> 'p) -> ('r -> 'q) -> ('s -> 'r) -> ('t -> 's) -> ('u -> 't) -> ('v -> 'u) -> ('w -> 'v) -> ('x -> 'w) -> ('y -> 'x) -> ('z -> 'y) -> ('a1 -> 'z) -> 'a1 -> 'b"
+      },
+      {
+        "id": "big-1",
+        "args": [
+          "fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 -> [(a0, a39); (a1, a38); (a2, a37); (a3, a36); (a4, a35); (a5, a34); (a6, a33); (a7, a32); (a8, a31); (a9, a30); (a10, a29); (a11, a28); (a12, a27); (a13, a26); (a14, a25); (a15, a24); (a16, a23); (a17, a22); (a18, a21); (a19, a20)]"
+        ],
+        "expected": "'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'a -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> 'b -> ('a * 'b) list"
+      }
+    ]
+  }
+}

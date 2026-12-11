@@ -1,0 +1,50 @@
+{"synthetic": true, "count": 1, "total": 40, "task": "b2-calendar-4", "success": true, "error": null}
+{"synthetic": true, "count": 2, "total": 40, "task": "d2-export-2", "success": true, "error": null}
+{"synthetic": true, "count": 3, "total": 40, "task": "b2-calendar-2", "success": true, "error": null}
+{"synthetic": true, "count": 4, "total": 40, "task": "b2-invoices-1", "success": true, "error": null}
+{"synthetic": true, "count": 5, "total": 40, "task": "d2-export-4", "success": true, "error": null}
+{"synthetic": true, "count": 6, "total": 40, "task": "b2-calendar-1", "success": true, "error": null}
+{"synthetic": true, "count": 7, "total": 40, "task": "b2-invoices-2", "success": true, "error": null}
+{"synthetic": true, "count": 8, "total": 40, "task": "b2-calendar-3", "success": true, "error": null}
+{"synthetic": true, "count": 9, "total": 40, "task": "b2-shop-4", "success": true, "error": null}
+{"synthetic": true, "count": 10, "total": 40, "task": "b2-tickets-cal", "success": true, "error": null}
+{"synthetic": true, "count": 11, "total": 40, "task": "b2-tickets-3", "success": true, "error": null}
+{"synthetic": true, "count": 12, "total": 40, "task": "b2-invoices-cal", "success": true, "error": null}
+{"synthetic": true, "count": 13, "total": 40, "task": "b2-tickets-1", "success": true, "error": null}
+{"synthetic": true, "count": 14, "total": 40, "task": "d2-ledger-cal", "success": true, "error": null}
+{"synthetic": true, "count": 15, "total": 40, "task": "b2-shop-2", "success": true, "error": null}
+{"synthetic": true, "count": 16, "total": 40, "task": "d2-ledger-4", "success": true, "error": null}
+{"synthetic": true, "count": 17, "total": 40, "task": "b2-invoices-3", "success": true, "error": null}
+{"synthetic": true, "count": 18, "total": 40, "task": "d2-release-2", "success": true, "error": null}
+{"synthetic": true, "count": 19, "total": 40, "task": "d2-release-1", "success": true, "error": null}
+{"synthetic": true, "count": 20, "total": 40, "task": "d2-memo-1", "success": true, "error": null}
+{"synthetic": true, "count": 21, "total": 40, "task": "b2-tickets-4", "success": true, "error": null}
+{"synthetic": true, "count": 22, "total": 40, "task": "d2-ledger-2", "success": true, "error": null}
+{"synthetic": true, "count": 23, "total": 40, "task": "d2-export-1", "success": true, "error": null}
+{"synthetic": true, "count": 24, "total": 40, "task": "b2-shop-3", "success": true, "error": null}
+{"synthetic": true, "count": 25, "total": 40, "task": "b2-calendar-cal", "success": true, "error": null}
+{"synthetic": true, "count": 26, "total": 40, "task": "b2-shop-cal", "success": true, "error": null}
+{"synthetic": true, "count": 27, "total": 40, "task": "d2-ledger-3", "success": true, "error": null}
+{"synthetic": true, "count": 28, "total": 40, "task": "d2-ledger-1", "success": true, "error": null}
+{"synthetic": true, "count": 29, "total": 40, "task": "b2-shop-1", "success": true, "error": null}
+{"synthetic": true, "count": 30, "total": 40, "task": "d2-release-4", "success": true, "error": null}
+{"synthetic": true, "count": 31, "total": 40, "task": "b2-tickets-2", "success": true, "error": null}
+{"synthetic": true, "count": 32, "total": 40, "task": "d2-export-cal", "success": true, "error": null}
+{"synthetic": true, "count": 33, "total": 40, "task": "d2-memo-4", "success": true, "error": null}
+{"synthetic": true, "count": 34, "total": 40, "task": "d2-export-3", "success": true, "error": null}
+{"synthetic": true, "count": 35, "total": 40, "task": "d2-memo-cal", "success": true, "error": null}
+{"synthetic": true, "count": 36, "total": 40, "task": "d2-memo-3", "success": true, "error": null}
+{"synthetic": true, "count": 37, "total": 40, "task": "b2-invoices-4", "success": true, "error": null}
+{"synthetic": true, "count": 38, "total": 40, "task": "d2-release-3", "success": true, "error": null}
+{"synthetic": true, "count": 39, "total": 40, "task": "d2-memo-2", "success": true, "error": null}
+{"synthetic": true, "count": 40, "total": 40, "task": "d2-release-cal", "success": true, "error": null}
+{
+  "synthetic": true,
+  "solver": "reference",
+  "passed": true,
+  "completed": 40,
+  "successes": 40,
+  "model_calls": 0,
+  "path": "<project>\\experiments\\ui-tasks-v2-20261202\\readiness\\ui2-self-test-reference"
+}
+EXIT 0

@@ -1,0 +1,16 @@
+{
+  "job_id": "0059-frontier2-hm-cal2-solo-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 292.64100000000326,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 294.896141,
+  "known_tokens": 91510,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-07T00:22:44.045402+00:00"
+}

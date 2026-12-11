@@ -1,0 +1,16 @@
+{
+  "job_id": "0080-frontier-regexcount-cal2-solo-haiku-low",
+  "status": "output_format",
+  "success": false,
+  "failure_kind": "output_format",
+  "active_seconds": 174.03100000000268,
+  "grader_seconds": 0,
+  "queue_to_finish_seconds": 176.501578,
+  "known_tokens": 54053,
+  "usage_complete": true,
+  "public_passed": null,
+  "private_passed": false,
+  "checks": {},
+  "model_calls": 2,
+  "finished_at": "2026-12-06T06:34:24.935808+00:00"
+}

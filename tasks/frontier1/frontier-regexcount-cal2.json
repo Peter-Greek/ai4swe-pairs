@@ -1,0 +1,757 @@
+{
+  "id": "frontier-regexcount-cal2",
+  "domain": "coding",
+  "goal": "Implement count_matches(pattern, n) in the supplied module. Return the number of strings of length exactly\nn over the alphabet {a, b, c} that the whole pattern matches, modulo 1_000_000_007. 0 <= n <= 10**18 and the\npattern has at most 24 characters.\n\nPattern syntax (no other characters are allowed, including spaces):\n- a, b or c matches that letter; . matches any one letter.\n- [set] matches one letter from the set and [^set] one letter not in the set. A set holds only the letters\n  a, b and c (duplicates allowed) after the optional leading ^ and must not be empty. [^abc] is valid and\n  matches nothing.\n- (R) groups R. R may be empty: () matches only the empty string.\n- R1|R2 is alternation, with the lowest precedence. Either side may be empty, so a| matches \"a\" or \"\".\n- Postfix operators apply to the preceding atom (a letter, ., a set or a group): * (zero or more), + (one or\n  more), ? (zero or one), {m} (exactly m) and {m,k} (m to k times, inclusive). m and k are single decimal\n  digits 0-9 with m <= k. Postfix operators may be stacked, each applying to the result of the previous one:\n  a{2}{3} matches exactly six a, and a*? means (a*)?.\n- Concatenation binds tighter than | and looser than postfix operators.\n\nRaise ValueError for any invalid pattern, whatever n is: an unknown character, unbalanced parentheses or\nbrackets, an empty set [] or [^], a postfix operator with no atom before it (at the start, after ( or after\n|), malformed braces such as {}, {,2}, {2,}, {10} or {3,2}, or a ] or } outside its construct.\nThe empty pattern matches only the empty string. Use only the Python standard library. Hidden checks cover\nevery syntax rule, empty alternatives, stacked operators, n = 0 and n up to 10**18.\n\nCompute budget: each group of private tests runs in one deterministic WebAssembly CPython interpreter limited to 10 billion WebAssembly instructions, and the largest stated input sizes occur. A group that exceeds the budget fails as a whole. Plain enumeration of every subset or ordering at the largest size does not fit; prune infeasible branches, memoize, or use an algorithm that scales to the stated sizes.\n",
+  "initial": {},
+  "expected": {},
+  "fields": [],
+  "files": {
+    "solution.py": "def count_matches(pattern, n):\n    raise NotImplementedError('implement the contract')\n"
+  },
+  "public_tests": "[{\"id\": \"letters\", \"args\": [\"a.c\", 3], \"expected\": 3}, {\"id\": \"star-alt\", \"args\": [\"(a|bc)*\", 5], \"expected\": 8}, {\"id\": \"huge\", \"args\": [\"[^c]*c\", 1000000000000], \"expected\": 479683085}]",
+  "final_tests": {},
+  "suite": "compact-frontier-1",
+  "entrypoint": "count_matches",
+  "public_cases": [
+    {
+      "id": "letters",
+      "args": [
+        "a.c",
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "id": "star-alt",
+      "args": [
+        "(a|bc)*",
+        5
+      ],
+      "expected": 8
+    },
+    {
+      "id": "huge",
+      "args": [
+        "[^c]*c",
+        1000000000000
+      ],
+      "expected": 479683085
+    }
+  ],
+  "private_cases": {
+    "syntax-and-semantics": [
+      {
+        "id": "edge-0",
+        "args": [
+          "",
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-1",
+        "args": [
+          "",
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "id": "edge-2",
+        "args": [
+          "a",
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-3",
+        "args": [
+          ".",
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "id": "edge-4",
+        "args": [
+          "[ab]c",
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "id": "edge-5",
+        "args": [
+          "[^a]",
+          1
+        ],
+        "expected": 2
+      },
+      {
+        "id": "edge-6",
+        "args": [
+          "[^abc]",
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "id": "edge-7",
+        "args": [
+          "[^abc]*",
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-8",
+        "args": [
+          "a|",
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-9",
+        "args": [
+          "a|",
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-10",
+        "args": [
+          "(|b)c",
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-11",
+        "args": [
+          "()",
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-12",
+        "args": [
+          "()*",
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-13",
+        "args": [
+          "a{2}{3}",
+          6
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-14",
+        "args": [
+          "a{2}{3}",
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "id": "edge-15",
+        "args": [
+          "a{0}",
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-16",
+        "args": [
+          "(ab){1,3}",
+          4
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-17",
+        "args": [
+          "a*?",
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-18",
+        "args": [
+          ".+",
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "edge-19",
+        "args": [
+          "[aab]",
+          1
+        ],
+        "expected": 2
+      },
+      {
+        "id": "edge-20",
+        "args": [
+          "(a|b|)*c",
+          4
+        ],
+        "expected": 8
+      },
+      {
+        "id": "edge-21",
+        "args": [
+          "a{0,0}b",
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-22",
+        "args": [
+          "((a))+",
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-23",
+        "args": [
+          "[^c]{9}",
+          9
+        ],
+        "expected": 512
+      },
+      {
+        "id": "edge-24",
+        "args": [
+          "(a|b)*a(a|b){3}",
+          12
+        ],
+        "expected": 2048
+      },
+      {
+        "id": "edge-25",
+        "args": [
+          "a{3,2}",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-26",
+        "args": [
+          "*a",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-27",
+        "args": [
+          "a|*",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-28",
+        "args": [
+          "(+a)",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-29",
+        "args": [
+          "(a",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-30",
+        "args": [
+          "a)",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-31",
+        "args": [
+          "[]",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-32",
+        "args": [
+          "[^]",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-33",
+        "args": [
+          "[ad]",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-34",
+        "args": [
+          "a{10}",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-35",
+        "args": [
+          "a{,2}",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-36",
+        "args": [
+          "a{2,}",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-37",
+        "args": [
+          "a{}",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-38",
+        "args": [
+          "d",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-39",
+        "args": [
+          "a b",
+          2
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-40",
+        "args": [
+          "a]",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-41",
+        "args": [
+          "a}",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-42",
+        "args": [
+          "[a",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-43",
+        "args": [
+          "a{2",
+          0
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-44",
+        "args": [
+          "A",
+          1
+        ],
+        "expected": null,
+        "exception": "ValueError"
+      },
+      {
+        "id": "edge-45",
+        "args": [
+          "a**",
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-46",
+        "args": [
+          "(a)(b)?+",
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "id": "edge-47",
+        "args": [
+          "a{2}{3}",
+          1000000000000000000
+        ],
+        "expected": 0
+      },
+      {
+        "id": "edge-48",
+        "args": [
+          "[^abc]+",
+          100000000000000000
+        ],
+        "expected": 0
+      },
+      {
+        "id": "edge-49",
+        "args": [
+          "(.)*",
+          1000000000000000000
+        ],
+        "expected": 246336683
+      }
+    ],
+    "seeded-small-n": [
+      {
+        "id": "seeded-0",
+        "args": [
+          "[ab]c?*",
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "id": "seeded-1",
+        "args": [
+          "([ac].)+{3}c{2,2}{1}",
+          40
+        ],
+        "expected": 735744983
+      },
+      {
+        "id": "seeded-2",
+        "args": [
+          ".a|b",
+          34
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-3",
+        "args": [
+          "a{1}",
+          33
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-4",
+        "args": [
+          "[^a]a|[bc]",
+          29
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-5",
+        "args": [
+          "b{0,0}+((bb*)*{3}+)|.c",
+          12
+        ],
+        "expected": 1
+      },
+      {
+        "id": "seeded-6",
+        "args": [
+          ".",
+          15
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-7",
+        "args": [
+          ".[a]",
+          21
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-8",
+        "args": [
+          "[a]",
+          17
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-9",
+        "args": [
+          "b|a",
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-10",
+        "args": [
+          "a",
+          15
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-11",
+        "args": [
+          "(.?+)b{1}",
+          39
+        ],
+        "expected": 217030133
+      },
+      {
+        "id": "seeded-12",
+        "args": [
+          "(..*{2}|.[^ac])a|.",
+          25
+        ],
+        "expected": 429534507
+      },
+      {
+        "id": "seeded-13",
+        "args": [
+          "a[^b]|a(|){0,0}a|a",
+          34
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-14",
+        "args": [
+          "b.|.",
+          26
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-15",
+        "args": [
+          "([^c].b+)+[c]",
+          27
+        ],
+        "expected": 51430032
+      },
+      {
+        "id": "seeded-16",
+        "args": [
+          "b{2,2}{2}",
+          14
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-17",
+        "args": [
+          "",
+          18
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-18",
+        "args": [
+          "([^ac]+|b(c{2,3}ca||))a.",
+          11
+        ],
+        "expected": 3
+      },
+      {
+        "id": "seeded-19",
+        "args": [
+          "ab",
+          8
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-20",
+        "args": [
+          "[b]c",
+          18
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-21",
+        "args": [
+          "[cb]a",
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-22",
+        "args": [
+          ".*b|c{1}.+{3}",
+          33
+        ],
+        "expected": 959801173
+      },
+      {
+        "id": "seeded-23",
+        "args": [
+          "(aa|([^bc]a)c|ba?)|cb",
+          32
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-24",
+        "args": [
+          "[ca].a",
+          26
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-25",
+        "args": [
+          "[a]",
+          28
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-26",
+        "args": [
+          "b?[^ac][a]|a",
+          26
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-27",
+        "args": [
+          "a",
+          19
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-28",
+        "args": [
+          "",
+          38
+        ],
+        "expected": 0
+      },
+      {
+        "id": "seeded-29",
+        "args": [
+          "ba?c",
+          37
+        ],
+        "expected": 0
+      }
+    ],
+    "huge-n": [
+      {
+        "id": "huge-0",
+        "args": [
+          "c|ba.|.*.",
+          718645588184346990
+        ],
+        "expected": 845519190
+      },
+      {
+        "id": "huge-1",
+        "args": [
+          "aa{3}|",
+          424005495179682068
+        ],
+        "expected": 0
+      },
+      {
+        "id": "huge-2",
+        "args": [
+          "a|()|.c?",
+          430285655979091328
+        ],
+        "expected": 0
+      },
+      {
+        "id": "huge-3",
+        "args": [
+          "ba",
+          355004432606047338
+        ],
+        "expected": 0
+      },
+      {
+        "id": "huge-4",
+        "args": [
+          "a+[^ba].",
+          357877097203664307
+        ],
+        "expected": 3
+      },
+      {
+        "id": "huge-5",
+        "args": [
+          "[c]+([^a])",
+          979601111589447650
+        ],
+        "expected": 2
+      }
+    ]
+  }
+}

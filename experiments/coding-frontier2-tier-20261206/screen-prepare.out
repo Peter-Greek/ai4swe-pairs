@@ -1,0 +1,9 @@
+{
+  "output": "<project>\\experiments\\coding-frontier2-tier-20261206\\screen",
+  "workflows": 105,
+  "conditions": 7,
+  "max_model_calls": 210,
+  "armed": false,
+  "deadline": "2026-12-09T17:00:00+00:00"
+}
+EXIT 0
