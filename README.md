@@ -181,7 +181,10 @@ What this does:
   and oracles vs. reference solutions, browser task generators and graders, prompts vs. code, committed-data
   consistency, and the regeneration of the published November analysis. Tests that execute code in the WASI
   sandbox are **skipped with a reason** until the sandbox is prepared (below). Tests marked `integration`
-  (live VM, browsers) are deselected by default.
+  (live VM, browsers) are deselected by default. Checked on a fresh clone (Windows 10, Python 3.12, clean
+  home directory, Dec 11, 2026): 743 passed and 148 skipped in about 5 minutes without the sandbox; with
+  the sandbox prepared, 889 passed in about 17 minutes, and the remaining 2 are skipped until the `vm`
+  extra is installed and the UI-4 run archive is unpacked.
 * `analyze_compact.py` writes `analysis.md` / `analysis.json`. `analysis.md` is identical to
   `data/compact-mid-measurement-20261128/analysis-all-tiers.md` (a test checks this).
 
