@@ -219,8 +219,10 @@ python report/make_figures.py      # writes report/figures/*.pdf and *.png from 
 python report/make_tables.py       # writes the campaign table for both LaTeX documents
 ```
 
+The rebuilt PNGs are identical to the committed ones; the figure PDFs differ only in their creation date.
 The LaTeX sources are `report/ieee/paper.tex` (IEEEtran) and `report/summary/summary.tex`; any TeX
-distribution with IEEEtran builds them (the PDFs here were built with Tectonic).
+distribution with IEEEtran builds them (the PDFs here were built with Tectonic). The figures use Arial and
+fall back to another sans-serif font where Arial is missing.
 
 **Grading sandbox (optional, needs internet once).** Downloads the pinned CPython-WASI build (about 15 MB,
 from GitHub, SHA-256 checked) into `~/.cache/ai4swe-sandbox` and compiles it with the pinned Wasmtime. After
